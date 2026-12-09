@@ -127,6 +127,7 @@ public final class DeadOrbitGameTests {
         p.setItemSlot(EquipmentSlot.FEET, new ItemStack(ModItems.ORBITAL_BOOTS.get()));
         if (!com.deadorbit.system.TechSuits.orbital(p)) h.fail("orbital set not detected");
         // wait out the 3s spawn protection every joining player gets
+        p.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
         h.runAfterDelay(80, () -> {
             p.setData(com.deadorbit.registry.ModAttachments.SHIELD, 20f);
             float before = p.getHealth();
