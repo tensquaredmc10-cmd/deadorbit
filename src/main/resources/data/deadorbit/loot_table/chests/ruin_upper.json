@@ -1,0 +1,298 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": {
+    "type": "minecraft:uniform",
+    "min": 2,
+    "max": 4
+   },
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "deadorbit:scrap_metal",
+     "weight": 8,
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 2,
+        "max": 5
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "deadorbit:refined_alloy",
+     "weight": 3,
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 1,
+        "max": 2
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "deadorbit:circuit_board",
+     "weight": 2,
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 1,
+        "max": 1
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "deadorbit:med_gel",
+     "weight": 3,
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 1,
+        "max": 1
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "deadorbit:scrambler_grenade",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 1,
+        "max": 1
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "deadorbit:rail_slug",
+     "weight": 3,
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 2,
+        "max": 5
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:iron_ingot",
+     "weight": 4,
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 1,
+        "max": 3
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "deadorbit:audio_log",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 1,
+        "max": 1
+       }
+      },
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "deadorbit:lore_entry": "shard_kid"
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "deadorbit:data_shard",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 1,
+        "max": 1
+       }
+      },
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "deadorbit:lore_entry": "shard_medic"
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "deadorbit:audio_log",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 1,
+        "max": 1
+       }
+      },
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "deadorbit:lore_entry": "shard_engineer"
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "deadorbit:data_shard",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 1,
+        "max": 1
+       }
+      },
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "deadorbit:lore_entry": "shard_guard"
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "deadorbit:audio_log",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 1,
+        "max": 1
+       }
+      },
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "deadorbit:lore_entry": "shard_pilot"
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "deadorbit:data_shard",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 1,
+        "max": 1
+       }
+      },
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "deadorbit:lore_entry": "shard_choice"
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "deadorbit:audio_log",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 1,
+        "max": 1
+       }
+      },
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "deadorbit:lore_entry": "shard_warden"
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "deadorbit:data_shard",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 1,
+        "max": 1
+       }
+      },
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "deadorbit:lore_entry": "shard_drone"
+       }
+      }
+     ]
+    }
+   ],
+   "conditions": [
+    {
+     "condition": "minecraft:random_chance",
+     "chance": 0.5
+    }
+   ]
+  }
+ ]
+}

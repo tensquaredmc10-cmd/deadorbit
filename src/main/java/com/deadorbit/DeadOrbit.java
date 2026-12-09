@@ -23,6 +23,8 @@ public final class DeadOrbit {
         ModRecipes.TYPES.register(modBus);
         ModRecipes.SERIALIZERS.register(modBus);
         ModEntities.ENTITIES.register(modBus);
+        ModBlockEntities.BLOCK_ENTITIES.register(modBus);
+        ModComponents.COMPONENTS.register(modBus);
         ModSounds.SOUNDS.register(modBus);
         ModAttachments.ATTACHMENTS.register(modBus);
         ModCreativeTabs.TABS.register(modBus);

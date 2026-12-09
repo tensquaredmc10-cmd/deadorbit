@@ -89,6 +89,16 @@ public final class ModItems {
     public static final DeferredItem<net.minecraft.world.item.BlockItem> FABRICATOR = ITEMS.registerSimpleBlockItem(ModBlocks.FABRICATOR);
     public static final DeferredItem<net.minecraft.world.item.BlockItem> PURIFIER = ITEMS.registerSimpleBlockItem(ModBlocks.PURIFIER);
 
+    // Stage 4: lore + structure blocks
+    public static final DeferredItem<DataShardItem> DATA_SHARD = ITEMS.registerItem("data_shard", DataShardItem::new, new Item.Properties().stacksTo(1));
+    public static final DeferredItem<DataShardItem> AUDIO_LOG = ITEMS.registerItem("audio_log", DataShardItem::new, new Item.Properties().stacksTo(1));
+    public static final DeferredItem<net.minecraft.world.item.BlockItem> ARCOLOGY_PLATING = ITEMS.registerSimpleBlockItem(ModBlocks.ARCOLOGY_PLATING);
+    public static final DeferredItem<net.minecraft.world.item.BlockItem> RUSTED_PLATING = ITEMS.registerSimpleBlockItem(ModBlocks.RUSTED_PLATING);
+    public static final DeferredItem<net.minecraft.world.item.BlockItem> CRACKED_GLASS = ITEMS.registerSimpleBlockItem(ModBlocks.CRACKED_GLASS);
+    public static final DeferredItem<net.minecraft.world.item.BlockItem> EMERGENCY_LIGHT = ITEMS.registerSimpleBlockItem(ModBlocks.EMERGENCY_LIGHT);
+    public static final DeferredItem<net.minecraft.world.item.BlockItem> NANITE_CRUST = ITEMS.registerSimpleBlockItem(ModBlocks.NANITE_CRUST);
+    public static final DeferredItem<net.minecraft.world.item.BlockItem> CRYO_POD = ITEMS.registerSimpleBlockItem(ModBlocks.CRYO_POD);
+
     private static DeferredItem<DOArmorItem> armor(String set, ArmorItem.Type type, net.minecraft.core.Holder<net.minecraft.world.item.ArmorMaterial> mat, int dur) {
         return ITEMS.register(set + "_" + type.getName(), () -> new DOArmorItem(mat, type, new Item.Properties().durability(type.getDurability(dur)), set));
     }

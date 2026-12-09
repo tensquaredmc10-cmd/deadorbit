@@ -26,6 +26,8 @@ public final class ModNetwork {
             ClientStats.energy = p.energy();
             ClientStats.shield = p.shield();
         }));
+        r.playToClient(OpenLorePayload.TYPE, OpenLorePayload.CODEC, (p, ctx) -> ctx.enqueueWork(
+                () -> com.deadorbit.client.ClientAccess.openLore(p.entry(), p.isNew())));
         r.playToServer(CraftPayload.TYPE, CraftPayload.CODEC, (p, ctx) -> ctx.enqueueWork(() -> {
             if (ctx.player() instanceof ServerPlayer sp) com.deadorbit.crafting.StationCrafting.craft(sp, p.recipe(), p.pos());
         }));

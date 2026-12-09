@@ -185,4 +185,41 @@ public final class DeadOrbitGameTests {
             h.succeed();
         });
     }
+
+    @GameTest(template = "arena")
+    public static void structuresRegisteredAndTemplatesLoad(GameTestHelper h) {
+        var reg = h.getLevel().registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.STRUCTURE);
+        for (String s : new String[]{"arcology_ruin", "research_lab", "lattice_nest", "orbital_relay"})
+            if (!reg.containsKey(DeadOrbit.id(s))) h.fail("structure not registered: " + s);
+        for (String t : new String[]{"pod07", "ruin_a", "ruin_b", "lab_a", "lab_b", "nest", "relay"}) {
+            var tpl = h.getLevel().getStructureManager().get(DeadOrbit.id(t));
+            if (tpl.isEmpty() || tpl.get().getSize().getX() < 10) h.fail("template missing/empty: " + t);
+        }
+        h.succeed();
+    }
+
+    @GameTest(template = "arena", timeoutTicks = 40)
+    public static void pod07PlacesWithTerminalsAndSealedVault(GameTestHelper h) {
+        var level = h.getLevel();
+        BlockPos origin = h.absolutePos(new BlockPos(0, 40, 0));
+        var tpl = level.getStructureManager().get(DeadOrbit.id("pod07")).orElseThrow();
+        tpl.placeInWorld(level, origin, origin, new net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings(), level.random, 2);
+        if (!(level.getBlockEntity(origin.offset(12, 1, 7)) instanceof com.deadorbit.block.TerminalBlockEntity t) || !t.entry().equals("pod07_first"))
+            h.fail("first terminal missing or wrong entry");
+        if (!level.getBlockState(origin.offset(15, 1, 15)).is(ModBlocks.SEALED_BLAST_DOOR.get())) h.fail("vault door not sealed");
+        if (!level.getBlockState(origin.offset(18, 1, 14)).is(ModBlocks.SIGNAL_EMITTER.get())) h.fail("vault emitter missing");
+        BlockPos pod = origin.offset(com.deadorbit.world.Pod07Start.POD_OFFSET);
+        if (!level.getBlockState(pod).isAir() || !level.getBlockState(pod.above()).isAir()) h.fail("Pod 07 is not open - player would suffocate");
+        h.succeed();
+    }
+
+    @GameTest(template = "arena")
+    public static void chestLootHasLore(GameTestHelper h) {
+        var tables = h.getLevel().getServer().reloadableRegistries();
+        for (String t : new String[]{"pod07_start", "ruin", "ruin_upper", "lab", "lab_vault", "nest", "relay"}) {
+            var key = net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.LOOT_TABLE, DeadOrbit.id("chests/" + t));
+            if (tables.getLootTable(key) == net.minecraft.world.level.storage.loot.LootTable.EMPTY) h.fail("loot table missing: " + t);
+        }
+        h.succeed();
+    }
 }

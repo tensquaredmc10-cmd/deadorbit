@@ -1,0 +1,25 @@
+{
+ "variants": {
+  "fragment=1": {
+   "model": "deadorbit:block/signal_emitter"
+  },
+  "fragment=2": {
+   "model": "deadorbit:block/signal_emitter"
+  },
+  "fragment=3": {
+   "model": "deadorbit:block/signal_emitter"
+  },
+  "fragment=4": {
+   "model": "deadorbit:block/signal_emitter"
+  },
+  "fragment=5": {
+   "model": "deadorbit:block/signal_emitter"
+  },
+  "fragment=6": {
+   "model": "deadorbit:block/signal_emitter"
+  },
+  "fragment=7": {
+   "model": "deadorbit:block/signal_emitter"
+  }
+ }
+}

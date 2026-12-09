@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "deadorbit:block/terminal"
+  },
+  "facing=east": {
+   "model": "deadorbit:block/terminal",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "deadorbit:block/terminal",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "deadorbit:block/terminal",
+   "y": 270
+  }
+ }
+}

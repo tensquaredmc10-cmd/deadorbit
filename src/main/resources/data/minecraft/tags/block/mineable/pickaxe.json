@@ -1,7 +1,11 @@
 {
  "replace": false,
  "values": [
+  "deadorbit:arcology_plating",
+  "deadorbit:cryo_pod",
+  "deadorbit:emergency_light",
   "deadorbit:fabricator",
-  "deadorbit:purifier"
+  "deadorbit:purifier",
+  "deadorbit:rusted_plating"
  ]
 }

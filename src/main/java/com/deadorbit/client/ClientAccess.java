@@ -9,5 +9,8 @@ public final class ClientAccess {
     public static void openStation(Station station, BlockPos pos) {
         Minecraft.getInstance().setScreen(new StationScreen(station, pos));
     }
+    public static void openLore(String entry, boolean isNew) {
+        Minecraft.getInstance().setScreen(new LoreScreen(entry, isNew));
+    }
     private ClientAccess() {}
 }
