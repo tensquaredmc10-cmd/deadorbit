@@ -118,7 +118,7 @@ public final class DeadOrbitGameTests {
         h.succeed();
     }
 
-    @GameTest(template = "arena")
+    @GameTest(template = "arena", timeoutTicks = 160)
     public static void orbitalShieldAbsorbs(GameTestHelper h) {
         ServerPlayer p = (ServerPlayer) h.makeMockServerPlayerInLevel();
         p.setItemSlot(EquipmentSlot.HEAD, new ItemStack(ModItems.ORBITAL_HELMET.get()));
@@ -126,11 +126,14 @@ public final class DeadOrbitGameTests {
         p.setItemSlot(EquipmentSlot.LEGS, new ItemStack(ModItems.ORBITAL_LEGGINGS.get()));
         p.setItemSlot(EquipmentSlot.FEET, new ItemStack(ModItems.ORBITAL_BOOTS.get()));
         if (!com.deadorbit.system.TechSuits.orbital(p)) h.fail("orbital set not detected");
-        p.setData(com.deadorbit.registry.ModAttachments.SHIELD, 20f);
-        float before = p.getHealth();
-        p.hurt(h.getLevel().damageSources().generic(), 6f);
-        if (p.getHealth() < before) h.fail("shield did not absorb the hit");
-        if (p.getData(com.deadorbit.registry.ModAttachments.SHIELD) > 14.1f) h.fail("shield not drained");
-        h.succeed();
+        // wait out the 3s spawn protection every joining player gets
+        h.runAfterDelay(80, () -> {
+            p.setData(com.deadorbit.registry.ModAttachments.SHIELD, 20f);
+            float before = p.getHealth();
+            p.hurt(h.getLevel().damageSources().generic(), 6f);
+            if (p.getHealth() < before) h.fail("shield did not absorb the hit");
+            if (p.getData(com.deadorbit.registry.ModAttachments.SHIELD) > 14.1f) h.fail("shield not drained");
+            h.succeed();
+        });
     }
 }
