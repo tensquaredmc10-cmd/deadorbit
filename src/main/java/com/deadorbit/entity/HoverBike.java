@@ -40,6 +40,8 @@ public class HoverBike extends PathfinderMob implements GeoEntity {
     private static final EntityDataAccessor<Integer> FUEL = SynchedEntityData.defineId(HoverBike.class, EntityDataSerializers.INT);
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 
+    public double debugTarget = Double.NaN, debugDy = Double.NaN;
+
     public HoverBike(EntityType<? extends HoverBike> type, Level level) { super(type, level); setPersistenceRequired(); setNoGravity(true); }
 
     public static AttributeSupplier.Builder attributes() {
@@ -84,6 +86,7 @@ public class HoverBike extends PathfinderMob implements GeoEntity {
         double target = hit.getType() == HitResult.Type.MISS ? pos.y - 1 : hit.getLocation().y + 1.0;
         Vec3 v = getDeltaMovement();
         double dy = Math.max(-0.5, Math.min(0.4, (target - pos.y) * 0.35));
+        debugTarget = target; debugDy = dy;
         if (!isVehicle() && !level().isClientSide) {
             // parked: settle directly onto the hover cushion
             setPos(pos.x, pos.y + dy, pos.z);

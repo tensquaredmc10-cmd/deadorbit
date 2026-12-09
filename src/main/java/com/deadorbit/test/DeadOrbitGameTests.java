@@ -391,6 +391,7 @@ public final class DeadOrbitGameTests {
 
     @GameTest(template = "arena", timeoutTicks = 80)
     public static void spikesHurtZombies(GameTestHelper h) {
+        h.setBlock(new BlockPos(2, 0, 2), net.minecraft.world.level.block.Blocks.STONE);
         h.setBlock(new BlockPos(2, 1, 2), ModBlocks.SPIKED_BARRICADE.get());
         watcher(h);
         var c = h.spawn(ModEntities.CRAWLER.get(), new BlockPos(2, 1, 2)); // must be able to move: spikes trigger on movement
@@ -401,10 +402,11 @@ public final class DeadOrbitGameTests {
     @GameTest(template = "arena", timeoutTicks = 80)
     public static void hoverBikeHovers(GameTestHelper h) {
         watcher(h);
+        for (int x = 0; x < 5; x++) for (int z = 0; z < 5; z++) h.setBlock(new BlockPos(x, 0, z), net.minecraft.world.level.block.Blocks.STONE);
         var bike = h.spawn(com.deadorbit.registry.ModEntities.HOVER_BIKE.get(), new BlockPos(2, 3, 2));
         h.runAfterDelay(50, () -> {
             double above = bike.getY() - h.absolutePos(new BlockPos(2, 1, 2)).getY();
-            if (above < 0.5 || above > 1.6) h.fail("bike not hovering about 1 block up: " + above + " dm=" + bike.getDeltaMovement() + " noAi=" + bike.isNoAi() + " ticks=" + bike.tickCount + " y=" + bike.getY() + " floor=" + h.absolutePos(new BlockPos(2, 0, 2)).getY() + " below=" + h.getLevel().getBlockState(bike.blockPosition().below()));
+            if (above < 0.5 || above > 1.6) h.fail("bike not hovering about 1 block up: " + above + " dm=" + bike.getDeltaMovement() + " noAi=" + bike.isNoAi() + " ticks=" + bike.tickCount + " y=" + bike.getY() + " floor=" + h.absolutePos(new BlockPos(2, 0, 2)).getY() + " below=" + h.getLevel().getBlockState(bike.blockPosition().below()) + " target=" + bike.debugTarget + " dy=" + bike.debugDy + " vehicle=" + bike.isVehicle());
             if (bike.fuel() <= 0) h.fail("bike spawned without fuel");
             h.succeed();
         });
