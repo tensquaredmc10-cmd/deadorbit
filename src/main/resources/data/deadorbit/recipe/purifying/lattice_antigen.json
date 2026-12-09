@@ -1,0 +1,21 @@
+{
+ "type": "deadorbit:purifying",
+ "ingredients": [
+  {
+   "item": "deadorbit:hive_tissue",
+   "count": 2
+  },
+  {
+   "item": "deadorbit:purified_nanites",
+   "count": 3
+  },
+  {
+   "item": "deadorbit:camo_fiber",
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "deadorbit:lattice_antigen",
+  "count": 1
+ }
+}

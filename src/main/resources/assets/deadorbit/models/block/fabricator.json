@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/orientable",
+ "textures": {
+  "front": "deadorbit:block/fabricator_front",
+  "side": "deadorbit:block/fabricator_side",
+  "top": "deadorbit:block/fabricator_top"
+ }
+}

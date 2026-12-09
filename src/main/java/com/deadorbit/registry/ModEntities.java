@@ -29,6 +29,9 @@ public final class ModEntities {
     public static final DeferredHolder<EntityType<?>, EntityType<AcidGlob>> ACID_GLOB = ENTITIES.register("acid_glob",
             () -> EntityType.Builder.<AcidGlob>of(AcidGlob::new, MobCategory.MISC).sized(0.3f, 0.3f).clientTrackingRange(4).updateInterval(10).build("acid_glob"));
 
+    public static final DeferredHolder<EntityType<?>, EntityType<com.deadorbit.entity.ScramblerGrenade>> SCRAMBLER_GRENADE = ENTITIES.register("scrambler_grenade",
+            () -> EntityType.Builder.<com.deadorbit.entity.ScramblerGrenade>of(com.deadorbit.entity.ScramblerGrenade::new, MobCategory.MISC).sized(0.25f, 0.25f).clientTrackingRange(4).updateInterval(10).build("scrambler_grenade"));
+
     private static <T extends Entity> DeferredHolder<EntityType<?>, EntityType<T>> mob(String name, EntityType.EntityFactory<T> f, float w, float h) {
         return ENTITIES.register(name, () -> EntityType.Builder.of(f, MobCategory.MONSTER).sized(w, h).clientTrackingRange(10).build(name));
     }

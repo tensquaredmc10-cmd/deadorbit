@@ -1,0 +1,21 @@
+{
+ "type": "deadorbit:fabricating",
+ "ingredients": [
+  {
+   "item": "deadorbit:acid_glob",
+   "count": 2
+  },
+  {
+   "item": "deadorbit:refined_alloy",
+   "count": 1
+  },
+  {
+   "item": "minecraft:glowstone_dust",
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "deadorbit:plasma_cell",
+  "count": 2
+ }
+}

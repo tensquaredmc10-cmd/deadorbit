@@ -1,0 +1,17 @@
+{
+ "type": "deadorbit:fabricating",
+ "ingredients": [
+  {
+   "item": "deadorbit:scrap_metal",
+   "count": 2
+  },
+  {
+   "item": "minecraft:copper_ingot",
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "deadorbit:rail_slug",
+  "count": 6
+ }
+}

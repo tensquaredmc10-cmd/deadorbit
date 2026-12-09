@@ -96,7 +96,7 @@ public final class HardModeEvents {
     public static void damaged(LivingDamageEvent.Post e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || e.getNewDamage() <= 0) return;
         if (e.getSource().getEntity() instanceof DOZombie z) {
-            float amt = DeadOrbitConfig.INFECTION_PER_HIT.get().floatValue() * (z.isEvolved() ? 1.5f : 1f);
+            float amt = DeadOrbitConfig.INFECTION_PER_HIT.get().floatValue() * (z.isEvolved() ? 1.5f : 1f) * ArmorSets.infectionFactor(p);
             Infection.add(p, amt);
         }
         // Armour wears faster

@@ -1,0 +1,21 @@
+{
+ "type": "deadorbit:purifying",
+ "ingredients": [
+  {
+   "item": "deadorbit:purified_nanites",
+   "count": 1
+  },
+  {
+   "item": "minecraft:dried_kelp",
+   "count": 4
+  },
+  {
+   "item": "minecraft:glass_bottle",
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "deadorbit:med_gel",
+  "count": 1
+ }
+}

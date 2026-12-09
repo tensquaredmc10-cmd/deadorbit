@@ -19,6 +19,9 @@ public final class DeadOrbit {
         container.registerConfig(ModConfig.Type.COMMON, DeadOrbitConfig.SPEC, "deadorbit-common.toml");
         ModBlocks.BLOCKS.register(modBus);
         ModItems.ITEMS.register(modBus);
+        ModArmorMaterials.MATERIALS.register(modBus);
+        ModRecipes.TYPES.register(modBus);
+        ModRecipes.SERIALIZERS.register(modBus);
         ModEntities.ENTITIES.register(modBus);
         ModSounds.SOUNDS.register(modBus);
         ModAttachments.ATTACHMENTS.register(modBus);

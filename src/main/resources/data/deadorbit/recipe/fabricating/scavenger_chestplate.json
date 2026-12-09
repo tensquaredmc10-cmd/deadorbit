@@ -1,0 +1,17 @@
+{
+ "type": "deadorbit:fabricating",
+ "ingredients": [
+  {
+   "item": "deadorbit:scrap_metal",
+   "count": 8
+  },
+  {
+   "item": "minecraft:leather",
+   "count": 8
+  }
+ ],
+ "result": {
+  "id": "deadorbit:scavenger_chestplate",
+  "count": 1
+ }
+}

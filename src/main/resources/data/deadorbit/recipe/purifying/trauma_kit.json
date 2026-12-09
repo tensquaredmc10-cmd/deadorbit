@@ -1,0 +1,21 @@
+{
+ "type": "deadorbit:purifying",
+ "ingredients": [
+  {
+   "item": "deadorbit:med_gel",
+   "count": 2
+  },
+  {
+   "item": "minecraft:paper",
+   "count": 2
+  },
+  {
+   "item": "minecraft:white_wool",
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "deadorbit:trauma_kit",
+  "count": 1
+ }
+}

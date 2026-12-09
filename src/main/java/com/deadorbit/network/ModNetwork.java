@@ -24,6 +24,9 @@ public final class ModNetwork {
             ClientStats.stamina = p.stamina();
             ClientStats.maxStamina = p.maxStamina();
         }));
+        r.playToServer(CraftPayload.TYPE, CraftPayload.CODEC, (p, ctx) -> ctx.enqueueWork(() -> {
+            if (ctx.player() instanceof ServerPlayer sp) com.deadorbit.crafting.StationCrafting.craft(sp, p.recipe(), p.pos());
+        }));
         r.playToServer(DodgePayload.TYPE, DodgePayload.CODEC, (p, ctx) -> ctx.enqueueWork(() -> {
             if (!(ctx.player() instanceof ServerPlayer sp)) return;
             float cost = DeadOrbitConfig.DODGE_STAMINA_COST.get().floatValue();

@@ -1,0 +1,21 @@
+{
+ "type": "deadorbit:fabricating",
+ "ingredients": [
+  {
+   "item": "deadorbit:refined_alloy",
+   "count": 2
+  },
+  {
+   "item": "deadorbit:circuit_board",
+   "count": 1
+  },
+  {
+   "item": "minecraft:stick",
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "deadorbit:shock_baton",
+  "count": 1
+ }
+}

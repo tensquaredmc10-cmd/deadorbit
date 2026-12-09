@@ -1,0 +1,21 @@
+{
+ "type": "deadorbit:fabricating",
+ "ingredients": [
+  {
+   "item": "deadorbit:refined_alloy",
+   "count": 5
+  },
+  {
+   "item": "deadorbit:power_cell",
+   "count": 1
+  },
+  {
+   "item": "deadorbit:juggernaut_core",
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "deadorbit:vanguard_helmet",
+  "count": 1
+ }
+}

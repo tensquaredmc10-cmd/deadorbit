@@ -1,0 +1,17 @@
+{
+ "type": "deadorbit:purifying",
+ "ingredients": [
+  {
+   "item": "deadorbit:nanite_dust",
+   "count": 3
+  },
+  {
+   "item": "minecraft:glass_bottle",
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "deadorbit:purified_nanites",
+  "count": 1
+ }
+}

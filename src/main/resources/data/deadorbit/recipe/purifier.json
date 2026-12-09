@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "GGG",
+  "SCS",
+  "SNS"
+ ],
+ "key": {
+  "G": {
+   "item": "minecraft:glass"
+  },
+  "S": {
+   "item": "deadorbit:scrap_metal"
+  },
+  "C": {
+   "item": "minecraft:cauldron"
+  },
+  "N": {
+   "item": "deadorbit:nanite_dust"
+  }
+ },
+ "result": {
+  "id": "deadorbit:purifier",
+  "count": 1
+ }
+}

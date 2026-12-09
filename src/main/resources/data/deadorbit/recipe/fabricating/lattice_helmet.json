@@ -1,0 +1,21 @@
+{
+ "type": "deadorbit:fabricating",
+ "ingredients": [
+  {
+   "item": "deadorbit:lattice_thread",
+   "count": 5
+  },
+  {
+   "item": "deadorbit:purified_nanites",
+   "count": 2
+  },
+  {
+   "item": "deadorbit:hive_tissue",
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "deadorbit:lattice_helmet",
+  "count": 1
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "type": "deadorbit:fabricating",
+ "ingredients": [
+  {
+   "item": "deadorbit:circuit_board",
+   "count": 1
+  },
+  {
+   "item": "deadorbit:drone_core",
+   "count": 1
+  },
+  {
+   "item": "deadorbit:refined_alloy",
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "deadorbit:power_cell",
+  "count": 1
+ }
+}

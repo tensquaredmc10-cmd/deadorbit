@@ -1,0 +1,21 @@
+{
+ "type": "deadorbit:fabricating",
+ "ingredients": [
+  {
+   "item": "deadorbit:refined_alloy",
+   "count": 1
+  },
+  {
+   "item": "minecraft:redstone",
+   "count": 2
+  },
+  {
+   "item": "minecraft:copper_ingot",
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "deadorbit:circuit_board",
+  "count": 1
+ }
+}

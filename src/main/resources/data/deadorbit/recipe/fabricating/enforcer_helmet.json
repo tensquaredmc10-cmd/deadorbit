@@ -1,0 +1,17 @@
+{
+ "type": "deadorbit:fabricating",
+ "ingredients": [
+  {
+   "item": "deadorbit:refined_alloy",
+   "count": 5
+  },
+  {
+   "item": "deadorbit:circuit_board",
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "deadorbit:enforcer_helmet",
+  "count": 1
+ }
+}

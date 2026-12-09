@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "deadorbit:block/purifier"
+  },
+  "facing=east": {
+   "model": "deadorbit:block/purifier",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "deadorbit:block/purifier",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "deadorbit:block/purifier",
+   "y": 270
+  }
+ }
+}

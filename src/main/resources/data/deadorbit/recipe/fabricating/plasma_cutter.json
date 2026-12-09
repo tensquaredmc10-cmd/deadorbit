@@ -1,0 +1,21 @@
+{
+ "type": "deadorbit:fabricating",
+ "ingredients": [
+  {
+   "item": "deadorbit:refined_alloy",
+   "count": 5
+  },
+  {
+   "item": "deadorbit:power_cell",
+   "count": 2
+  },
+  {
+   "item": "deadorbit:overclock_gland",
+   "count": 2
+  }
+ ],
+ "result": {
+  "id": "deadorbit:plasma_cutter",
+  "count": 1
+ }
+}

@@ -10,6 +10,15 @@ import net.minecraft.world.entity.EntityType;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
+import com.deadorbit.crafting.StationCrafting;
+import com.deadorbit.registry.ModBlocks;
+import com.deadorbit.registry.ModItems;
+import com.deadorbit.registry.ModRecipes;
+import com.deadorbit.system.ArmorSets;
+import com.deadorbit.system.Infection;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.item.ItemStack;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Supplier;
@@ -41,5 +50,55 @@ public final class DeadOrbitGameTests {
             }
             h.succeed();
         });
+    }
+
+    @GameTest(template = "arena")
+    public static void stationRecipesLoad(GameTestHelper h) {
+        var rm = h.getLevel().getRecipeManager();
+        int fab = rm.getAllRecipesFor(ModRecipes.FABRICATING.get()).size();
+        int pur = rm.getAllRecipesFor(ModRecipes.PURIFYING.get()).size();
+        if (fab < 25) h.fail("only " + fab + " fabricator recipes loaded");
+        if (pur < 8) h.fail("only " + pur + " purifier recipes loaded");
+        h.succeed();
+    }
+
+    @GameTest(template = "arena")
+    public static void fabricatorCrafts(GameTestHelper h) {
+        BlockPos rel = new BlockPos(2, 1, 2);
+        h.setBlock(rel, ModBlocks.FABRICATOR.get());
+        ServerPlayer p = (ServerPlayer) h.makeMockServerPlayerInLevel();
+        p.moveTo(h.absoluteVec(new net.minecraft.world.phys.Vec3(2.5, 1, 3.5)));
+        p.getInventory().add(new ItemStack(ModItems.SCRAP_METAL.get(), 3));
+        p.getInventory().add(new ItemStack(net.minecraft.world.item.Items.IRON_INGOT, 1));
+        StationCrafting.craft(p, DeadOrbit.id("fabricating/refined_alloy"), h.absolutePos(rel));
+        int alloy = p.getInventory().countItem(ModItems.REFINED_ALLOY.get());
+        if (alloy != 2) h.fail("expected 2 refined alloy, got " + alloy);
+        if (p.getInventory().countItem(ModItems.SCRAP_METAL.get()) != 0) h.fail("scrap not consumed");
+        h.succeed();
+    }
+
+    @GameTest(template = "arena")
+    public static void medicineWorks(GameTestHelper h) {
+        ServerPlayer p = (ServerPlayer) h.makeMockServerPlayerInLevel();
+        p.setHealth(4f);
+        ModItems.MED_GEL.get().finishUsingItem(new ItemStack(ModItems.MED_GEL.get()), h.getLevel(), p);
+        if (p.getHealth() < 7.9f) h.fail("med-gel did not heal: " + p.getHealth());
+        Infection.set(p, 60);
+        ModItems.LATTICE_ANTIGEN.get().finishUsingItem(new ItemStack(ModItems.LATTICE_ANTIGEN.get()), h.getLevel(), p);
+        if (Math.abs(Infection.get(p) - 10f) > 0.01f) h.fail("antigen should leave 10% infection, got " + Infection.get(p));
+        h.succeed();
+    }
+
+    @GameTest(template = "arena")
+    public static void armorSetBonuses(GameTestHelper h) {
+        ServerPlayer p = (ServerPlayer) h.makeMockServerPlayerInLevel();
+        p.setItemSlot(EquipmentSlot.HEAD, new ItemStack(ModItems.VANGUARD_HELMET.get()));
+        p.setItemSlot(EquipmentSlot.CHEST, new ItemStack(ModItems.VANGUARD_CHESTPLATE.get()));
+        p.setItemSlot(EquipmentSlot.LEGS, new ItemStack(ModItems.VANGUARD_LEGGINGS.get()));
+        if (ArmorSets.fullSet(p) != null) h.fail("3 pieces counted as a full set");
+        p.setItemSlot(EquipmentSlot.FEET, new ItemStack(ModItems.VANGUARD_BOOTS.get()));
+        if (!"vanguard".equals(ArmorSets.fullSet(p))) h.fail("vanguard set not detected");
+        if (ArmorSets.infectionFactor(p) >= 1f) h.fail("vanguard should resist infection");
+        h.succeed();
     }
 }

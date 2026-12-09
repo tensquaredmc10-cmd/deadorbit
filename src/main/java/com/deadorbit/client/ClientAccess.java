@@ -1,0 +1,13 @@
+package com.deadorbit.client;
+
+import com.deadorbit.crafting.Station;
+import net.minecraft.client.Minecraft;
+import net.minecraft.core.BlockPos;
+
+/** Only ever called on the client. */
+public final class ClientAccess {
+    public static void openStation(Station station, BlockPos pos) {
+        Minecraft.getInstance().setScreen(new StationScreen(station, pos));
+    }
+    private ClientAccess() {}
+}

@@ -1,0 +1,17 @@
+{
+ "type": "deadorbit:purifying",
+ "ingredients": [
+  {
+   "item": "minecraft:potion",
+   "count": 1
+  },
+  {
+   "item": "minecraft:charcoal",
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "deadorbit:filtered_water",
+  "count": 2
+ }
+}

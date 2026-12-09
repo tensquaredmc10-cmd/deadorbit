@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/orientable",
+ "textures": {
+  "front": "deadorbit:block/purifier_front",
+  "side": "deadorbit:block/purifier_side",
+  "top": "deadorbit:block/purifier_top"
+ }
+}

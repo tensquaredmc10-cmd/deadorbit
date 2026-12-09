@@ -1,0 +1,21 @@
+{
+ "type": "deadorbit:purifying",
+ "ingredients": [
+  {
+   "item": "deadorbit:purified_nanites",
+   "count": 2
+  },
+  {
+   "item": "deadorbit:acid_glob",
+   "count": 1
+  },
+  {
+   "item": "minecraft:glass_bottle",
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "deadorbit:suppressant_shot",
+  "count": 1
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "type": "deadorbit:purifying",
+ "ingredients": [
+  {
+   "item": "deadorbit:juggernaut_core",
+   "count": 1
+  },
+  {
+   "item": "deadorbit:lattice_antigen",
+   "count": 2
+  },
+  {
+   "item": "minecraft:nether_star",
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "deadorbit:purge_serum",
+  "count": 1
+ }
+}

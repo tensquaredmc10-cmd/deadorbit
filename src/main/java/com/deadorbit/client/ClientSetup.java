@@ -36,6 +36,7 @@ public final class ClientSetup {
         geo(e, ModEntities.JUGGERNAUT, "juggernaut", 1f, 1.1f);
         geo(e, ModEntities.HIVE_NODE, "hive_node", 1f, 1.0f);
         e.registerEntityRenderer(ModEntities.ACID_GLOB.get(), ThrownItemRenderer::new);
+        e.registerEntityRenderer(ModEntities.SCRAMBLER_GRENADE.get(), ThrownItemRenderer::new);
     }
 
     private static <T extends DOZombie> void geo(EntityRenderersEvent.RegisterRenderers e, Supplier<EntityType<T>> type, String name, float scale, float shadow) {

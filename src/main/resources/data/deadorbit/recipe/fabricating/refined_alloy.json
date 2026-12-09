@@ -1,0 +1,17 @@
+{
+ "type": "deadorbit:fabricating",
+ "ingredients": [
+  {
+   "item": "deadorbit:scrap_metal",
+   "count": 3
+  },
+  {
+   "item": "minecraft:iron_ingot",
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "deadorbit:refined_alloy",
+  "count": 2
+ }
+}

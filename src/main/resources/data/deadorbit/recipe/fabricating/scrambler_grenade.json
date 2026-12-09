@@ -1,0 +1,21 @@
+{
+ "type": "deadorbit:fabricating",
+ "ingredients": [
+  {
+   "item": "deadorbit:purified_nanites",
+   "count": 1
+  },
+  {
+   "item": "deadorbit:circuit_board",
+   "count": 1
+  },
+  {
+   "item": "deadorbit:scrap_metal",
+   "count": 2
+  }
+ ],
+ "result": {
+  "id": "deadorbit:scrambler_grenade",
+  "count": 2
+ }
+}
