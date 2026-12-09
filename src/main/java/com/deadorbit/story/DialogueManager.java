@@ -40,7 +40,7 @@ public final class DialogueManager {
         if (texts.isEmpty()) { texts.add("[Continue]"); shown.add(-1); }
         PENDING.put(p.getUUID(), new Pending(nodeId, shown, entityId, pos));
         String text = n.text().replace("{player}", p.getGameProfile().getName());
-        PacketDistributor.sendToPlayer(p, new DialoguePayload(nodeId, n.speaker(), text, texts));
+        com.deadorbit.network.Net.send(p, new DialoguePayload(nodeId, n.speaker(), text, texts));
         if (n.speaker().equals("WARDEN")) p.level().playSound(null, p.blockPosition(), com.deadorbit.registry.ModSounds.UI_WARDEN_VOICE.get(), SoundSource.VOICE, 0.6f, 1f);
     }
 

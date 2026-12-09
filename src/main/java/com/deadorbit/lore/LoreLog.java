@@ -21,7 +21,7 @@ public final class LoreLog {
             data.put(KEY, list);
             if (!data.contains(FIRST)) data.putString(FIRST, entry);
         }
-        PacketDistributor.sendToPlayer(p, new OpenLorePayload(entry, isNew));
+        com.deadorbit.network.Net.send(p, new OpenLorePayload(entry, isNew));
         if (isNew) com.deadorbit.story.Quests.check(p.serverLevel());
     }
 

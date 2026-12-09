@@ -52,7 +52,7 @@ public final class ModNetwork {
     }
 
     public static void sync(ServerPlayer p) {
-        PacketDistributor.sendToPlayer(p, new StatsPayload(p.getData(ModAttachments.INFECTION), p.getData(ModAttachments.STAMINA),
+        com.deadorbit.network.Net.send(p, new StatsPayload(p.getData(ModAttachments.INFECTION), p.getData(ModAttachments.STAMINA),
                 DeadOrbitConfig.MAX_STAMINA.get().floatValue(), p.getData(ModAttachments.ENERGY), p.getData(ModAttachments.SHIELD)));
     }
 

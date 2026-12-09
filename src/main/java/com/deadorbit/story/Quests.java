@@ -104,7 +104,7 @@ public final class Quests {
         StoryJson.Quest q = current(l);
         QuestPayload pl = q == null ? new QuestPayload(5, "", "", 0, 0)
                 : new QuestPayload(q.act(), q.title(), q.desc(), Math.min(progress(l, q), q.objective().count()), q.objective().count());
-        PacketDistributor.sendToAllPlayers(pl);
+        com.deadorbit.network.Net.sendAll(l.getServer(), pl);
     }
 
     // ---------- events ----------
