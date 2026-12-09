@@ -301,7 +301,11 @@ public final class DeadOrbitGameTests {
     public static void spireRegisteredAndArenaBuilds(GameTestHelper h) {
         var reg = h.getLevel().registryAccess();
         // The game-test server only creates vanilla dimensions; real worlds create every registered level stem.
-        if (!reg.registryOrThrow(net.minecraft.core.registries.Registries.LEVEL_STEM).containsKey(DeadOrbit.id("spire"))) h.fail("spire level stem not registered");
+        try (var in = DeadOrbit.class.getResourceAsStream("/data/deadorbit/dimension/spire.json")) {
+            var json = com.google.gson.JsonParser.parseReader(new java.io.InputStreamReader(in));
+            var parsed = net.minecraft.world.level.dimension.LevelStem.CODEC.parse(net.minecraft.resources.RegistryOps.create(com.mojang.serialization.JsonOps.INSTANCE, reg), json);
+            if (parsed.error().isPresent()) h.fail("spire dimension json invalid: " + parsed.error().get().message());
+        } catch (Exception ex) { h.fail("spire dimension json unreadable: " + ex); }
         if (!reg.registryOrThrow(net.minecraft.core.registries.Registries.DIMENSION_TYPE).containsKey(DeadOrbit.id("spire"))) h.fail("spire dimension type not registered");
         if (!reg.registryOrThrow(net.minecraft.core.registries.Registries.BIOME).containsKey(DeadOrbit.id("orbital_void"))) h.fail("orbital_void biome not registered");
         var level = h.getLevel();
