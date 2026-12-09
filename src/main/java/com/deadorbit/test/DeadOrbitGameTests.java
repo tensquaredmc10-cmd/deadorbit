@@ -137,4 +137,52 @@ public final class DeadOrbitGameTests {
             h.succeed();
         });
     }
+
+    private static ServerPlayer aegisPilot(GameTestHelper h) {
+        ServerPlayer p = (ServerPlayer) h.makeMockServerPlayerInLevel();
+        p.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+        p.setItemSlot(EquipmentSlot.HEAD, new ItemStack(ModItems.ORBITAL_HELMET.get()));
+        p.setItemSlot(EquipmentSlot.CHEST, new ItemStack(ModItems.ORBITAL_CHESTPLATE.get()));
+        p.setItemSlot(EquipmentSlot.LEGS, new ItemStack(ModItems.ORBITAL_LEGGINGS.get()));
+        p.setItemSlot(EquipmentSlot.FEET, new ItemStack(ModItems.ORBITAL_BOOTS.get()));
+        p.moveTo(h.absoluteVec(new net.minecraft.world.phys.Vec3(0.5, 1, 2.5)), -90f, 0f); // facing +X
+        p.setData(com.deadorbit.registry.ModAttachments.ENERGY, 100f);
+        return p;
+    }
+
+    @GameTest(template = "arena", timeoutTicks = 120)
+    public static void aegisPowersHit(GameTestHelper h) {
+        ServerPlayer p = aegisPilot(h);
+        var a = h.spawn(ModEntities.KEEPER.get(), new BlockPos(3, 1, 2));
+        var b = h.spawn(ModEntities.CRAWLER.get(), new BlockPos(4, 1, 2));
+        a.setNoAi(true); b.setNoAi(true);
+        float ha = a.getHealth();
+        com.deadorbit.system.TechSuits.handle(p, com.deadorbit.network.AbilityPayload.SHOCKWAVE);
+        if (a.getHealth() >= ha) h.fail("shockwave did no damage");
+        if (p.getData(com.deadorbit.registry.ModAttachments.ENERGY) > 60.1f) h.fail("shockwave cost not charged");
+        p.setData(com.deadorbit.registry.ModAttachments.ENERGY, 100f);
+        float hb = b.isAlive() ? b.getHealth() : 0;
+        com.deadorbit.system.TechSuits.handle(p, com.deadorbit.network.AbilityPayload.MISSILES);
+        if (b.isAlive() && b.getHealth() >= hb) h.fail("missiles did no damage");
+        // repulsor + energy gate
+        p.setData(com.deadorbit.registry.ModAttachments.ENERGY, 3f);
+        com.deadorbit.system.TechSuits.handle(p, com.deadorbit.network.AbilityPayload.REPULSOR);
+        if (p.getData(com.deadorbit.registry.ModAttachments.ENERGY) != 3f) h.fail("repulsor fired without enough energy");
+        h.succeed();
+    }
+
+    @GameTest(template = "arena", timeoutTicks = 160)
+    public static void aegisCoreBeamFiresAfterCharge(GameTestHelper h) {
+        ServerPlayer p = aegisPilot(h);
+        var j = h.spawn(ModEntities.JUGGERNAUT.get(), new BlockPos(4, 1, 2));
+        j.setNoAi(true);
+        h.runAfterDelay(2, () -> {
+            p.moveTo(p.getX(), p.getY(), p.getZ(), -90f, 0f);
+            com.deadorbit.system.TechSuits.handle(p, com.deadorbit.network.AbilityPayload.MEGA_BEAM);
+        });
+        h.runAfterDelay(60, () -> {
+            if (j.getHealth() >= j.getMaxHealth()) h.fail("core beam never hit the juggernaut");
+            h.succeed();
+        });
+    }
 }

@@ -40,7 +40,10 @@ public final class ClientEvents {
         }
     }
 
-    private static boolean jumpWasDown, jetUsed, thrusting;
+    private static boolean jumpWasDown, jetUsed, sneakWasDown;
+    public static int heavyIndex;
+
+    private static void send(int action) { PacketDistributor.sendToServer(new com.deadorbit.network.AbilityPayload(action)); }
 
     @SubscribeEvent
     public static void suit(ClientTickEvent.Post e) {
@@ -48,31 +51,32 @@ public final class ClientEvents {
         if (p == null || p.isSpectator()) return;
         boolean proto = com.deadorbit.system.TechSuits.prototype(p), orb = com.deadorbit.system.TechSuits.orbital(p);
         boolean jump = Minecraft.getInstance().options.keyJump.isDown();
+        boolean sneak = Minecraft.getInstance().options.keyShift.isDown();
         if (p.onGround()) jetUsed = false;
-        // Double jump (Prototype, and Orbital before hover kicks in)
-        if ((proto || orb) && jump && !jumpWasDown && !p.onGround() && !jetUsed && !p.getAbilities().flying && !p.isInWater()) {
+        // Prototype double jump
+        if (proto && jump && !jumpWasDown && !p.onGround() && !jetUsed && !p.isInWater()) {
             jetUsed = true;
             Vec3 v = p.getDeltaMovement();
             p.setDeltaMovement(v.x * 1.15, 0.62, v.z * 1.15);
             p.fallDistance = 0;
-            PacketDistributor.sendToServer(new com.deadorbit.network.AbilityPayload(com.deadorbit.network.AbilityPayload.JUMP_JET));
+            send(com.deadorbit.network.AbilityPayload.JUMP_JET);
         }
-        // Hover flight (Orbital): hold jump after the jet burst
-        boolean wantThrust = orb && jump && jetUsed && jumpWasDown && !p.onGround() && ClientStats.energy > 1 && !p.getAbilities().flying;
-        if (wantThrust) {
-            Vec3 v = p.getDeltaMovement();
-            p.setDeltaMovement(v.x * 1.03, Math.min(v.y + 0.11, 0.38), v.z * 1.03);
-            p.fallDistance = 0;
-        }
-        if (wantThrust != thrusting) {
-            thrusting = wantThrust;
-            PacketDistributor.sendToServer(new com.deadorbit.network.AbilityPayload(wantThrust ? com.deadorbit.network.AbilityPayload.THRUST_ON : com.deadorbit.network.AbilityPayload.THRUST_OFF));
+        // Orbital ground slam: sneak while airborne (and at least a few blocks up)
+        if (orb && sneak && !sneakWasDown && !p.onGround() && !p.isInWater() && ClientStats.energy >= com.deadorbit.system.TechSuits.COST_SLAM
+                && p.level().getBlockState(p.blockPosition().below(3)).isAir()) {
+            p.getAbilities().flying = false;
+            p.setDeltaMovement(0, -2.4, 0);
+            send(com.deadorbit.network.AbilityPayload.SLAM);
         }
         jumpWasDown = jump;
-        while (ClientSetup.WRIST_LASER.consumeClick())
-            if (orb) PacketDistributor.sendToServer(new com.deadorbit.network.AbilityPayload(com.deadorbit.network.AbilityPayload.LASER));
-        while (ClientSetup.SHOULDER_ROCKET.consumeClick())
-            if (orb) PacketDistributor.sendToServer(new com.deadorbit.network.AbilityPayload(com.deadorbit.network.AbilityPayload.ROCKET));
+        sneakWasDown = sneak;
+        if (!orb) { ClientSetup.WRIST_LASER.consumeClick(); ClientSetup.SHOULDER_ROCKET.consumeClick(); ClientSetup.CYCLE_POWER.consumeClick(); return; }
+        while (ClientSetup.WRIST_LASER.consumeClick()) send(com.deadorbit.network.AbilityPayload.REPULSOR);
+        while (ClientSetup.CYCLE_POWER.consumeClick()) {
+            heavyIndex = (heavyIndex + 1) % com.deadorbit.network.AbilityPayload.HEAVY.length;
+            p.playSound(net.minecraft.sounds.SoundEvents.UI_BUTTON_CLICK.value(), 0.4f, 1.8f);
+        }
+        while (ClientSetup.SHOULDER_ROCKET.consumeClick()) send(com.deadorbit.network.AbilityPayload.HEAVY[heavyIndex]);
     }
 
     @SubscribeEvent

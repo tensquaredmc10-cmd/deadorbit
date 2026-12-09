@@ -35,6 +35,11 @@ public final class Hud {
         int rx = g.guiWidth() - 150, ry = 8;
         g.fill(rx - 4, ry - 4, rx + 146, ry + (heavy != null ? 34 : 24), 0x880B0D10);
         g.drawString(mc.font, "AEGIS TACTICAL", rx, ry, 0xFFE8F4FF, false);
+        int[] costs = {60, 50, 40, 0};
+        int hi = ClientEvents.heavyIndex;
+        String power = com.deadorbit.network.AbilityPayload.HEAVY_NAMES[hi] + (costs[hi] > 0 ? " [" + costs[hi] + "]" : " [drain]");
+        g.drawString(mc.font, "[Z] " + power, 8, g.guiHeight() - 90, ClientStats.energy >= costs[hi] ? 0xFF7FB8FF : 0xFF6A7078, true);
+        g.drawString(mc.font, "[G] REPULSOR [8]  [H] USE", 8, g.guiHeight() - 80, 0xFFE8F4FF, true);
         g.drawString(mc.font, "Threats: " + list.size() + "   Evolved: " + evolved, rx, ry + 10, evolved > 0 ? RED : TEAL, false);
         if (heavy != null) {
             double dx = heavy.getX() - mc.player.getX(), dz = heavy.getZ() - mc.player.getZ();
