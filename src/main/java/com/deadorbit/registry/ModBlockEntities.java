@@ -14,5 +14,9 @@ public final class ModBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TerminalBlockEntity>> TERMINAL = BLOCK_ENTITIES.register("terminal",
             () -> BlockEntityType.Builder.of(TerminalBlockEntity::new, ModBlocks.TERMINAL.get()).build(null));
 
+    @SuppressWarnings("DataFlowIssue")
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.deadorbit.block.AutoTurretBlockEntity>> AUTO_TURRET = BLOCK_ENTITIES.register("auto_turret",
+            () -> BlockEntityType.Builder.of(com.deadorbit.block.AutoTurretBlockEntity::new, ModBlocks.AUTO_TURRET.get()).build(null));
+
     private ModBlockEntities() {}
 }

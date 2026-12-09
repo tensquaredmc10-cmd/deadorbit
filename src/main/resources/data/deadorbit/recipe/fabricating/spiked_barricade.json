@@ -1,0 +1,17 @@
+{
+ "type": "deadorbit:fabricating",
+ "ingredients": [
+  {
+   "item": "deadorbit:scrap_metal",
+   "count": 4
+  },
+  {
+   "item": "minecraft:iron_nugget",
+   "count": 6
+  }
+ ],
+ "result": {
+  "id": "deadorbit:spiked_barricade",
+  "count": 2
+ }
+}

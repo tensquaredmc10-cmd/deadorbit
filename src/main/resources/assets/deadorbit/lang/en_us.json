@@ -293,5 +293,11 @@
   "block.deadorbit.settlement_beacon": "Settlement Beacon",
   "entity.deadorbit.keeper_of_all": "The Keeper of All",
   "entity.deadorbit.lattice_conduit": "Lattice Conduit",
-  "survivor.deadorbit.awakened": "Awakened"
+  "survivor.deadorbit.awakened": "Awakened",
+  "item.deadorbit.bio_scanner": "Bio-Scanner",
+  "item.deadorbit.hover_bike": "Hover-Bike",
+  "block.deadorbit.scrap_barricade": "Scrap Barricade",
+  "block.deadorbit.spiked_barricade": "Spiked Barricade",
+  "block.deadorbit.auto_turret": "Auto Rail Turret",
+  "entity.deadorbit.hover_bike": "Hover-Bike"
 }

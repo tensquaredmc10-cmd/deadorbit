@@ -372,4 +372,40 @@ public final class DeadOrbitGameTests {
         }
         h.succeed();
     }
+
+    @GameTest(template = "arena", timeoutTicks = 100)
+    public static void turretShootsZombies(GameTestHelper h) {
+        BlockPos tp = new BlockPos(0, 1, 0);
+        h.setBlock(tp, ModBlocks.AUTO_TURRET.get());
+        var be = (com.deadorbit.block.AutoTurretBlockEntity) h.getBlockEntity(tp);
+        be.addAmmo(10);
+        var k = h.spawn(ModEntities.KEEPER.get(), new BlockPos(4, 1, 4));
+        k.setNoAi(true);
+        float hp = k.getHealth();
+        h.runAfterDelay(60, () -> {
+            if (k.getHealth() >= hp && k.isAlive()) h.fail("turret never hit the keeper");
+            if (be.ammo() >= 10) h.fail("turret used no ammo");
+            h.succeed();
+        });
+    }
+
+    @GameTest(template = "arena", timeoutTicks = 80)
+    public static void spikesHurtZombies(GameTestHelper h) {
+        h.setBlock(new BlockPos(2, 1, 2), ModBlocks.SPIKED_BARRICADE.get());
+        var c = h.spawn(ModEntities.CRAWLER.get(), new BlockPos(2, 1, 2));
+        c.setNoAi(true);
+        float hp = c.getHealth();
+        h.runAfterDelay(40, () -> { if (c.isAlive() && c.getHealth() >= hp) h.fail("spikes did nothing"); h.succeed(); });
+    }
+
+    @GameTest(template = "arena", timeoutTicks = 80)
+    public static void hoverBikeHovers(GameTestHelper h) {
+        var bike = h.spawn(com.deadorbit.registry.ModEntities.HOVER_BIKE.get(), new BlockPos(2, 3, 2));
+        h.runAfterDelay(50, () -> {
+            double above = bike.getY() - h.absolutePos(new BlockPos(2, 1, 2)).getY();
+            if (above < 0.5 || above > 1.6) h.fail("bike not hovering about 1 block up: " + above);
+            if (bike.fuel() <= 0) h.fail("bike spawned without fuel");
+            h.succeed();
+        });
+    }
 }

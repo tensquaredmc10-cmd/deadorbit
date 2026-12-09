@@ -106,6 +106,13 @@ public final class ModItems {
     public static final DeferredItem<net.minecraft.world.item.BlockItem> SETTLEMENT_BEACON = ITEMS.registerSimpleBlockItem(ModBlocks.SETTLEMENT_BEACON);
     public static final DeferredItem<DeferredSpawnEggItem> SURVIVOR_EGG = ITEMS.register("survivor_spawn_egg", () -> new DeferredSpawnEggItem(ModEntities.SURVIVOR, 0x6b5a40, 0x9aa4ad, new Item.Properties()));
 
+    // Stage 7: extras
+    public static final DeferredItem<net.minecraft.world.item.BlockItem> SCRAP_BARRICADE = ITEMS.registerSimpleBlockItem(ModBlocks.SCRAP_BARRICADE);
+    public static final DeferredItem<net.minecraft.world.item.BlockItem> SPIKED_BARRICADE = ITEMS.registerSimpleBlockItem(ModBlocks.SPIKED_BARRICADE);
+    public static final DeferredItem<net.minecraft.world.item.BlockItem> AUTO_TURRET = ITEMS.registerSimpleBlockItem(ModBlocks.AUTO_TURRET);
+    public static final DeferredItem<BioScannerItem> BIO_SCANNER = ITEMS.registerItem("bio_scanner", BioScannerItem::new, new Item.Properties().stacksTo(1));
+    public static final DeferredItem<HoverBikeItem> HOVER_BIKE = ITEMS.registerItem("hover_bike", HoverBikeItem::new, new Item.Properties().stacksTo(1).rarity(net.minecraft.world.item.Rarity.RARE));
+
     private static DeferredItem<DOArmorItem> armor(String set, ArmorItem.Type type, net.minecraft.core.Holder<net.minecraft.world.item.ArmorMaterial> mat, int dur) {
         return ITEMS.register(set + "_" + type.getName(), () -> new DOArmorItem(mat, type, new Item.Properties().durability(type.getDurability(dur)), set));
     }

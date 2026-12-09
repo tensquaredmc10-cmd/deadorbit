@@ -1,0 +1,25 @@
+{
+ "type": "deadorbit:fabricating",
+ "ingredients": [
+  {
+   "item": "deadorbit:refined_alloy",
+   "count": 4
+  },
+  {
+   "item": "deadorbit:circuit_board",
+   "count": 2
+  },
+  {
+   "item": "deadorbit:power_cell",
+   "count": 1
+  },
+  {
+   "item": "deadorbit:rail_slug",
+   "count": 8
+  }
+ ],
+ "result": {
+  "id": "deadorbit:auto_turret",
+  "count": 1
+ }
+}

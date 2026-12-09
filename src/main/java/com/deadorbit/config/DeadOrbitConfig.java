@@ -35,6 +35,7 @@ public final class DeadOrbitConfig {
     public static final ModConfigSpec.BooleanValue LIMB_DAMAGE;
     // Compat
     public static final ModConfigSpec.BooleanValue TACZ_INTEGRATION;
+    public static final ModConfigSpec.BooleanValue CUSTOM_TITLE_SCREEN;
 
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
@@ -80,6 +81,10 @@ public final class DeadOrbitConfig {
 
         b.push("compat");
         TACZ_INTEGRATION = b.comment("TaCZ gunfire counts as noise and can headshot when TaCZ is installed").define("taczIntegration", true);
+        b.pop();
+
+        b.push("client");
+        CUSTOM_TITLE_SCREEN = b.comment("Replace the vanilla title screen with the DEAD ORBIT menu").define("customTitleScreen", true);
         b.pop();
 
         SPEC = b.build();

@@ -1,0 +1,25 @@
+{
+ "type": "deadorbit:fabricating",
+ "ingredients": [
+  {
+   "item": "deadorbit:refined_alloy",
+   "count": 6
+  },
+  {
+   "item": "deadorbit:power_cell",
+   "count": 2
+  },
+  {
+   "item": "deadorbit:overclock_gland",
+   "count": 4
+  },
+  {
+   "item": "deadorbit:scrap_metal",
+   "count": 8
+  }
+ ],
+ "result": {
+  "id": "deadorbit:hover_bike",
+  "count": 1
+ }
+}

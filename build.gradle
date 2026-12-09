@@ -59,3 +59,11 @@ sourceSets.main.resources.srcDir generateModMetadata
 neoForge.ideSyncTask generateModMetadata
 
 tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+
+// Standalone resource pack zip (built from resourcepack/, which tools/gen_stage7.py generates)
+def resourcePackZip = tasks.register('resourcePackZip', Zip) {
+    archiveFileName = 'DEAD-ORBIT-Resource-Pack.zip'
+    destinationDirectory = layout.buildDirectory.dir('libs')
+    from('resourcepack')
+}
+tasks.named('build') { dependsOn resourcePackZip }

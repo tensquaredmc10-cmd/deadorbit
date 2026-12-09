@@ -39,6 +39,10 @@ public final class ClientSetup {
         e.registerEntityRenderer(ModEntities.SURVIVOR.get(), SurvivorRenderer::new);
         geo(e, ModEntities.LATTICE_CONDUIT, "lattice_conduit", 1f, 0.6f);
         e.registerEntityRenderer(ModEntities.KEEPER_OF_ALL.get(), BossRenderer::new);
+        e.registerEntityRenderer(ModEntities.HOVER_BIKE.get(), ctx -> new software.bernie.geckolib.renderer.GeoEntityRenderer<>(ctx,
+                new software.bernie.geckolib.model.DefaultedEntityGeoModel<com.deadorbit.entity.HoverBike>(DeadOrbit.id("hover_bike"))) {
+            { addRenderLayer(new software.bernie.geckolib.renderer.layer.AutoGlowingGeoLayer<>(this)); shadowRadius = 0.7f; }
+        });
         e.registerEntityRenderer(ModEntities.SCRAMBLER_GRENADE.get(), ThrownItemRenderer::new);
     }
 

@@ -2,11 +2,14 @@
  "replace": false,
  "values": [
   "deadorbit:arcology_plating",
+  "deadorbit:auto_turret",
   "deadorbit:cryo_pod",
   "deadorbit:emergency_light",
   "deadorbit:fabricator",
   "deadorbit:purifier",
   "deadorbit:rusted_plating",
-  "deadorbit:settlement_beacon"
+  "deadorbit:scrap_barricade",
+  "deadorbit:settlement_beacon",
+  "deadorbit:spiked_barricade"
  ]
 }

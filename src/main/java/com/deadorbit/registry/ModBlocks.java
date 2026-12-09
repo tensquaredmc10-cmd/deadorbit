@@ -43,5 +43,13 @@ public final class ModBlocks {
     public static final DeferredBlock<com.deadorbit.block.SettlementBeaconBlock> SETTLEMENT_BEACON = BLOCKS.register("settlement_beacon", () -> new com.deadorbit.block.SettlementBeaconBlock(
             BlockBehaviour.Properties.of().strength(3f, 12f).requiresCorrectToolForDrops().sound(SoundType.METAL).lightLevel(s -> 15)));
 
+    // Stage 7: base defence
+    public static final DeferredBlock<net.minecraft.world.level.block.Block> SCRAP_BARRICADE = BLOCKS.registerSimpleBlock("scrap_barricade",
+            BlockBehaviour.Properties.of().strength(6f, 30f).requiresCorrectToolForDrops().sound(SoundType.METAL));
+    public static final DeferredBlock<com.deadorbit.block.SpikedBarricadeBlock> SPIKED_BARRICADE = BLOCKS.register("spiked_barricade", () -> new com.deadorbit.block.SpikedBarricadeBlock(
+            BlockBehaviour.Properties.of().strength(3f, 10f).requiresCorrectToolForDrops().sound(SoundType.CHAIN).noOcclusion()));
+    public static final DeferredBlock<com.deadorbit.block.AutoTurretBlock> AUTO_TURRET = BLOCKS.register("auto_turret", () -> new com.deadorbit.block.AutoTurretBlock(
+            BlockBehaviour.Properties.of().strength(5f, 20f).requiresCorrectToolForDrops().sound(SoundType.NETHERITE_BLOCK).noOcclusion().lightLevel(s -> 4)));
+
     private ModBlocks() {}
 }

@@ -80,6 +80,12 @@ public final class ClientEvents {
     }
 
     @SubscribeEvent
+    public static void title(net.neoforged.neoforge.client.event.ScreenEvent.Opening e) {
+        if (e.getNewScreen() instanceof net.minecraft.client.gui.screens.TitleScreen && DeadOrbitConfig.CUSTOM_TITLE_SCREEN.get())
+            e.setNewScreen(new DOTitleScreen());
+    }
+
+    @SubscribeEvent
     public static void fog(ViewportEvent.ComputeFogColor e) {
         var level = Minecraft.getInstance().level;
         if (level == null || !HordeRules.isSignalStorm(level)) return;

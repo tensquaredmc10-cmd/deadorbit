@@ -33,6 +33,9 @@ public final class ModEntities {
             () -> EntityType.Builder.of(com.deadorbit.boss.KeeperOfAll::new, MobCategory.MONSTER).sized(2.4f, 6.0f).clientTrackingRange(16).fireImmune().build("keeper_of_all"));
     public static final DeferredHolder<EntityType<?>, EntityType<com.deadorbit.boss.LatticeConduit>> LATTICE_CONDUIT = mob("lattice_conduit", com.deadorbit.boss.LatticeConduit::new, 1.0f, 3.0f);
 
+    public static final DeferredHolder<EntityType<?>, EntityType<com.deadorbit.entity.HoverBike>> HOVER_BIKE = ENTITIES.register("hover_bike",
+            () -> EntityType.Builder.of(com.deadorbit.entity.HoverBike::new, MobCategory.MISC).sized(1.3f, 1.0f).clientTrackingRange(10).build("hover_bike"));
+
     public static final DeferredHolder<EntityType<?>, EntityType<AcidGlob>> ACID_GLOB = ENTITIES.register("acid_glob",
             () -> EntityType.Builder.<AcidGlob>of(AcidGlob::new, MobCategory.MISC).sized(0.3f, 0.3f).clientTrackingRange(4).updateInterval(10).build("acid_glob"));
 
