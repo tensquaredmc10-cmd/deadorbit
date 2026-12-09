@@ -42,7 +42,7 @@ public final class HardModeEvents {
     @SubscribeEvent
     public static void serverStarted(ServerStartedEvent e) {
         if (DeadOrbitConfig.DISABLE_NATURAL_REGEN.get())
-            e.getServer().getGameRules().getRule(GameRules.RULE_NATURALREGENERATION).set(false, e.getServer());
+            e.getServer().getGameRules().getRule(GameRules.RULE_NATURAL_REGENERATION).set(false, e.getServer());
     }
 
     @SubscribeEvent

@@ -17,7 +17,7 @@ import org.lwjgl.glfw.GLFW;
 
 import java.util.function.Supplier;
 
-@EventBusSubscriber(modid = DeadOrbit.MODID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
+@EventBusSubscriber(modid = DeadOrbit.MODID, value = Dist.CLIENT)
 public final class ClientSetup {
     public static final KeyMapping DODGE = new KeyMapping("key.deadorbit.dodge", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_V, "key.categories.deadorbit");
 

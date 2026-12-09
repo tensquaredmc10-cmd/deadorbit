@@ -12,7 +12,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
 import net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent;
 
-@EventBusSubscriber(modid = DeadOrbit.MODID, bus = EventBusSubscriber.Bus.MOD)
+@EventBusSubscriber(modid = DeadOrbit.MODID)
 public final class ModSetup {
     @SubscribeEvent
     public static void attributes(EntityAttributeCreationEvent e) {

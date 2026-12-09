@@ -12,7 +12,7 @@ import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 
-@EventBusSubscriber(modid = DeadOrbit.MODID, bus = EventBusSubscriber.Bus.MOD)
+@EventBusSubscriber(modid = DeadOrbit.MODID)
 public final class ModNetwork {
     public static final String DODGE_UNTIL = "deadorbit_dodge_until";
 
