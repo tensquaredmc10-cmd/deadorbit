@@ -76,7 +76,7 @@ public final class DeadOrbitConfig {
         HEADSHOT_MULTIPLIER = b.defineInRange("headshotMultiplier", 2.0, 1.0, 10.0);
         MAX_STAMINA = b.defineInRange("maxStamina", 100.0, 10.0, 1000.0);
         DODGE_STAMINA_COST = b.defineInRange("dodgeStaminaCost", 30.0, 0.0, 1000.0);
-        LIMB_DAMAGE = b.comment("Leg hits slow, arm hits weaken").define("limbDamage", true);
+        LIMB_DAMAGE = b.comment("Projectile hits to the legs slow the target").define("limbDamage", true);
         b.pop();
 
         b.push("compat");
