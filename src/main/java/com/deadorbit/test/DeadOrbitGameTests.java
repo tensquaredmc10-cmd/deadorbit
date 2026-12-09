@@ -280,6 +280,7 @@ public final class DeadOrbitGameTests {
         sv.hurt(h.getLevel().damageSources().mobAttack(k), 5);
         if (sv.getHealth() < hp) h.fail("hidden survivor was hurt by a zombie");
         sd.setHub(sv.blockPosition());
+        p.moveTo(sv.getX() + 1, sv.getY(), sv.getZ());
         sv.storyAction(p, "escort");
         if (!sv.exposed()) h.fail("escorted survivor should be exposed");
         h.runAfterDelay(25, () -> {
