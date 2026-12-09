@@ -1,0 +1,112 @@
+{
+ "format_version": "1.8.0",
+ "animations": {
+  "animation.security_drone.idle": {
+   "loop": true,
+   "animation_length": 2.0,
+   "bones": {
+    "drone": {
+     "position": {
+      "0.00": [
+       0,
+       0,
+       0
+      ],
+      "1.00": [
+       0,
+       1,
+       0
+      ],
+      "2.00": [
+       0,
+       0,
+       0
+      ]
+     },
+     "rotation": {
+      "0.00": [
+       0,
+       0,
+       0
+      ],
+      "2.00": [
+       0,
+       360,
+       0
+      ]
+     }
+    }
+   }
+  },
+  "animation.security_drone.walk": {
+   "loop": true,
+   "animation_length": 1.0,
+   "bones": {
+    "drone": {
+     "rotation": {
+      "0.00": [
+       15,
+       0,
+       0
+      ],
+      "1.00": [
+       15,
+       0,
+       0
+      ]
+     }
+    }
+   }
+  },
+  "animation.security_drone.attack": {
+   "loop": false,
+   "animation_length": 0.5,
+   "bones": {
+    "drone": {
+     "position": {
+      "0.00": [
+       0,
+       0,
+       0
+      ],
+      "0.10": [
+       0,
+       0,
+       -4
+      ],
+      "0.30": [
+       0,
+       0,
+       0
+      ]
+     }
+    }
+   }
+  },
+  "animation.security_drone.ability": {
+   "loop": false,
+   "animation_length": 0.3,
+   "bones": {
+    "drone": {
+     "position": {
+      "0.00": [
+       0,
+       0,
+       0
+      ],
+      "0.10": [
+       0,
+       0,
+       -4
+      ],
+      "0.30": [
+       0,
+       0,
+       0
+      ]
+     }
+    }
+   }
+  }
+ }
+}

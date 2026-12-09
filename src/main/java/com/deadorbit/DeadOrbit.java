@@ -23,6 +23,7 @@ public final class DeadOrbit {
         ModSounds.SOUNDS.register(modBus);
         ModAttachments.ATTACHMENTS.register(modBus);
         ModCreativeTabs.TABS.register(modBus);
+        ModLootModifiers.MODIFIERS.register(modBus);
         LOG.info("DEAD ORBIT: Pod 07 online.");
     }
 

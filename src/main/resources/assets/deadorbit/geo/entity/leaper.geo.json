@@ -1,0 +1,216 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.leaper",
+    "texture_width": 64,
+    "texture_height": 64,
+    "visible_bounds_width": 4,
+    "visible_bounds_height": 4,
+    "visible_bounds_offset": [
+     0,
+     1.5,
+     0
+    ]
+   },
+   "bones": [
+    {
+     "name": "root",
+     "pivot": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "body",
+     "pivot": [
+      0,
+      12,
+      0
+     ],
+     "parent": "root",
+     "rotation": [
+      70,
+      0,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -4,
+        4,
+        -2
+       ],
+       "size": [
+        8,
+        12,
+        4
+       ],
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "head",
+     "pivot": [
+      0,
+      13,
+      -7
+     ],
+     "parent": "root",
+     "cubes": [
+      {
+       "origin": [
+        -3.5,
+        11,
+        -14
+       ],
+       "size": [
+        7,
+        6,
+        7
+       ],
+       "uv": [
+        24,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "right_arm",
+     "pivot": [
+      -5,
+      12,
+      -6
+     ],
+     "parent": "root",
+     "rotation": [
+      -30,
+      0,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -8,
+        0,
+        -8
+       ],
+       "size": [
+        3,
+        13,
+        3
+       ],
+       "uv": [
+        52,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "left_arm",
+     "pivot": [
+      5,
+      12,
+      -6
+     ],
+     "parent": "root",
+     "rotation": [
+      -30,
+      0,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        5,
+        0,
+        -8
+       ],
+       "size": [
+        3,
+        13,
+        3
+       ],
+       "uv": [
+        0,
+        16
+       ]
+      }
+     ]
+    },
+    {
+     "name": "right_leg",
+     "pivot": [
+      -3,
+      8,
+      5
+     ],
+     "parent": "root",
+     "rotation": [
+      -40,
+      0,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -5,
+        0,
+        3
+       ],
+       "size": [
+        3,
+        9,
+        4
+       ],
+       "uv": [
+        12,
+        16
+       ]
+      }
+     ]
+    },
+    {
+     "name": "left_leg",
+     "pivot": [
+      3,
+      8,
+      5
+     ],
+     "parent": "root",
+     "rotation": [
+      -40,
+      0,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        2,
+        0,
+        3
+       ],
+       "size": [
+        3,
+        9,
+        4
+       ],
+       "uv": [
+        26,
+        16
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

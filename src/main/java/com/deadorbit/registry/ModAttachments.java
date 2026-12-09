@@ -13,7 +13,7 @@ public final class ModAttachments {
     public static final DeferredRegister<AttachmentType<?>> ATTACHMENTS = DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES, DeadOrbit.MODID);
 
     public static final Supplier<AttachmentType<Float>> INFECTION = ATTACHMENTS.register("infection",
-            () -> AttachmentType.builder(() -> 0f).serialize(Codec.FLOAT).copyOnDeath().build());
+            () -> AttachmentType.builder(() -> 0f).serialize(Codec.FLOAT).build());
 
     public static final Supplier<AttachmentType<Float>> STAMINA = ATTACHMENTS.register("stamina",
             () -> AttachmentType.builder(() -> 100f).serialize(Codec.FLOAT).build());
