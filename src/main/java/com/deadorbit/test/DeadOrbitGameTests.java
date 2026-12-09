@@ -298,16 +298,26 @@ public final class DeadOrbitGameTests {
     }
 
     @GameTest(template = "arena", timeoutTicks = 100)
-    public static void ascendBuildsArenaAndBoss(GameTestHelper h) {
-        ServerPlayer p = (ServerPlayer) h.makeMockServerPlayerInLevel();
-        com.deadorbit.story.Finale.ascend(p);
-        var spire = h.getLevel().getServer().getLevel(com.deadorbit.story.Finale.SPIRE);
-        if (spire == null) { h.fail("spire dimension not loaded"); return; }
-        if (p.level() != spire) h.fail("player not in spire");
-        if (spire.getBlockState(com.deadorbit.story.Finale.ARRIVAL.below()).isAir()) h.fail("arena floor missing under arrival");
-        var bosses = spire.getEntitiesOfClass(com.deadorbit.boss.KeeperOfAll.class, new net.minecraft.world.phys.AABB(com.deadorbit.story.Finale.CORE).inflate(10));
-        if (bosses.isEmpty()) h.fail("boss not spawned");
-        if (!com.deadorbit.story.StoryData.get(h.getLevel()).flag("ascended")) h.fail("ascended flag not set");
+    public static void spireRegisteredAndArenaBuilds(GameTestHelper h) {
+        var reg = h.getLevel().registryAccess();
+        // The game-test server only creates vanilla dimensions; real worlds create every registered level stem.
+        if (!reg.registryOrThrow(net.minecraft.core.registries.Registries.LEVEL_STEM).containsKey(DeadOrbit.id("spire"))) h.fail("spire level stem not registered");
+        if (!reg.registryOrThrow(net.minecraft.core.registries.Registries.DIMENSION_TYPE).containsKey(DeadOrbit.id("spire"))) h.fail("spire dimension type not registered");
+        if (!reg.registryOrThrow(net.minecraft.core.registries.Registries.BIOME).containsKey(DeadOrbit.id("orbital_void"))) h.fail("orbital_void biome not registered");
+        var level = h.getLevel();
+        BlockPos origin = h.absolutePos(new BlockPos(0, 60, 0));
+        var tpl = level.getStructureManager().get(DeadOrbit.id("spire_arena")).orElse(null);
+        if (tpl == null) { h.fail("spire arena template missing"); return; }
+        tpl.placeInWorld(level, origin, origin, new net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings(), level.random, 2);
+        BlockPos arrival = origin.offset(com.deadorbit.story.Finale.ARRIVAL.subtract(com.deadorbit.story.Finale.ARENA_ORIGIN));
+        BlockPos core = origin.offset(com.deadorbit.story.Finale.CORE.subtract(com.deadorbit.story.Finale.ARENA_ORIGIN));
+        if (level.getBlockState(arrival.below()).isAir()) h.fail("no floor under arrival point");
+        if (!level.getBlockState(arrival).isAir() || !level.getBlockState(arrival.above()).isAir()) h.fail("arrival point blocked");
+        if (level.getBlockState(core.below()).isAir()) h.fail("no floor under the core");
+        boolean gate = false;
+        for (BlockPos q : BlockPos.betweenClosed(arrival.offset(-3, -1, -3), arrival.offset(3, 2, 5)))
+            if (level.getBlockState(q).is(ModBlocks.UPLINK_GATE.get())) gate = true;
+        if (!gate) h.fail("return gate missing near arrival");
         h.succeed();
     }
 
