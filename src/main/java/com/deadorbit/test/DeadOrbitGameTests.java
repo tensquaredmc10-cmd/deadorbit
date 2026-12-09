@@ -296,4 +296,66 @@ public final class DeadOrbitGameTests {
         if (!sd.hasFragment(3) || !sd.hasFragment(7) || sd.hasFragment(1)) h.fail("fragment mask wrong");
         h.succeed();
     }
+
+    @GameTest(template = "arena", timeoutTicks = 100)
+    public static void ascendBuildsArenaAndBoss(GameTestHelper h) {
+        ServerPlayer p = (ServerPlayer) h.makeMockServerPlayerInLevel();
+        com.deadorbit.story.Finale.ascend(p);
+        var spire = h.getLevel().getServer().getLevel(com.deadorbit.story.Finale.SPIRE);
+        if (spire == null) { h.fail("spire dimension not loaded"); return; }
+        if (p.level() != spire) h.fail("player not in spire");
+        if (spire.getBlockState(com.deadorbit.story.Finale.ARRIVAL.below()).isAir()) h.fail("arena floor missing under arrival");
+        var bosses = spire.getEntitiesOfClass(com.deadorbit.boss.KeeperOfAll.class, new net.minecraft.world.phys.AABB(com.deadorbit.story.Finale.CORE).inflate(10));
+        if (bosses.isEmpty()) h.fail("boss not spawned");
+        if (!com.deadorbit.story.StoryData.get(h.getLevel()).flag("ascended")) h.fail("ascended flag not set");
+        h.succeed();
+    }
+
+    @GameTest(template = "arena", timeoutTicks = 60)
+    public static void bossIsSubduedNotKilled(GameTestHelper h) {
+        var boss = h.spawn(com.deadorbit.registry.ModEntities.KEEPER_OF_ALL.get(), new BlockPos(2, 1, 2));
+        boss.setNoAi(true);
+        boss.setHome(boss.position());
+        boss.setHealth(60f);
+        for (int i = 0; i < 10; i++) { boss.invulnerableTime = 0; boss.hurt(h.getLevel().damageSources().generic(), 40f); }
+        if (!boss.subdued()) h.fail("boss not subdued at low health");
+        if (!boss.isAlive() || boss.isRemoved()) h.fail("boss died instead of being subdued");
+        h.succeed();
+    }
+
+    @GameTest(template = "arena", timeoutTicks = 60)
+    public static void bossShieldedByConduits(GameTestHelper h) {
+        var boss = h.spawn(com.deadorbit.registry.ModEntities.KEEPER_OF_ALL.get(), new BlockPos(2, 1, 2));
+        boss.setHome(boss.position());
+        boss.setHealth(boss.getMaxHealth() * 0.5f);
+        h.runAfterDelay(5, () -> {
+            var conduits = h.getLevel().getEntitiesOfClass(com.deadorbit.boss.LatticeConduit.class, boss.getBoundingBox().inflate(40));
+            if (boss.phase() != 2) { h.fail("boss did not enter phase 2"); return; }
+            if (conduits.size() < 4) { h.fail("conduits not spawned: " + conduits.size()); return; }
+            float before = boss.getHealth();
+            boss.invulnerableTime = 0;
+            boss.hurt(h.getLevel().damageSources().generic(), 20f);
+            if (boss.getHealth() < before) h.fail("boss took damage while shielded");
+            conduits.forEach(c -> c.discard());
+            boss.invulnerableTime = 0;
+            boss.hurt(h.getLevel().damageSources().generic(), 20f);
+            if (boss.getHealth() >= before) h.fail("boss still immune after conduits fell");
+            h.succeed();
+        });
+    }
+
+    @GameTest(template = "arena")
+    public static void endingsReferenceChoices(GameTestHelper h) {
+        var sd = com.deadorbit.story.StoryData.get(h.getLevel());
+        sd.setSurvivor("mira", "saved");
+        sd.setSurvivor("ramos", "abandoned");
+        for (String kind : new String[]{"purge", "assimilate", "true"}) {
+            var lines = com.deadorbit.story.Finale.buildText(h.getLevel().getServer(), kind);
+            if (lines.size() < 5) h.fail(kind + " ending too short");
+            String all = String.join(" ", lines);
+            if (!all.contains("Mira")) h.fail(kind + " ending does not mention a saved survivor");
+            if (!all.contains("Ramos")) h.fail(kind + " ending does not mention an abandoned survivor");
+        }
+        h.succeed();
+    }
 }

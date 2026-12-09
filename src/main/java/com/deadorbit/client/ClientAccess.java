@@ -15,5 +15,8 @@ public final class ClientAccess {
     public static void openDialogue(com.deadorbit.network.DialoguePayload p) {
         Minecraft.getInstance().setScreen(new DialogueScreen(p));
     }
+    public static void openEnding(com.deadorbit.network.EndingPayload p) {
+        Minecraft.getInstance().setScreen(new EndingScreen(p));
+    }
     private ClientAccess() {}
 }

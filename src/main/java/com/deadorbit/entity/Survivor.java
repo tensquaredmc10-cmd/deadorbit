@@ -64,8 +64,10 @@ public class Survivor extends PathfinderMob implements GeoEntity {
     public void tick() {
         super.tick();
         if (!(level() instanceof ServerLevel sl)) return;
+        if (awakened()) return;
         StoryData sd = StoryData.get(sl);
         String st = sd.survivor(survivorName());
+        if (com.deadorbit.story.Finale.ending.equals("assimilate") && settled) { com.deadorbit.story.Finale.convert(sl, this); return; }
         if (!checked) {
             checked = true;
             // Structures repeat: only one copy of each named survivor may exist
@@ -86,8 +88,11 @@ public class Survivor extends PathfinderMob implements GeoEntity {
         Quests.check(sl);
     }
 
+    public void setAwakened() { entityData.set(NAME, "awakened"); settled = false; }
+    public boolean awakened() { return "awakened".equals(survivorName()); }
+
     /** Hidden survivors are invisible to the Lattice until you find them. */
-    public boolean exposed() { return escortBy != null || settled; }
+    public boolean exposed() { return (escortBy != null || settled) && !awakened(); }
 
     @Override
     public boolean hurt(DamageSource src, float amount) {
@@ -112,6 +117,7 @@ public class Survivor extends PathfinderMob implements GeoEntity {
     @Override
     protected InteractionResult mobInteract(Player player, InteractionHand hand) {
         if (hand != InteractionHand.MAIN_HAND) return InteractionResult.PASS;
+        if (player instanceof ServerPlayer sp && awakened()) { DialogueManager.open(sp, "s_awakened", getId(), null); return InteractionResult.SUCCESS; }
         if (player instanceof ServerPlayer sp) {
             String st = StoryData.get(sp.serverLevel()).survivor(survivorName());
             String node = switch (st) {
@@ -128,7 +134,7 @@ public class Survivor extends PathfinderMob implements GeoEntity {
     @Override
     public void die(DamageSource src) {
         super.die(src);
-        if (level() instanceof ServerLevel sl) {
+        if (level() instanceof ServerLevel sl && !awakened()) {
             StoryData.get(sl).setSurvivor(survivorName(), "dead");
             sl.getServer().getPlayerList().broadcastSystemMessage(Component.literal(displayName() + " is dead.").withStyle(ChatFormatting.DARK_RED), false);
         }

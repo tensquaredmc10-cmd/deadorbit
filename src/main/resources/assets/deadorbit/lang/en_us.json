@@ -290,5 +290,8 @@
   "item.deadorbit.uplink_key": "Uplink Key",
   "item.deadorbit.survivor_spawn_egg": "Survivor Spawn Egg",
   "entity.deadorbit.survivor": "Survivor",
-  "block.deadorbit.settlement_beacon": "Settlement Beacon"
+  "block.deadorbit.settlement_beacon": "Settlement Beacon",
+  "entity.deadorbit.keeper_of_all": "The Keeper of All",
+  "entity.deadorbit.lattice_conduit": "Lattice Conduit",
+  "survivor.deadorbit.awakened": "Awakened"
 }

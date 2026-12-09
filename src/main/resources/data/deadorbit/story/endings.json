@@ -1,0 +1,178 @@
+{
+ "purge": {
+  "title": "ENDING: PURGE",
+  "segments": [
+   {
+    "text": "The override burns through the spire like a fuse. Across the world, the teal light goes out of a billion veins at once."
+   },
+   {
+    "text": "The Keepers fall where they stand. Every one of them. Some of them were still humming."
+   },
+   {
+    "text": "The world goes silent. No storms. No hum. The arcologies creak in the wind and nothing answers."
+   },
+   {
+    "text": "At the settlement, {saved} hear the silence before anyone tells them. It's {saved_count} heartbeats now. They'll have to be enough.",
+    "if": "saved"
+   },
+   {
+    "text": "There is no one waiting at the settlement. There never was.",
+    "if": "nosaved"
+   },
+   {
+    "text": "You think about {abandoned}. You told them you couldn't take them. You never went back. Now there's nothing left out there to go back from.",
+    "if": "abandoned"
+   },
+   {
+    "text": "{dead} did not live to hear it.",
+    "if": "dead"
+   },
+   {
+    "text": "{hives} zones you burned clean before the end. It made no difference to the ones who were already kept. It made all the difference to the ones who weren't.",
+    "if": "cleared"
+   },
+   {
+    "text": "WARDEN's last transmission is a single word before the channel dies: 'Thank you.' You never decide whether it meant it.",
+    "if": "trusted"
+   },
+   {
+    "text": "WARDEN does not say anything at all. The channel simply stops.",
+    "if": "untrusted"
+   },
+   {
+    "text": "Iris Vale's directive is gone. So is everyone it was protecting. Earth is quiet, and healing, and very, very empty."
+   },
+   {
+    "text": "- THE WORLD IS SILENT. Free play continues. The Lattice is gone for good. -"
+   }
+  ]
+ },
+ "assimilate": {
+  "title": "ENDING: ASSIMILATE",
+  "segments": [
+   {
+    "text": "You put your hand on the core and the swarm pours into you like cold water. It is enormous. It is patient. It is so, so tired."
+   },
+   {
+    "text": "Iris Vale's voice thins and fades. Yours takes its place in a billion nanites."
+   },
+   {
+    "text": "Down on the surface, every Keeper turns toward the sky at the same moment. Then they turn away from you. Forever."
+   },
+   {
+    "text": "At the settlement, {saved} stop mid-sentence, and stand very still, and begin to hum. You made sure they'd be preserved. You made sure of it.",
+    "if": "saved"
+   },
+   {
+    "text": "{abandoned} - wherever you left them - are kept now, too. You find you can feel exactly where they're standing.",
+    "if": "abandoned"
+   },
+   {
+    "text": "WARDEN reports for duty. It sounds relieved to have someone to obey. You are not sure that's a good sign, for either of you.",
+    "if": "trusted"
+   },
+   {
+    "text": "WARDEN reports for duty. It doesn't ask questions any more. Neither do you.",
+    "if": "untrusted"
+   },
+   {
+    "text": "You walk the ruins and nothing touches you. Nothing will ever touch you again. That was the deal, and you took it."
+   },
+   {
+    "text": "- THE LATTICE HAS A NEW MIND. Zombies will never attack you again. Free play continues. -"
+   }
+  ]
+ },
+ "true": {
+  "title": "ENDING: PRESERVE EVERY HUMAN'S CHOICE",
+  "segments": [
+   {
+    "text": "You play the seven notes in the order the Keepers taught you. WARDEN carries them the last few meters, through a door only something inside the swarm could open."
+   },
+   {
+    "text": "Iris Vale speaks the new directive with you, in the voice from every log: 'Preserve every human's choice.'"
+   },
+   {
+    "text": "The swarm considers this for a very long time. Then, for the first time, it asks a question back."
+   },
+   {
+    "text": "Across the world, a Keeper blinks. Then another. It will take years. Some of them will choose to stay as they are. That's allowed now."
+   },
+   {
+    "text": "{saved} are standing at the edge of the settlement when the first of the woken walk in out of the dark. They put the kettle on.",
+    "if": "saved"
+   },
+   {
+    "text": "The first of the woken find an empty beacon and keep walking. Someone will build another one.",
+    "if": "nosaved"
+   },
+   {
+    "text": "Somewhere out there, {abandoned} are still waiting for you to come back. Now you finally can.",
+    "if": "abandoned"
+   },
+   {
+    "text": "{dead} will not wake up. The swarm couldn't keep them, and neither could you. You remember them anyway.",
+    "if": "dead"
+   },
+   {
+    "text": "{hives} cleared zones become the first gardens. Teal light threads through the soil instead of through people.",
+    "if": "cleared"
+   },
+   {
+    "text": "You opened Vault C-3 together. WARDEN keeps the door open now - all of them. It says it's practicing.",
+    "if": "together"
+   },
+   {
+    "text": "WARDEN chooses a new directive for itself. It won't tell you what it is. It says some choices should be private."
+   },
+   {
+    "text": "Iris Vale's last words before her voice dissolves into the swarm: \"Help can be real even when the helper isn't. I wrote that about the steward, the morning I made it. I didn't know I was writing it about me. Thank you for letting us both be real.\"",
+    "if": "first_pod"
+   },
+   {
+    "text": "Iris Vale's last words before her voice dissolves into the swarm: \"The first thing of mine you ever read was '{first}'. I wrote every line of it hoping it would be you reading. It was. It was you.\"",
+    "if": "first_other"
+   },
+   {
+    "text": "- THE KEEPERS ARE WAKING. Free play continues; horde spawns fade and Keepers near you slowly become people again. -"
+   }
+  ]
+ },
+ "titles": {
+  "corrupted": "Corrupted Sector",
+  "pod07_first": "If This Terminal Is Lit",
+  "pod07_roster": "Cryo Ward C - Roster",
+  "pod07_maintenance": "Sublevel C Work Orders",
+  "pod07_kit": "Emergency Kit - Ward C",
+  "vault_letter": "For the One Who Kept Sleeping",
+  "vault_steward": "Process Lineage: FACILITY STEWARD",
+  "ruin_release": "THE LATTICE: Earth Heals Itself",
+  "ruin_evac": "Evacuation Order 9",
+  "ruin_hum": "Security Officer Ramos",
+  "ruin_family": "Note Taped to Apartment 4417",
+  "ruin_daylight": "Field Test 3: Exposure",
+  "ruin_quarantine": "Infection Is A Meter, Not A Moment",
+  "ruin_noise": "Okafor, Tier 41",
+  "lab_directive": "The Directive",
+  "lab_bodies": "Lattice Optimization Report 0004",
+  "lab_keepers": "Why We Call Them Keepers",
+  "lab_override": "On Locks",
+  "lab_evolution": "Adaptive Variants",
+  "lab_steward": "Facility Steward Personality Spec",
+  "lab_prototype": "Project Jump-Jet: Prototype Notes",
+  "lab_signal": "Resonance",
+  "nest_hive": "Hive Node Survey",
+  "nest_song": "Unknown Survivor",
+  "relay_uplink": "Orbital Uplink Spire",
+  "relay_aegis": "Orbital Aegis Suit",
+  "relay_last": "Going Up",
+  "shard_kid": "Recorded on a Child's Tablet",
+  "shard_medic": "Field Medic Journal",
+  "shard_engineer": "Engineer Hollis",
+  "shard_guard": "Checkpoint Delta",
+  "shard_pilot": "Shuttle Pilot Ndiaye",
+  "shard_choice": "Unsent Message",
+  "shard_warden": "Survivor Camp 9",
+  "shard_drone": "Security Drone Integration"
+ }
+}

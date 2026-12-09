@@ -29,6 +29,10 @@ public final class ModEntities {
     public static final DeferredHolder<EntityType<?>, EntityType<com.deadorbit.entity.Survivor>> SURVIVOR = ENTITIES.register("survivor",
             () -> EntityType.Builder.of(com.deadorbit.entity.Survivor::new, MobCategory.CREATURE).sized(0.6f, 1.8f).clientTrackingRange(10).build("survivor"));
 
+    public static final DeferredHolder<EntityType<?>, EntityType<com.deadorbit.boss.KeeperOfAll>> KEEPER_OF_ALL = ENTITIES.register("keeper_of_all",
+            () -> EntityType.Builder.of(com.deadorbit.boss.KeeperOfAll::new, MobCategory.MONSTER).sized(2.4f, 6.0f).clientTrackingRange(16).fireImmune().build("keeper_of_all"));
+    public static final DeferredHolder<EntityType<?>, EntityType<com.deadorbit.boss.LatticeConduit>> LATTICE_CONDUIT = mob("lattice_conduit", com.deadorbit.boss.LatticeConduit::new, 1.0f, 3.0f);
+
     public static final DeferredHolder<EntityType<?>, EntityType<AcidGlob>> ACID_GLOB = ENTITIES.register("acid_glob",
             () -> EntityType.Builder.<AcidGlob>of(AcidGlob::new, MobCategory.MISC).sized(0.3f, 0.3f).clientTrackingRange(4).updateInterval(10).build("acid_glob"));
 

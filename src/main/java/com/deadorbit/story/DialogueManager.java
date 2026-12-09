@@ -77,6 +77,8 @@ public final class DialogueManager {
             case "flag" -> sd.flag(r[1]);
             case "noflag" -> !sd.flag(r[1]);
             case "trust" -> sd.trust() >= Integer.parseInt(r[1]);
+            case "true_ending" -> Finale.trueEndingAvailable(sd);
+            case "not_true_ending" -> !Finale.trueEndingAvailable(sd);
             case "item" -> count(p, r[1] + ":" + r[2]) >= Integer.parseInt(r[3]);
             default -> true;
         };
@@ -111,6 +113,7 @@ public final class DialogueManager {
                 if (p.level().getEntity(entityId) instanceof Survivor sv) sv.storyAction(p, e[0]);
             }
             case "open_door" -> openDoor(p, pos);
+            case "ending" -> Finale.execute(p, e[1]);
             case "service" -> service(p, e[1], entityId);
             default -> DeadOrbit.LOG.warn("DEAD ORBIT: unknown dialogue effect {}", eff);
         }

@@ -23,7 +23,7 @@ public final class ModBlocks {
             BlockBehaviour.Properties.of().strength(-1f, 3600000f).sound(SoundType.AMETHYST).lightLevel(s -> 10)));
     public static final DeferredBlock<com.deadorbit.block.SealedDoorBlock> SEALED_BLAST_DOOR = BLOCKS.register("sealed_blast_door", () -> new com.deadorbit.block.SealedDoorBlock(
             BlockBehaviour.Properties.of().strength(-1f, 3600000f).sound(SoundType.NETHERITE_BLOCK)));
-    public static final DeferredBlock<net.minecraft.world.level.block.Block> UPLINK_GATE = BLOCKS.register("uplink_gate", () -> new net.minecraft.world.level.block.Block(
+    public static final DeferredBlock<com.deadorbit.block.UplinkGateBlock> UPLINK_GATE = BLOCKS.register("uplink_gate", () -> new com.deadorbit.block.UplinkGateBlock(
             BlockBehaviour.Properties.of().strength(-1f, 3600000f).sound(SoundType.NETHERITE_BLOCK).lightLevel(s -> 12)));
     public static final DeferredBlock<net.minecraft.world.level.block.Block> ARCOLOGY_PLATING = BLOCKS.registerSimpleBlock("arcology_plating",
             BlockBehaviour.Properties.of().strength(4f, 8f).requiresCorrectToolForDrops().sound(SoundType.METAL));

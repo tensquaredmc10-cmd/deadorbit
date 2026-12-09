@@ -29,6 +29,8 @@ public final class ModSetup {
         e.put(ModEntities.JUGGERNAUT.get(), Juggernaut.attributes().build());
         e.put(ModEntities.HIVE_NODE.get(), HiveNode.attributes().build());
         e.put(ModEntities.SURVIVOR.get(), com.deadorbit.entity.Survivor.attributes().build());
+        e.put(ModEntities.KEEPER_OF_ALL.get(), com.deadorbit.boss.KeeperOfAll.attributes().build());
+        e.put(ModEntities.LATTICE_CONDUIT.get(), com.deadorbit.boss.LatticeConduit.attributes().build());
     }
 
     @SubscribeEvent

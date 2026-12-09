@@ -37,6 +37,8 @@ public final class ClientSetup {
         geo(e, ModEntities.HIVE_NODE, "hive_node", 1f, 1.0f);
         e.registerEntityRenderer(ModEntities.ACID_GLOB.get(), ThrownItemRenderer::new);
         e.registerEntityRenderer(ModEntities.SURVIVOR.get(), SurvivorRenderer::new);
+        geo(e, ModEntities.LATTICE_CONDUIT, "lattice_conduit", 1f, 0.6f);
+        e.registerEntityRenderer(ModEntities.KEEPER_OF_ALL.get(), BossRenderer::new);
         e.registerEntityRenderer(ModEntities.SCRAMBLER_GRENADE.get(), ThrownItemRenderer::new);
     }
 

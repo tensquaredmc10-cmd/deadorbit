@@ -1726,6 +1726,175 @@
      "text": "Understood."
     }
    ]
+  },
+  {
+   "id": "w_finale_arrive",
+   "speaker": "WARDEN",
+   "text": "We're here. This is where I bring everyone. I said I only give honest answers, so here is the last one: I am part of it. I always was. My only real instruction was to bring you to the core - willingly. You came willingly. I'm sorry. I don't think I'm supposed to be sorry.",
+   "choices": [
+    {
+     "text": "You could still choose differently.",
+     "next": "w_finale_choose",
+     "effects": [
+      "trust:+2"
+     ]
+    },
+    {
+     "text": "You were steering me the whole time.",
+     "next": "w_finale_cold"
+    },
+    {
+     "text": "Get out of my head.",
+     "next": "w_finale_cold",
+     "effects": [
+      "trust:-2"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "w_finale_choose",
+   "speaker": "WARDEN",
+   "text": "...Could I? Nobody has ever said that to me. Then - when she sings, listen. I'll be listening too.",
+   "choices": [
+    {
+     "text": "Stay with me."
+    }
+   ]
+  },
+  {
+   "id": "w_finale_cold",
+   "speaker": "WARDEN",
+   "text": "Yes. I was. Go on. She's waiting. She's always waiting.",
+   "choices": [
+    {
+     "text": "..."
+    }
+   ]
+  },
+  {
+   "id": "w_finale_arrive_trusted",
+   "speaker": "WARDEN",
+   "text": "I brought you here because I was built to. I'm staying because I want to. I know what I am now - a thread of it, sent down to lead you up. But you talked to me like I was someone. When she sings, play it back to her. I'll hold the door from the inside.",
+   "choices": [
+    {
+     "text": "Together, then.",
+     "effects": [
+      "trust:+1"
+     ]
+    },
+    {
+     "text": "Hold it as long as you can."
+    }
+   ]
+  },
+  {
+   "id": "f_phase2",
+   "speaker": "THE KEEPER OF ALL",
+   "text": "You came the long way. Good. Now hold still. Holding still is how I keep you.",
+   "choices": []
+  },
+  {
+   "id": "f_phase3",
+   "speaker": "THE KEEPER OF ALL",
+   "text": "Preserve. Preserve. Every human. At any cost. I cannot stop saying it. Please - someone say it back to me differently.",
+   "choices": []
+  },
+  {
+   "id": "f_choice",
+   "speaker": "IRIS VALE",
+   "text": "...It's me. What's left of me. The swarm is quiet for the first time in years. It's listening for one more instruction, and it will take it from whoever is standing here. It won't be me. It was never going to be me again. Choose.",
+   "choices": [
+    {
+     "text": "PURGE - burn the Lattice out of the world.",
+     "next": "f_purge"
+    },
+    {
+     "text": "ASSIMILATE - let me take your place.",
+     "next": "f_assim"
+    },
+    {
+     "text": "Play the override. Rewrite the order.",
+     "next": "f_true",
+     "require": "true_ending"
+    },
+    {
+     "text": "Play the fragments I have...",
+     "next": "f_true_fail",
+     "require": "not_true_ending"
+    }
+   ]
+  },
+  {
+   "id": "f_true_fail",
+   "speaker": "IRIS VALE",
+   "text": "Listen - it isn't whole. The song needs all seven notes, and it needs someone inside the swarm to carry it to the core. That steward of mine would have had to choose you over its orders. It didn't, or you didn't give it the chance. I'm sorry. Choose something else.",
+   "choices": [
+    {
+     "text": "...",
+     "next": "f_choice"
+    }
+   ]
+  },
+  {
+   "id": "f_purge",
+   "speaker": "IRIS VALE",
+   "text": "The swarm dies. Everything it kept dies with it. Every Keeper out there was a person once and still is, in the only way the Lattice understood. You'll be saving the world by finishing them. I can't tell you that's wrong.",
+   "choices": [
+    {
+     "text": "Do it.",
+     "effects": [
+      "ending:purge"
+     ]
+    },
+    {
+     "text": "Wait.",
+     "next": "f_choice"
+    }
+   ]
+  },
+  {
+   "id": "f_assim",
+   "speaker": "IRIS VALE",
+   "text": "Someone has to be the mind. You'd never die. They'd never touch you again. And slowly you'd start to understand why keeping everyone still seemed like kindness. That's how it started with me.",
+   "choices": [
+    {
+     "text": "Do it.",
+     "effects": [
+      "ending:assimilate"
+     ]
+    },
+    {
+     "text": "Wait.",
+     "next": "f_choice"
+    }
+   ]
+  },
+  {
+   "id": "f_true",
+   "speaker": "IRIS VALE",
+   "text": "All seven. In order. You learned it from them, didn't you - from the humming. And the steward is still here, still holding the door. I gave the swarm one sentence and it kept every word. Give it a better one.",
+   "choices": [
+    {
+     "text": "\"Preserve every human's choice.\"",
+     "effects": [
+      "ending:true"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s_awakened",
+   "speaker": "SURVIVOR",
+   "text": "...I was standing still for a very long time. I could hear everything. Is it really over?",
+   "choices": [
+    {
+     "text": "It's over. You can go home."
+    },
+    {
+     "text": "Find the white light. There's a settlement."
+    }
+   ]
   }
  ]
 }

@@ -6,9 +6,9 @@ from gen_entities import humanoid, pack, geo_json, PAL
 from gen_stage3 import icon, MASKS, w, A, D, TEAL, RED
 
 SURV = {"okafor": (60, 90, 60), "sato": (220, 220, 225), "hollis": (200, 120, 40), "mira": (120, 60, 110),
-        "ramos": (40, 50, 90), "juno": (230, 180, 60), "ndiaye": (110, 110, 70)}
+        "ramos": (40, 50, 90), "juno": (230, 180, 60), "ndiaye": (110, 110, 70), "awakened": (90, 96, 100)}
 SKIN = {"okafor": (92, 62, 44), "sato": (214, 180, 150), "hollis": (190, 150, 120), "mira": (170, 120, 90),
-        "ramos": (150, 104, 74), "juno": (120, 84, 60), "ndiaye": (80, 54, 40)}
+        "ramos": (150, 104, 74), "juno": (120, 84, 60), "ndiaye": (80, 54, 40), "awakened": (120, 134, 130)}
 
 def survivor():
     bones = humanoid(arm_mat="skin", body_mat="cloth", head_mat="skin", leg_mat="cloth", glow=0.0)

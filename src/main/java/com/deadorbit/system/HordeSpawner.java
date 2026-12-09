@@ -19,6 +19,7 @@ public final class HordeSpawner {
     private record Entry(EntityType<? extends DOZombie> type, int weight) {}
 
     public static void tick(ServerLevel level) {
+        if (!com.deadorbit.story.Finale.ending.isEmpty()) return;
         boolean storm = HordeRules.isSignalStorm(level);
         int interval = storm ? 100 : (HordeRules.isNight(level) ? 200 : 400);
         if (level.getGameTime() % interval != 0) return;

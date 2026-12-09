@@ -22,7 +22,7 @@ public final class Infection {
     public static void set(ServerPlayer p, float v) { p.setData(ModAttachments.INFECTION, Math.max(0f, Math.min(100f, v))); }
 
     public static void add(ServerPlayer p, float v) {
-        if (p.isCreative() || p.isSpectator()) return;
+        if (p.isCreative() || p.isSpectator() || com.deadorbit.story.Finale.ending.equals("assimilate")) return;
         set(p, get(p) + v);
     }
 
