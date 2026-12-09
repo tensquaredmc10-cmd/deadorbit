@@ -76,6 +76,12 @@ public class KeeperOfAll extends Monster implements GeoEntity {
     public boolean subdued() { return entityData.get(SUBDUED); }
     public void setHome(Vec3 v) { home = v; }
 
+    @Override protected net.minecraft.sounds.SoundEvent getAmbientSound() { return com.deadorbit.registry.ModSounds.ENTITY_KEEPER_OF_ALL_IDLE.get(); }
+    @Override protected net.minecraft.sounds.SoundEvent getHurtSound(DamageSource s) { return com.deadorbit.registry.ModSounds.ENTITY_KEEPER_OF_ALL_HURT.get(); }
+    @Override protected net.minecraft.sounds.SoundEvent getDeathSound() { return com.deadorbit.registry.ModSounds.ENTITY_KEEPER_OF_ALL_DEATH.get(); }
+    @Override public int getAmbientSoundInterval() { return 160; }
+    @Override protected float getSoundVolume() { return 3f; }
+
     @Override protected void registerGoals() { targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(this, Player.class, false)); }
     @Override public boolean removeWhenFarAway(double d) { return false; }
     @Override public boolean causeFallDamage(float a, float b, DamageSource s) { return false; }
@@ -186,7 +192,7 @@ public class KeeperOfAll extends Monster implements GeoEntity {
             if (p instanceof ServerPlayer sp) Infection.add(sp, 3f);
         }
         sl.sendParticles(ParticleTypes.SWEEP_ATTACK, getX(), getY(1), getZ(), 12, r / 2, 0.5, r / 2, 0);
-        sl.playSound(null, blockPosition(), SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.HOSTILE, 3f, 0.5f);
+        sl.playSound(null, blockPosition(), com.deadorbit.registry.ModSounds.ENTITY_KEEPER_OF_ALL_ATTACK.get(), SoundSource.HOSTILE, 3f, 1f);
     }
 
     private void beam(ServerLevel sl, LivingEntity t, float dmg) {
@@ -199,7 +205,7 @@ public class KeeperOfAll extends Monster implements GeoEntity {
             t.hurt(damageSources().indirectMagic(this, this), dmg);
             if (t instanceof ServerPlayer sp) Infection.add(sp, 5f);
         }
-        sl.playSound(null, blockPosition(), SoundEvents.BEACON_POWER_SELECT, SoundSource.HOSTILE, 3f, 0.5f);
+        sl.playSound(null, blockPosition(), com.deadorbit.registry.ModSounds.ENTITY_KEEPER_OF_ALL_ABILITY.get(), SoundSource.HOSTILE, 3f, 1f);
     }
 
     private void summon(ServerLevel sl, EntityType<? extends DOZombie> type, int n) {

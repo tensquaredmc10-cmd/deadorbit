@@ -299,5 +299,17 @@
   "block.deadorbit.scrap_barricade": "Scrap Barricade",
   "block.deadorbit.spiked_barricade": "Spiked Barricade",
   "block.deadorbit.auto_turret": "Auto Rail Turret",
-  "entity.deadorbit.hover_bike": "Hover-Bike"
+  "entity.deadorbit.hover_bike": "Hover-Bike",
+  "subtitles.deadorbit.entity.security_drone.idle": "Security Drone - Idle",
+  "subtitles.deadorbit.entity.security_drone.hurt": "Security Drone - Hurt",
+  "subtitles.deadorbit.entity.security_drone.death": "Security Drone - Death",
+  "subtitles.deadorbit.entity.security_drone.attack": "Security Drone - Attack",
+  "subtitles.deadorbit.entity.security_drone.ability": "Security Drone - Ability",
+  "subtitles.deadorbit.entity.lattice_conduit.idle": "Lattice Conduit - Idle",
+  "subtitles.deadorbit.entity.lattice_conduit.hurt": "Lattice Conduit - Hurt",
+  "subtitles.deadorbit.entity.lattice_conduit.death": "Lattice Conduit - Death",
+  "subtitles.deadorbit.entity.lattice_conduit.attack": "Lattice Conduit - Attack",
+  "subtitles.deadorbit.entity.lattice_conduit.ability": "Lattice Conduit - Ability",
+  "subtitles.deadorbit.music.keeper_of_all": "Keeper Of All",
+  "subtitles.deadorbit.music.signal_storm": "Signal Storm"
 }

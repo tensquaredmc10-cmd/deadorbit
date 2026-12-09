@@ -422,4 +422,22 @@ public final class DeadOrbitGameTests {
         ServerPlayer p = (ServerPlayer) h.makeMockServerPlayerInLevel();
         p.moveTo(h.absoluteVec(new net.minecraft.world.phys.Vec3(0.5, 1, 0.5)));
     }
+
+    @GameTest(template = "arena")
+    public static void everySoundHasAFile(GameTestHelper h) {
+        try (var in = DeadOrbit.class.getResourceAsStream("/assets/deadorbit/sounds.json")) {
+            var root = com.google.gson.JsonParser.parseReader(new java.io.InputStreamReader(in)).getAsJsonObject();
+            int files = 0;
+            for (var ev : root.entrySet()) {
+                if (net.minecraft.core.registries.BuiltInRegistries.SOUND_EVENT.get(DeadOrbit.id(ev.getKey())) == null) h.fail("sound event not registered: " + ev.getKey());
+                for (var snd : ev.getValue().getAsJsonObject().getAsJsonArray("sounds")) {
+                    String name = snd.getAsJsonObject().get("name").getAsString().replace("deadorbit:", "");
+                    if (DeadOrbit.class.getResource("/assets/deadorbit/sounds/" + name + ".ogg") == null) h.fail("missing audio file " + name + ".ogg");
+                    files++;
+                }
+            }
+            if (files < 150) h.fail("only " + files + " audio files");
+        } catch (java.io.IOException ex) { h.fail("sounds.json unreadable: " + ex); }
+        h.succeed();
+    }
 }

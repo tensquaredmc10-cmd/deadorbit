@@ -53,7 +53,7 @@ public class SecurityDrone extends DOZombie {
 
     @Override public boolean causeFallDamage(float d, float m, DamageSource s) { return false; }
     @Override protected void checkFallDamage(double y, boolean onGround, BlockState state, BlockPos pos) {}
-    @Override protected SoundEvent getAmbientSound() { return SoundEvents.BEE_LOOP_AGGRESSIVE; }
+
 
     private class DiveGoal extends Goal {
         private int cooldown;

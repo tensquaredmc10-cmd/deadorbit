@@ -85,6 +85,21 @@ public final class ClientEvents {
             e.setNewScreen(new DOTitleScreen());
     }
 
+    private static final net.minecraft.sounds.Music TITLE_MUSIC = new net.minecraft.sounds.Music(com.deadorbit.registry.ModSounds.MUSIC_DEAD_ORBIT_TITLE, 20, 600, true);
+    private static final net.minecraft.sounds.Music BOSS_MUSIC = new net.minecraft.sounds.Music(com.deadorbit.registry.ModSounds.MUSIC_KEEPER_OF_ALL, 0, 0, true);
+    private static final net.minecraft.sounds.Music STORM_MUSIC = new net.minecraft.sounds.Music(com.deadorbit.registry.ModSounds.MUSIC_SIGNAL_STORM, 0, 40, true);
+
+    /** Title screen theme, final boss theme, and Signal Storm night theme. */
+    @SubscribeEvent
+    public static void music(net.neoforged.neoforge.client.event.SelectMusicEvent e) {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.screen instanceof DOTitleScreen || (mc.level == null && mc.screen instanceof net.minecraft.client.gui.screens.TitleScreen)) { e.setMusic(TITLE_MUSIC); return; }
+        if (mc.level == null || mc.player == null) return;
+        boolean boss = !mc.level.getEntitiesOfClass(com.deadorbit.boss.KeeperOfAll.class, mc.player.getBoundingBox().inflate(96), b -> !b.subdued()).isEmpty();
+        if (boss) { e.setMusic(BOSS_MUSIC); return; }
+        if (mc.level.dimension() == net.minecraft.world.level.Level.OVERWORLD && HordeRules.isSignalStorm(mc.level)) e.setMusic(STORM_MUSIC);
+    }
+
     @SubscribeEvent
     public static void fog(ViewportEvent.ComputeFogColor e) {
         var level = Minecraft.getInstance().level;

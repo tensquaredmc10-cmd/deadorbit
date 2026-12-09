@@ -85,6 +85,19 @@ public final class ModSounds {
     public static final DeferredHolder<SoundEvent, SoundEvent> MUSIC_DEAD_ORBIT_TITLE = reg("music.dead_orbit_title");
     public static final DeferredHolder<SoundEvent, SoundEvent> BLOCK_CRYO_POD_OPEN = reg("block.cryo_pod.open");
 
+    public static final DeferredHolder<SoundEvent, SoundEvent> ENTITY_SECURITY_DRONE_IDLE = reg("entity.security_drone.idle");
+    public static final DeferredHolder<SoundEvent, SoundEvent> ENTITY_SECURITY_DRONE_HURT = reg("entity.security_drone.hurt");
+    public static final DeferredHolder<SoundEvent, SoundEvent> ENTITY_SECURITY_DRONE_DEATH = reg("entity.security_drone.death");
+    public static final DeferredHolder<SoundEvent, SoundEvent> ENTITY_SECURITY_DRONE_ATTACK = reg("entity.security_drone.attack");
+    public static final DeferredHolder<SoundEvent, SoundEvent> ENTITY_SECURITY_DRONE_ABILITY = reg("entity.security_drone.ability");
+    public static final DeferredHolder<SoundEvent, SoundEvent> ENTITY_LATTICE_CONDUIT_IDLE = reg("entity.lattice_conduit.idle");
+    public static final DeferredHolder<SoundEvent, SoundEvent> ENTITY_LATTICE_CONDUIT_HURT = reg("entity.lattice_conduit.hurt");
+    public static final DeferredHolder<SoundEvent, SoundEvent> ENTITY_LATTICE_CONDUIT_DEATH = reg("entity.lattice_conduit.death");
+    public static final DeferredHolder<SoundEvent, SoundEvent> ENTITY_LATTICE_CONDUIT_ATTACK = reg("entity.lattice_conduit.attack");
+    public static final DeferredHolder<SoundEvent, SoundEvent> ENTITY_LATTICE_CONDUIT_ABILITY = reg("entity.lattice_conduit.ability");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MUSIC_KEEPER_OF_ALL = reg("music.keeper_of_all");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MUSIC_SIGNAL_STORM = reg("music.signal_storm");
+
     private static DeferredHolder<SoundEvent, SoundEvent> reg(String name) {
         return SOUNDS.register(name, () -> SoundEvent.createVariableRangeEvent(DeadOrbit.id(name)));
     }

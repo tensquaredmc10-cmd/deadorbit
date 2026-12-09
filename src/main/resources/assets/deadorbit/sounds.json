@@ -3,8 +3,13 @@
     "subtitle": "subtitles.deadorbit.entity.keeper.idle",
     "sounds": [
       {
-        "name": "deadorbit:entity/keeper/idle",
-        "stream": false
+        "name": "deadorbit:entity/keeper/idle1"
+      },
+      {
+        "name": "deadorbit:entity/keeper/idle2"
+      },
+      {
+        "name": "deadorbit:entity/keeper/idle3"
       }
     ]
   },
@@ -12,8 +17,13 @@
     "subtitle": "subtitles.deadorbit.entity.keeper.hurt",
     "sounds": [
       {
-        "name": "deadorbit:entity/keeper/hurt",
-        "stream": false
+        "name": "deadorbit:entity/keeper/hurt1"
+      },
+      {
+        "name": "deadorbit:entity/keeper/hurt2"
+      },
+      {
+        "name": "deadorbit:entity/keeper/hurt3"
       }
     ]
   },
@@ -21,8 +31,10 @@
     "subtitle": "subtitles.deadorbit.entity.keeper.death",
     "sounds": [
       {
-        "name": "deadorbit:entity/keeper/death",
-        "stream": false
+        "name": "deadorbit:entity/keeper/death1"
+      },
+      {
+        "name": "deadorbit:entity/keeper/death2"
       }
     ]
   },
@@ -30,8 +42,10 @@
     "subtitle": "subtitles.deadorbit.entity.keeper.attack",
     "sounds": [
       {
-        "name": "deadorbit:entity/keeper/attack",
-        "stream": false
+        "name": "deadorbit:entity/keeper/attack1"
+      },
+      {
+        "name": "deadorbit:entity/keeper/attack2"
       }
     ]
   },
@@ -39,8 +53,10 @@
     "subtitle": "subtitles.deadorbit.entity.keeper.ability",
     "sounds": [
       {
-        "name": "deadorbit:entity/keeper/ability",
-        "stream": false
+        "name": "deadorbit:entity/keeper/ability1"
+      },
+      {
+        "name": "deadorbit:entity/keeper/ability2"
       }
     ]
   },
@@ -48,8 +64,13 @@
     "subtitle": "subtitles.deadorbit.entity.burnout.idle",
     "sounds": [
       {
-        "name": "deadorbit:entity/burnout/idle",
-        "stream": false
+        "name": "deadorbit:entity/burnout/idle1"
+      },
+      {
+        "name": "deadorbit:entity/burnout/idle2"
+      },
+      {
+        "name": "deadorbit:entity/burnout/idle3"
       }
     ]
   },
@@ -57,8 +78,13 @@
     "subtitle": "subtitles.deadorbit.entity.burnout.hurt",
     "sounds": [
       {
-        "name": "deadorbit:entity/burnout/hurt",
-        "stream": false
+        "name": "deadorbit:entity/burnout/hurt1"
+      },
+      {
+        "name": "deadorbit:entity/burnout/hurt2"
+      },
+      {
+        "name": "deadorbit:entity/burnout/hurt3"
       }
     ]
   },
@@ -66,8 +92,10 @@
     "subtitle": "subtitles.deadorbit.entity.burnout.death",
     "sounds": [
       {
-        "name": "deadorbit:entity/burnout/death",
-        "stream": false
+        "name": "deadorbit:entity/burnout/death1"
+      },
+      {
+        "name": "deadorbit:entity/burnout/death2"
       }
     ]
   },
@@ -75,8 +103,10 @@
     "subtitle": "subtitles.deadorbit.entity.burnout.attack",
     "sounds": [
       {
-        "name": "deadorbit:entity/burnout/attack",
-        "stream": false
+        "name": "deadorbit:entity/burnout/attack1"
+      },
+      {
+        "name": "deadorbit:entity/burnout/attack2"
       }
     ]
   },
@@ -84,8 +114,10 @@
     "subtitle": "subtitles.deadorbit.entity.burnout.ability",
     "sounds": [
       {
-        "name": "deadorbit:entity/burnout/ability",
-        "stream": false
+        "name": "deadorbit:entity/burnout/ability1"
+      },
+      {
+        "name": "deadorbit:entity/burnout/ability2"
       }
     ]
   },
@@ -93,8 +125,13 @@
     "subtitle": "subtitles.deadorbit.entity.plated.idle",
     "sounds": [
       {
-        "name": "deadorbit:entity/plated/idle",
-        "stream": false
+        "name": "deadorbit:entity/plated/idle1"
+      },
+      {
+        "name": "deadorbit:entity/plated/idle2"
+      },
+      {
+        "name": "deadorbit:entity/plated/idle3"
       }
     ]
   },
@@ -102,8 +139,13 @@
     "subtitle": "subtitles.deadorbit.entity.plated.hurt",
     "sounds": [
       {
-        "name": "deadorbit:entity/plated/hurt",
-        "stream": false
+        "name": "deadorbit:entity/plated/hurt1"
+      },
+      {
+        "name": "deadorbit:entity/plated/hurt2"
+      },
+      {
+        "name": "deadorbit:entity/plated/hurt3"
       }
     ]
   },
@@ -111,8 +153,10 @@
     "subtitle": "subtitles.deadorbit.entity.plated.death",
     "sounds": [
       {
-        "name": "deadorbit:entity/plated/death",
-        "stream": false
+        "name": "deadorbit:entity/plated/death1"
+      },
+      {
+        "name": "deadorbit:entity/plated/death2"
       }
     ]
   },
@@ -120,8 +164,10 @@
     "subtitle": "subtitles.deadorbit.entity.plated.attack",
     "sounds": [
       {
-        "name": "deadorbit:entity/plated/attack",
-        "stream": false
+        "name": "deadorbit:entity/plated/attack1"
+      },
+      {
+        "name": "deadorbit:entity/plated/attack2"
       }
     ]
   },
@@ -129,8 +175,10 @@
     "subtitle": "subtitles.deadorbit.entity.plated.ability",
     "sounds": [
       {
-        "name": "deadorbit:entity/plated/ability",
-        "stream": false
+        "name": "deadorbit:entity/plated/ability1"
+      },
+      {
+        "name": "deadorbit:entity/plated/ability2"
       }
     ]
   },
@@ -138,8 +186,13 @@
     "subtitle": "subtitles.deadorbit.entity.spitter.idle",
     "sounds": [
       {
-        "name": "deadorbit:entity/spitter/idle",
-        "stream": false
+        "name": "deadorbit:entity/spitter/idle1"
+      },
+      {
+        "name": "deadorbit:entity/spitter/idle2"
+      },
+      {
+        "name": "deadorbit:entity/spitter/idle3"
       }
     ]
   },
@@ -147,8 +200,13 @@
     "subtitle": "subtitles.deadorbit.entity.spitter.hurt",
     "sounds": [
       {
-        "name": "deadorbit:entity/spitter/hurt",
-        "stream": false
+        "name": "deadorbit:entity/spitter/hurt1"
+      },
+      {
+        "name": "deadorbit:entity/spitter/hurt2"
+      },
+      {
+        "name": "deadorbit:entity/spitter/hurt3"
       }
     ]
   },
@@ -156,8 +214,10 @@
     "subtitle": "subtitles.deadorbit.entity.spitter.death",
     "sounds": [
       {
-        "name": "deadorbit:entity/spitter/death",
-        "stream": false
+        "name": "deadorbit:entity/spitter/death1"
+      },
+      {
+        "name": "deadorbit:entity/spitter/death2"
       }
     ]
   },
@@ -165,8 +225,10 @@
     "subtitle": "subtitles.deadorbit.entity.spitter.attack",
     "sounds": [
       {
-        "name": "deadorbit:entity/spitter/attack",
-        "stream": false
+        "name": "deadorbit:entity/spitter/attack1"
+      },
+      {
+        "name": "deadorbit:entity/spitter/attack2"
       }
     ]
   },
@@ -174,8 +236,10 @@
     "subtitle": "subtitles.deadorbit.entity.spitter.ability",
     "sounds": [
       {
-        "name": "deadorbit:entity/spitter/ability",
-        "stream": false
+        "name": "deadorbit:entity/spitter/ability1"
+      },
+      {
+        "name": "deadorbit:entity/spitter/ability2"
       }
     ]
   },
@@ -183,8 +247,13 @@
     "subtitle": "subtitles.deadorbit.entity.shrieker.idle",
     "sounds": [
       {
-        "name": "deadorbit:entity/shrieker/idle",
-        "stream": false
+        "name": "deadorbit:entity/shrieker/idle1"
+      },
+      {
+        "name": "deadorbit:entity/shrieker/idle2"
+      },
+      {
+        "name": "deadorbit:entity/shrieker/idle3"
       }
     ]
   },
@@ -192,8 +261,13 @@
     "subtitle": "subtitles.deadorbit.entity.shrieker.hurt",
     "sounds": [
       {
-        "name": "deadorbit:entity/shrieker/hurt",
-        "stream": false
+        "name": "deadorbit:entity/shrieker/hurt1"
+      },
+      {
+        "name": "deadorbit:entity/shrieker/hurt2"
+      },
+      {
+        "name": "deadorbit:entity/shrieker/hurt3"
       }
     ]
   },
@@ -201,8 +275,10 @@
     "subtitle": "subtitles.deadorbit.entity.shrieker.death",
     "sounds": [
       {
-        "name": "deadorbit:entity/shrieker/death",
-        "stream": false
+        "name": "deadorbit:entity/shrieker/death1"
+      },
+      {
+        "name": "deadorbit:entity/shrieker/death2"
       }
     ]
   },
@@ -210,8 +286,10 @@
     "subtitle": "subtitles.deadorbit.entity.shrieker.attack",
     "sounds": [
       {
-        "name": "deadorbit:entity/shrieker/attack",
-        "stream": false
+        "name": "deadorbit:entity/shrieker/attack1"
+      },
+      {
+        "name": "deadorbit:entity/shrieker/attack2"
       }
     ]
   },
@@ -219,8 +297,10 @@
     "subtitle": "subtitles.deadorbit.entity.shrieker.ability",
     "sounds": [
       {
-        "name": "deadorbit:entity/shrieker/ability",
-        "stream": false
+        "name": "deadorbit:entity/shrieker/ability1"
+      },
+      {
+        "name": "deadorbit:entity/shrieker/ability2"
       }
     ]
   },
@@ -228,8 +308,13 @@
     "subtitle": "subtitles.deadorbit.entity.leaper.idle",
     "sounds": [
       {
-        "name": "deadorbit:entity/leaper/idle",
-        "stream": false
+        "name": "deadorbit:entity/leaper/idle1"
+      },
+      {
+        "name": "deadorbit:entity/leaper/idle2"
+      },
+      {
+        "name": "deadorbit:entity/leaper/idle3"
       }
     ]
   },
@@ -237,8 +322,13 @@
     "subtitle": "subtitles.deadorbit.entity.leaper.hurt",
     "sounds": [
       {
-        "name": "deadorbit:entity/leaper/hurt",
-        "stream": false
+        "name": "deadorbit:entity/leaper/hurt1"
+      },
+      {
+        "name": "deadorbit:entity/leaper/hurt2"
+      },
+      {
+        "name": "deadorbit:entity/leaper/hurt3"
       }
     ]
   },
@@ -246,8 +336,10 @@
     "subtitle": "subtitles.deadorbit.entity.leaper.death",
     "sounds": [
       {
-        "name": "deadorbit:entity/leaper/death",
-        "stream": false
+        "name": "deadorbit:entity/leaper/death1"
+      },
+      {
+        "name": "deadorbit:entity/leaper/death2"
       }
     ]
   },
@@ -255,8 +347,10 @@
     "subtitle": "subtitles.deadorbit.entity.leaper.attack",
     "sounds": [
       {
-        "name": "deadorbit:entity/leaper/attack",
-        "stream": false
+        "name": "deadorbit:entity/leaper/attack1"
+      },
+      {
+        "name": "deadorbit:entity/leaper/attack2"
       }
     ]
   },
@@ -264,8 +358,10 @@
     "subtitle": "subtitles.deadorbit.entity.leaper.ability",
     "sounds": [
       {
-        "name": "deadorbit:entity/leaper/ability",
-        "stream": false
+        "name": "deadorbit:entity/leaper/ability1"
+      },
+      {
+        "name": "deadorbit:entity/leaper/ability2"
       }
     ]
   },
@@ -273,8 +369,13 @@
     "subtitle": "subtitles.deadorbit.entity.ghost.idle",
     "sounds": [
       {
-        "name": "deadorbit:entity/ghost/idle",
-        "stream": false
+        "name": "deadorbit:entity/ghost/idle1"
+      },
+      {
+        "name": "deadorbit:entity/ghost/idle2"
+      },
+      {
+        "name": "deadorbit:entity/ghost/idle3"
       }
     ]
   },
@@ -282,8 +383,13 @@
     "subtitle": "subtitles.deadorbit.entity.ghost.hurt",
     "sounds": [
       {
-        "name": "deadorbit:entity/ghost/hurt",
-        "stream": false
+        "name": "deadorbit:entity/ghost/hurt1"
+      },
+      {
+        "name": "deadorbit:entity/ghost/hurt2"
+      },
+      {
+        "name": "deadorbit:entity/ghost/hurt3"
       }
     ]
   },
@@ -291,8 +397,10 @@
     "subtitle": "subtitles.deadorbit.entity.ghost.death",
     "sounds": [
       {
-        "name": "deadorbit:entity/ghost/death",
-        "stream": false
+        "name": "deadorbit:entity/ghost/death1"
+      },
+      {
+        "name": "deadorbit:entity/ghost/death2"
       }
     ]
   },
@@ -300,8 +408,10 @@
     "subtitle": "subtitles.deadorbit.entity.ghost.attack",
     "sounds": [
       {
-        "name": "deadorbit:entity/ghost/attack",
-        "stream": false
+        "name": "deadorbit:entity/ghost/attack1"
+      },
+      {
+        "name": "deadorbit:entity/ghost/attack2"
       }
     ]
   },
@@ -309,8 +419,10 @@
     "subtitle": "subtitles.deadorbit.entity.ghost.ability",
     "sounds": [
       {
-        "name": "deadorbit:entity/ghost/ability",
-        "stream": false
+        "name": "deadorbit:entity/ghost/ability1"
+      },
+      {
+        "name": "deadorbit:entity/ghost/ability2"
       }
     ]
   },
@@ -318,8 +430,13 @@
     "subtitle": "subtitles.deadorbit.entity.drone_host.idle",
     "sounds": [
       {
-        "name": "deadorbit:entity/drone_host/idle",
-        "stream": false
+        "name": "deadorbit:entity/drone_host/idle1"
+      },
+      {
+        "name": "deadorbit:entity/drone_host/idle2"
+      },
+      {
+        "name": "deadorbit:entity/drone_host/idle3"
       }
     ]
   },
@@ -327,8 +444,13 @@
     "subtitle": "subtitles.deadorbit.entity.drone_host.hurt",
     "sounds": [
       {
-        "name": "deadorbit:entity/drone_host/hurt",
-        "stream": false
+        "name": "deadorbit:entity/drone_host/hurt1"
+      },
+      {
+        "name": "deadorbit:entity/drone_host/hurt2"
+      },
+      {
+        "name": "deadorbit:entity/drone_host/hurt3"
       }
     ]
   },
@@ -336,8 +458,10 @@
     "subtitle": "subtitles.deadorbit.entity.drone_host.death",
     "sounds": [
       {
-        "name": "deadorbit:entity/drone_host/death",
-        "stream": false
+        "name": "deadorbit:entity/drone_host/death1"
+      },
+      {
+        "name": "deadorbit:entity/drone_host/death2"
       }
     ]
   },
@@ -345,8 +469,10 @@
     "subtitle": "subtitles.deadorbit.entity.drone_host.attack",
     "sounds": [
       {
-        "name": "deadorbit:entity/drone_host/attack",
-        "stream": false
+        "name": "deadorbit:entity/drone_host/attack1"
+      },
+      {
+        "name": "deadorbit:entity/drone_host/attack2"
       }
     ]
   },
@@ -354,8 +480,10 @@
     "subtitle": "subtitles.deadorbit.entity.drone_host.ability",
     "sounds": [
       {
-        "name": "deadorbit:entity/drone_host/ability",
-        "stream": false
+        "name": "deadorbit:entity/drone_host/ability1"
+      },
+      {
+        "name": "deadorbit:entity/drone_host/ability2"
       }
     ]
   },
@@ -363,8 +491,13 @@
     "subtitle": "subtitles.deadorbit.entity.crawler.idle",
     "sounds": [
       {
-        "name": "deadorbit:entity/crawler/idle",
-        "stream": false
+        "name": "deadorbit:entity/crawler/idle1"
+      },
+      {
+        "name": "deadorbit:entity/crawler/idle2"
+      },
+      {
+        "name": "deadorbit:entity/crawler/idle3"
       }
     ]
   },
@@ -372,8 +505,13 @@
     "subtitle": "subtitles.deadorbit.entity.crawler.hurt",
     "sounds": [
       {
-        "name": "deadorbit:entity/crawler/hurt",
-        "stream": false
+        "name": "deadorbit:entity/crawler/hurt1"
+      },
+      {
+        "name": "deadorbit:entity/crawler/hurt2"
+      },
+      {
+        "name": "deadorbit:entity/crawler/hurt3"
       }
     ]
   },
@@ -381,8 +519,10 @@
     "subtitle": "subtitles.deadorbit.entity.crawler.death",
     "sounds": [
       {
-        "name": "deadorbit:entity/crawler/death",
-        "stream": false
+        "name": "deadorbit:entity/crawler/death1"
+      },
+      {
+        "name": "deadorbit:entity/crawler/death2"
       }
     ]
   },
@@ -390,8 +530,10 @@
     "subtitle": "subtitles.deadorbit.entity.crawler.attack",
     "sounds": [
       {
-        "name": "deadorbit:entity/crawler/attack",
-        "stream": false
+        "name": "deadorbit:entity/crawler/attack1"
+      },
+      {
+        "name": "deadorbit:entity/crawler/attack2"
       }
     ]
   },
@@ -399,8 +541,10 @@
     "subtitle": "subtitles.deadorbit.entity.crawler.ability",
     "sounds": [
       {
-        "name": "deadorbit:entity/crawler/ability",
-        "stream": false
+        "name": "deadorbit:entity/crawler/ability1"
+      },
+      {
+        "name": "deadorbit:entity/crawler/ability2"
       }
     ]
   },
@@ -408,8 +552,13 @@
     "subtitle": "subtitles.deadorbit.entity.juggernaut.idle",
     "sounds": [
       {
-        "name": "deadorbit:entity/juggernaut/idle",
-        "stream": false
+        "name": "deadorbit:entity/juggernaut/idle1"
+      },
+      {
+        "name": "deadorbit:entity/juggernaut/idle2"
+      },
+      {
+        "name": "deadorbit:entity/juggernaut/idle3"
       }
     ]
   },
@@ -417,8 +566,13 @@
     "subtitle": "subtitles.deadorbit.entity.juggernaut.hurt",
     "sounds": [
       {
-        "name": "deadorbit:entity/juggernaut/hurt",
-        "stream": false
+        "name": "deadorbit:entity/juggernaut/hurt1"
+      },
+      {
+        "name": "deadorbit:entity/juggernaut/hurt2"
+      },
+      {
+        "name": "deadorbit:entity/juggernaut/hurt3"
       }
     ]
   },
@@ -426,8 +580,10 @@
     "subtitle": "subtitles.deadorbit.entity.juggernaut.death",
     "sounds": [
       {
-        "name": "deadorbit:entity/juggernaut/death",
-        "stream": false
+        "name": "deadorbit:entity/juggernaut/death1"
+      },
+      {
+        "name": "deadorbit:entity/juggernaut/death2"
       }
     ]
   },
@@ -435,8 +591,10 @@
     "subtitle": "subtitles.deadorbit.entity.juggernaut.attack",
     "sounds": [
       {
-        "name": "deadorbit:entity/juggernaut/attack",
-        "stream": false
+        "name": "deadorbit:entity/juggernaut/attack1"
+      },
+      {
+        "name": "deadorbit:entity/juggernaut/attack2"
       }
     ]
   },
@@ -444,8 +602,10 @@
     "subtitle": "subtitles.deadorbit.entity.juggernaut.ability",
     "sounds": [
       {
-        "name": "deadorbit:entity/juggernaut/ability",
-        "stream": false
+        "name": "deadorbit:entity/juggernaut/ability1"
+      },
+      {
+        "name": "deadorbit:entity/juggernaut/ability2"
       }
     ]
   },
@@ -453,8 +613,13 @@
     "subtitle": "subtitles.deadorbit.entity.hive_node.idle",
     "sounds": [
       {
-        "name": "deadorbit:entity/hive_node/idle",
-        "stream": false
+        "name": "deadorbit:entity/hive_node/idle1"
+      },
+      {
+        "name": "deadorbit:entity/hive_node/idle2"
+      },
+      {
+        "name": "deadorbit:entity/hive_node/idle3"
       }
     ]
   },
@@ -462,8 +627,13 @@
     "subtitle": "subtitles.deadorbit.entity.hive_node.hurt",
     "sounds": [
       {
-        "name": "deadorbit:entity/hive_node/hurt",
-        "stream": false
+        "name": "deadorbit:entity/hive_node/hurt1"
+      },
+      {
+        "name": "deadorbit:entity/hive_node/hurt2"
+      },
+      {
+        "name": "deadorbit:entity/hive_node/hurt3"
       }
     ]
   },
@@ -471,8 +641,10 @@
     "subtitle": "subtitles.deadorbit.entity.hive_node.death",
     "sounds": [
       {
-        "name": "deadorbit:entity/hive_node/death",
-        "stream": false
+        "name": "deadorbit:entity/hive_node/death1"
+      },
+      {
+        "name": "deadorbit:entity/hive_node/death2"
       }
     ]
   },
@@ -480,8 +652,10 @@
     "subtitle": "subtitles.deadorbit.entity.hive_node.attack",
     "sounds": [
       {
-        "name": "deadorbit:entity/hive_node/attack",
-        "stream": false
+        "name": "deadorbit:entity/hive_node/attack1"
+      },
+      {
+        "name": "deadorbit:entity/hive_node/attack2"
       }
     ]
   },
@@ -489,8 +663,10 @@
     "subtitle": "subtitles.deadorbit.entity.hive_node.ability",
     "sounds": [
       {
-        "name": "deadorbit:entity/hive_node/ability",
-        "stream": false
+        "name": "deadorbit:entity/hive_node/ability1"
+      },
+      {
+        "name": "deadorbit:entity/hive_node/ability2"
       }
     ]
   },
@@ -498,8 +674,13 @@
     "subtitle": "subtitles.deadorbit.entity.keeper_of_all.idle",
     "sounds": [
       {
-        "name": "deadorbit:entity/keeper_of_all/idle",
-        "stream": false
+        "name": "deadorbit:entity/keeper_of_all/idle1"
+      },
+      {
+        "name": "deadorbit:entity/keeper_of_all/idle2"
+      },
+      {
+        "name": "deadorbit:entity/keeper_of_all/idle3"
       }
     ]
   },
@@ -507,8 +688,13 @@
     "subtitle": "subtitles.deadorbit.entity.keeper_of_all.hurt",
     "sounds": [
       {
-        "name": "deadorbit:entity/keeper_of_all/hurt",
-        "stream": false
+        "name": "deadorbit:entity/keeper_of_all/hurt1"
+      },
+      {
+        "name": "deadorbit:entity/keeper_of_all/hurt2"
+      },
+      {
+        "name": "deadorbit:entity/keeper_of_all/hurt3"
       }
     ]
   },
@@ -516,8 +702,10 @@
     "subtitle": "subtitles.deadorbit.entity.keeper_of_all.death",
     "sounds": [
       {
-        "name": "deadorbit:entity/keeper_of_all/death",
-        "stream": false
+        "name": "deadorbit:entity/keeper_of_all/death1"
+      },
+      {
+        "name": "deadorbit:entity/keeper_of_all/death2"
       }
     ]
   },
@@ -525,8 +713,10 @@
     "subtitle": "subtitles.deadorbit.entity.keeper_of_all.attack",
     "sounds": [
       {
-        "name": "deadorbit:entity/keeper_of_all/attack",
-        "stream": false
+        "name": "deadorbit:entity/keeper_of_all/attack1"
+      },
+      {
+        "name": "deadorbit:entity/keeper_of_all/attack2"
       }
     ]
   },
@@ -534,8 +724,132 @@
     "subtitle": "subtitles.deadorbit.entity.keeper_of_all.ability",
     "sounds": [
       {
-        "name": "deadorbit:entity/keeper_of_all/ability",
-        "stream": false
+        "name": "deadorbit:entity/keeper_of_all/ability1"
+      },
+      {
+        "name": "deadorbit:entity/keeper_of_all/ability2"
+      }
+    ]
+  },
+  "entity.security_drone.idle": {
+    "subtitle": "subtitles.deadorbit.entity.security_drone.idle",
+    "sounds": [
+      {
+        "name": "deadorbit:entity/security_drone/idle1"
+      },
+      {
+        "name": "deadorbit:entity/security_drone/idle2"
+      },
+      {
+        "name": "deadorbit:entity/security_drone/idle3"
+      }
+    ]
+  },
+  "entity.security_drone.hurt": {
+    "subtitle": "subtitles.deadorbit.entity.security_drone.hurt",
+    "sounds": [
+      {
+        "name": "deadorbit:entity/security_drone/hurt1"
+      },
+      {
+        "name": "deadorbit:entity/security_drone/hurt2"
+      },
+      {
+        "name": "deadorbit:entity/security_drone/hurt3"
+      }
+    ]
+  },
+  "entity.security_drone.death": {
+    "subtitle": "subtitles.deadorbit.entity.security_drone.death",
+    "sounds": [
+      {
+        "name": "deadorbit:entity/security_drone/death1"
+      },
+      {
+        "name": "deadorbit:entity/security_drone/death2"
+      }
+    ]
+  },
+  "entity.security_drone.attack": {
+    "subtitle": "subtitles.deadorbit.entity.security_drone.attack",
+    "sounds": [
+      {
+        "name": "deadorbit:entity/security_drone/attack1"
+      },
+      {
+        "name": "deadorbit:entity/security_drone/attack2"
+      }
+    ]
+  },
+  "entity.security_drone.ability": {
+    "subtitle": "subtitles.deadorbit.entity.security_drone.ability",
+    "sounds": [
+      {
+        "name": "deadorbit:entity/security_drone/ability1"
+      },
+      {
+        "name": "deadorbit:entity/security_drone/ability2"
+      }
+    ]
+  },
+  "entity.lattice_conduit.idle": {
+    "subtitle": "subtitles.deadorbit.entity.lattice_conduit.idle",
+    "sounds": [
+      {
+        "name": "deadorbit:entity/lattice_conduit/idle1"
+      },
+      {
+        "name": "deadorbit:entity/lattice_conduit/idle2"
+      },
+      {
+        "name": "deadorbit:entity/lattice_conduit/idle3"
+      }
+    ]
+  },
+  "entity.lattice_conduit.hurt": {
+    "subtitle": "subtitles.deadorbit.entity.lattice_conduit.hurt",
+    "sounds": [
+      {
+        "name": "deadorbit:entity/lattice_conduit/hurt1"
+      },
+      {
+        "name": "deadorbit:entity/lattice_conduit/hurt2"
+      },
+      {
+        "name": "deadorbit:entity/lattice_conduit/hurt3"
+      }
+    ]
+  },
+  "entity.lattice_conduit.death": {
+    "subtitle": "subtitles.deadorbit.entity.lattice_conduit.death",
+    "sounds": [
+      {
+        "name": "deadorbit:entity/lattice_conduit/death1"
+      },
+      {
+        "name": "deadorbit:entity/lattice_conduit/death2"
+      }
+    ]
+  },
+  "entity.lattice_conduit.attack": {
+    "subtitle": "subtitles.deadorbit.entity.lattice_conduit.attack",
+    "sounds": [
+      {
+        "name": "deadorbit:entity/lattice_conduit/attack1"
+      },
+      {
+        "name": "deadorbit:entity/lattice_conduit/attack2"
+      }
+    ]
+  },
+  "entity.lattice_conduit.ability": {
+    "subtitle": "subtitles.deadorbit.entity.lattice_conduit.ability",
+    "sounds": [
+      {
+        "name": "deadorbit:entity/lattice_conduit/ability1"
+      },
+      {
+        "name": "deadorbit:entity/lattice_conduit/ability2"
       }
     ]
   },
@@ -543,8 +857,25 @@
     "subtitle": "subtitles.deadorbit.entity.keeper.hum",
     "sounds": [
       {
-        "name": "deadorbit:entity/keeper/hum",
-        "stream": false
+        "name": "deadorbit:entity/keeper/hum1"
+      },
+      {
+        "name": "deadorbit:entity/keeper/hum2"
+      },
+      {
+        "name": "deadorbit:entity/keeper/hum3"
+      },
+      {
+        "name": "deadorbit:entity/keeper/hum4"
+      },
+      {
+        "name": "deadorbit:entity/keeper/hum5"
+      },
+      {
+        "name": "deadorbit:entity/keeper/hum6"
+      },
+      {
+        "name": "deadorbit:entity/keeper/hum7"
       }
     ]
   },
@@ -552,8 +883,10 @@
     "subtitle": "subtitles.deadorbit.entity.burnout.scream",
     "sounds": [
       {
-        "name": "deadorbit:entity/burnout/scream",
-        "stream": false
+        "name": "deadorbit:entity/burnout/scream1"
+      },
+      {
+        "name": "deadorbit:entity/burnout/scream2"
       }
     ]
   },
@@ -561,8 +894,10 @@
     "subtitle": "subtitles.deadorbit.entity.shrieker.pulse",
     "sounds": [
       {
-        "name": "deadorbit:entity/shrieker/pulse",
-        "stream": false
+        "name": "deadorbit:entity/shrieker/pulse1"
+      },
+      {
+        "name": "deadorbit:entity/shrieker/pulse2"
       }
     ]
   },
@@ -570,8 +905,10 @@
     "subtitle": "subtitles.deadorbit.entity.drone.detach",
     "sounds": [
       {
-        "name": "deadorbit:entity/drone/detach",
-        "stream": false
+        "name": "deadorbit:entity/drone/detach1"
+      },
+      {
+        "name": "deadorbit:entity/drone/detach2"
       }
     ]
   },
@@ -579,8 +916,10 @@
     "subtitle": "subtitles.deadorbit.item.shock_baton.hit",
     "sounds": [
       {
-        "name": "deadorbit:item/shock_baton/hit",
-        "stream": false
+        "name": "deadorbit:item/shock_baton/hit1"
+      },
+      {
+        "name": "deadorbit:item/shock_baton/hit2"
       }
     ]
   },
@@ -588,8 +927,10 @@
     "subtitle": "subtitles.deadorbit.item.rail_pistol.fire",
     "sounds": [
       {
-        "name": "deadorbit:item/rail_pistol/fire",
-        "stream": false
+        "name": "deadorbit:item/rail_pistol/fire1"
+      },
+      {
+        "name": "deadorbit:item/rail_pistol/fire2"
       }
     ]
   },
@@ -597,8 +938,10 @@
     "subtitle": "subtitles.deadorbit.item.plasma_cutter.fire",
     "sounds": [
       {
-        "name": "deadorbit:item/plasma_cutter/fire",
-        "stream": false
+        "name": "deadorbit:item/plasma_cutter/fire1"
+      },
+      {
+        "name": "deadorbit:item/plasma_cutter/fire2"
       }
     ]
   },
@@ -606,8 +949,10 @@
     "subtitle": "subtitles.deadorbit.item.scrambler.explode",
     "sounds": [
       {
-        "name": "deadorbit:item/scrambler/explode",
-        "stream": false
+        "name": "deadorbit:item/scrambler/explode1"
+      },
+      {
+        "name": "deadorbit:item/scrambler/explode2"
       }
     ]
   },
@@ -615,8 +960,10 @@
     "subtitle": "subtitles.deadorbit.item.signal_recorder.capture",
     "sounds": [
       {
-        "name": "deadorbit:item/signal_recorder/capture",
-        "stream": false
+        "name": "deadorbit:item/signal_recorder/capture1"
+      },
+      {
+        "name": "deadorbit:item/signal_recorder/capture2"
       }
     ]
   },
@@ -624,8 +971,10 @@
     "subtitle": "subtitles.deadorbit.item.med_gel.use",
     "sounds": [
       {
-        "name": "deadorbit:item/med_gel/use",
-        "stream": false
+        "name": "deadorbit:item/med_gel/use1"
+      },
+      {
+        "name": "deadorbit:item/med_gel/use2"
       }
     ]
   },
@@ -633,17 +982,15 @@
     "subtitle": "subtitles.deadorbit.event.signal_storm.start",
     "sounds": [
       {
-        "name": "deadorbit:event/signal_storm/start",
-        "stream": false
+        "name": "deadorbit:event/signal_storm/start"
       }
     ]
   },
-  "ui.warden.voice": {
-    "subtitle": "subtitles.deadorbit.ui.warden.voice",
+  "block.cryo_pod.open": {
+    "subtitle": "subtitles.deadorbit.block.cryo_pod.open",
     "sounds": [
       {
-        "name": "deadorbit:ui/warden/voice",
-        "stream": false
+        "name": "deadorbit:block/cryo_pod/open"
       }
     ]
   },
@@ -651,8 +998,21 @@
     "subtitle": "subtitles.deadorbit.ui.terminal.open",
     "sounds": [
       {
-        "name": "deadorbit:ui/terminal/open",
-        "stream": false
+        "name": "deadorbit:ui/terminal/open1"
+      }
+    ]
+  },
+  "ui.warden.voice": {
+    "subtitle": "subtitles.deadorbit.ui.warden.voice",
+    "sounds": [
+      {
+        "name": "deadorbit:ui/warden/voice1"
+      },
+      {
+        "name": "deadorbit:ui/warden/voice2"
+      },
+      {
+        "name": "deadorbit:ui/warden/voice3"
       }
     ]
   },
@@ -665,12 +1025,21 @@
       }
     ]
   },
-  "block.cryo_pod.open": {
-    "subtitle": "subtitles.deadorbit.block.cryo_pod.open",
+  "music.keeper_of_all": {
+    "subtitle": "subtitles.deadorbit.music.keeper_of_all",
     "sounds": [
       {
-        "name": "deadorbit:block/cryo_pod/open",
-        "stream": false
+        "name": "deadorbit:music/keeper_of_all",
+        "stream": true
+      }
+    ]
+  },
+  "music.signal_storm": {
+    "subtitle": "subtitles.deadorbit.music.signal_storm",
+    "sounds": [
+      {
+        "name": "deadorbit:music/signal_storm",
+        "stream": true
       }
     ]
   }

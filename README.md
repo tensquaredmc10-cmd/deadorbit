@@ -12,7 +12,7 @@ A far-future zombie survival-horror story mod for **Minecraft 1.21.1 (NeoForge)*
 
 1. Install **Minecraft 1.21.1** with **NeoForge 21.1.x** (built and tested against 21.1.268).
 2. Put these in your `mods` folder:
-   - `deadorbit-1.0.0.jar` (from the [Releases](../../releases) page)
+   - `deadorbit-1.1.0.jar` (from the [Releases](../../releases) page)
    - **GeckoLib for NeoForge 1.21.1**, version **4.7.1 or newer** (CurseForge / Modrinth)
    - *Optional:* **TaCZ** (Timeless and Classics Zero) for real guns; DEAD ORBIT hooks its gunfire into the noise system.
 3. *Optional:* put `DEAD-ORBIT-Resource-Pack.zip` in `resourcepacks` and enable it. It restyles vanilla zombies, iron/diamond armor and key blocks.
@@ -96,14 +96,17 @@ File: `config/deadorbit-common.toml` (created on first launch). Every hard-mode 
 
 ---
 
-## Sounds
+## Sounds & music
 
-`sounds.json` ships with **75 clearly named placeholder entries**. Drop `.ogg` files at these paths (in a resource pack or the mod's resources) and they play automatically. Until then the game falls back to vanilla zombie sounds where it can.
+Every sound is **synthesized from scratch** by `tools/gen_sounds.py` (no samples): a voice for each Lattice creature (2-3 variants per sound), the Keeper hum, weapons, UI, the Signal Storm siren, plus three music tracks that play automatically:
 
-<details><summary>Full list</summary>
+- **Title theme** on the DEAD ORBIT main menu
+- **Signal Storm** theme on red-sky nights
+- **Final boss** theme while the boss is active
 
-| Sound event | File to add |
-|---|---|
+To replace any sound, drop your own `.ogg` (mono for positional sounds) at the same path in a resource pack. Paths are listed in `assets/deadorbit/sounds.json`.
+
+---|---|
 | `entity.keeper.idle` | `assets/deadorbit/sounds/entity/keeper/idle.ogg` |
 | `entity.keeper.hurt` | `assets/deadorbit/sounds/entity/keeper/hurt.ogg` |
 | `entity.keeper.death` | `assets/deadorbit/sounds/entity/keeper/death.ogg` |
@@ -186,7 +189,7 @@ File: `config/deadorbit-common.toml` (created on first launch). Every hard-mode 
 
 ## For modders / building from source
 
-- `./gradlew build` builds `build/libs/deadorbit-1.0.0.jar` and `build/libs/DEAD-ORBIT-Resource-Pack.zip`.
+- `./gradlew build` builds `build/libs/deadorbit-1.1.0.jar` and `build/libs/DEAD-ORBIT-Resource-Pack.zip`.
 - `./gradlew runGameTestServer` runs the automated in-game tests (spawning, crafting, story engine, boss, endings, turrets...). CI runs these on every push.
 - `tools/build_assets.sh` regenerates every generated model, texture, structure, loot table, recipe and story file (Python 3 + Pillow).
 - `blockbench/` holds editable `.bbmodel` files (GeckoLib *Animated Entity* / *Armor* formats) for every creature, the boss, the hover-bike and all armor. The runtime `.geo.json` / `.animation.json` files under `src/main/resources/assets/deadorbit/` are authoritative.
@@ -196,4 +199,3 @@ File: `config/deadorbit-common.toml` (created on first launch). Every hard-mode 
 
 - Built and verified by automated server-side tests. **Client visuals (models, armor fit, HUD, title screen, hover-bike handling) and the full story pacing have not been hand-play-tested yet.** Please report anything that looks or feels off.
 - Story text is English only.
-- No audio files are included yet (see Sounds).
