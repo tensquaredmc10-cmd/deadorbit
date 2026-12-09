@@ -392,8 +392,7 @@ public final class DeadOrbitGameTests {
     @GameTest(template = "arena", timeoutTicks = 80)
     public static void spikesHurtZombies(GameTestHelper h) {
         h.setBlock(new BlockPos(2, 1, 2), ModBlocks.SPIKED_BARRICADE.get());
-        var c = h.spawn(ModEntities.CRAWLER.get(), new BlockPos(2, 1, 2));
-        c.setNoAi(true);
+        var c = h.spawn(ModEntities.CRAWLER.get(), new BlockPos(2, 1, 2)); // must be able to move: spikes trigger on movement
         float hp = c.getHealth();
         h.runAfterDelay(40, () -> { if (c.isAlive() && c.getHealth() >= hp) h.fail("spikes did nothing"); h.succeed(); });
     }
@@ -403,7 +402,7 @@ public final class DeadOrbitGameTests {
         var bike = h.spawn(com.deadorbit.registry.ModEntities.HOVER_BIKE.get(), new BlockPos(2, 3, 2));
         h.runAfterDelay(50, () -> {
             double above = bike.getY() - h.absolutePos(new BlockPos(2, 1, 2)).getY();
-            if (above < 0.5 || above > 1.6) h.fail("bike not hovering about 1 block up: " + above);
+            if (above < 0.5 || above > 1.6) h.fail("bike not hovering about 1 block up: " + above + " dm=" + bike.getDeltaMovement() + " noAi=" + bike.isNoAi());
             if (bike.fuel() <= 0) h.fail("bike spawned without fuel");
             h.succeed();
         });

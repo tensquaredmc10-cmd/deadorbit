@@ -83,7 +83,14 @@ public class HoverBike extends PathfinderMob implements GeoEntity {
         var hit = level().clip(new ClipContext(pos.add(0, 0.5, 0), pos.add(0, -4, 0), ClipContext.Block.COLLIDER, ClipContext.Fluid.ANY, this));
         double target = hit.getType() == HitResult.Type.MISS ? pos.y - 1 : hit.getLocation().y + 1.0;
         Vec3 v = getDeltaMovement();
-        setDeltaMovement(v.x, Math.max(-0.5, Math.min(0.4, (target - pos.y) * 0.35)), v.z);
+        double dy = Math.max(-0.5, Math.min(0.4, (target - pos.y) * 0.35));
+        if (!isVehicle() && !level().isClientSide) {
+            // parked: settle directly onto the hover cushion
+            setPos(pos.x, pos.y + dy, pos.z);
+            setDeltaMovement(v.x * 0.6, 0, v.z * 0.6);
+        } else {
+            setDeltaMovement(v.x, dy, v.z);
+        }
         boolean moving = v.horizontalDistanceSqr() > 0.002 && isVehicle();
         if (level().isClientSide) {
             if (tickCount % 2 == 0) level().addParticle(ParticleTypes.SOUL_FIRE_FLAME, getX(), getY() + 0.1, getZ(), 0, -0.05, 0);

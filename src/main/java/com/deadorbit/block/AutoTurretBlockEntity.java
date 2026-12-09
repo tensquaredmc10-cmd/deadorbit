@@ -34,7 +34,7 @@ public class AutoTurretBlockEntity extends BlockEntity {
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, AutoTurretBlockEntity t) {
         if (--t.cooldown > 0 || t.ammo <= 0) return;
-        Vec3 muzzle = Vec3.atCenterOf(pos).add(0, 0.4, 0);
+        Vec3 muzzle = Vec3.atCenterOf(pos).add(0, 0.6, 0); // above the turret's own shape, or the ray hits itself
         DOZombie target = level.getEntitiesOfClass(DOZombie.class, new AABB(pos).inflate(RANGE), LivingEntity::isAlive).stream()
                 .filter(z -> level.clip(new ClipContext(muzzle, z.getEyePosition(), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, z)).getType() == HitResult.Type.MISS)
                 .min(Comparator.comparingDouble(z -> z.distanceToSqr(muzzle))).orElse(null);
