@@ -1,0 +1,677 @@
+{
+  "entity.keeper.idle": {
+    "subtitle": "subtitles.deadorbit.entity.keeper.idle",
+    "sounds": [
+      {
+        "name": "deadorbit:entity/keeper/idle",
+        "stream": false
+      }
+    ]
+  },
+  "entity.keeper.hurt": {
+    "subtitle": "subtitles.deadorbit.entity.keeper.hurt",
+    "sounds": [
+      {
+        "name": "deadorbit:entity/keeper/hurt",
+        "stream": false
+      }
+    ]
+  },
+  "entity.keeper.death": {
+    "subtitle": "subtitles.deadorbit.entity.keeper.death",
+    "sounds": [
+      {
+        "name": "deadorbit:entity/keeper/death",
+        "stream": false
+      }
+    ]
+  },
+  "entity.keeper.attack": {
+    "subtitle": "subtitles.deadorbit.entity.keeper.attack",
+    "sounds": [
+      {
+        "name": "deadorbit:entity/keeper/attack",
+        "stream": false
+      }
+    ]
+  },
+  "entity.keeper.ability": {
+    "subtitle": "subtitles.deadorbit.entity.keeper.ability",
+    "sounds": [
+      {
+        "name": "deadorbit:entity/keeper/ability",
+        "stream": false
+      }
+    ]
+  },
+  "entity.burnout.idle": {
+    "subtitle": "subtitles.deadorbit.entity.burnout.idle",
+    "sounds": [
+      {
+        "name": "deadorbit:entity/burnout/idle",
+        "stream": false
+      }
+    ]
+  },
+  "entity.burnout.hurt": {
+    "subtitle": "subtitles.deadorbit.entity.burnout.hurt",
+    "sounds": [
+      {
+        "name": "deadorbit:entity/burnout/hurt",
+        "stream": false
+      }
+    ]
+  },
+  "entity.burnout.death": {
+    "subtitle": "subtitles.deadorbit.entity.burnout.death",
+    "sounds": [
+      {
+        "name": "deadorbit:entity/burnout/death",
+        "stream": false
+      }
+    ]
+  },
+  "entity.burnout.attack": {
+    "subtitle": "subtitles.deadorbit.entity.burnout.attack",
+    "sounds": [
+      {
+        "name": "deadorbit:entity/burnout/attack",
+        "stream": false
+      }
+    ]
+  },
+  "entity.burnout.ability": {
+    "subtitle": "subtitles.deadorbit.entity.burnout.ability",
+    "sounds": [
+      {
+        "name": "deadorbit:entity/burnout/ability",
+        "stream": false
+      }
+    ]
+  },
+  "entity.plated.idle": {
+    "subtitle": "subtitles.deadorbit.entity.plated.idle",
+    "sounds": [
+      {
+        "name": "deadorbit:entity/plated/idle",
+        "stream": false
+      }
+    ]
+  },
+  "entity.plated.hurt": {
+    "subtitle": "subtitles.deadorbit.entity.plated.hurt",
+    "sounds": [
+      {
+        "name": "deadorbit:entity/plated/hurt",
+        "stream": false
+      }
+    ]
+  },
+  "entity.plated.death": {
+    "subtitle": "subtitles.deadorbit.entity.plated.death",
+    "sounds": [
+      {
+        "name": "deadorbit:entity/plated/death",
+        "stream": false
+      }
+    ]
+  },
+  "entity.plated.attack": {
+    "subtitle": "subtitles.deadorbit.entity.plated.attack",
+    "sounds": [
+      {
+        "name": "deadorbit:entity/plated/attack",
+        "stream": false
+      }
+    ]
+  },
+  "entity.plated.ability": {
+    "subtitle": "subtitles.deadorbit.entity.plated.ability",
+    "sounds": [
+      {
+        "name": "deadorbit:entity/plated/ability",
+        "stream": false
+      }
+    ]
+  },
+  "entity.spitter.idle": {
+    "subtitle": "subtitles.deadorbit.entity.spitter.idle",
+    "sounds": [
+      {
+        "name": "deadorbit:entity/spitter/idle",
+        "stream": false
+      }
+    ]
+  },
+  "entity.spitter.hurt": {
+    "subtitle": "subtitles.deadorbit.entity.spitter.hurt",
+    "sounds": [
+      {
+        "name": "deadorbit:entity/spitter/hurt",
+        "stream": false
+      }
+    ]
+  },
+  "entity.spitter.death": {
+    "subtitle": "subtitles.deadorbit.entity.spitter.death",
+    "sounds": [
+      {
+        "name": "deadorbit:entity/spitter/death",
+        "stream": false
+      }
+    ]
+  },
+  "entity.spitter.attack": {
+    "subtitle": "subtitles.deadorbit.entity.spitter.attack",
+    "sounds": [
+      {
+        "name": "deadorbit:entity/spitter/attack",
+        "stream": false
+      }
+    ]
+  },
+  "entity.spitter.ability": {
+    "subtitle": "subtitles.deadorbit.entity.spitter.ability",
+    "sounds": [
+      {
+        "name": "deadorbit:entity/spitter/ability",
+        "stream": false
+      }
+    ]
+  },
+  "entity.shrieker.idle": {
+    "subtitle": "subtitles.deadorbit.entity.shrieker.idle",
+    "sounds": [
+      {
+        "name": "deadorbit:entity/shrieker/idle",
+        "stream": false
+      }
+    ]
+  },
+  "entity.shrieker.hurt": {
+    "subtitle": "subtitles.deadorbit.entity.shrieker.hurt",
+    "sounds": [
+      {
+        "name": "deadorbit:entity/shrieker/hurt",
+        "stream": false
+      }
+    ]
+  },
+  "entity.shrieker.death": {
+    "subtitle": "subtitles.deadorbit.entity.shrieker.death",
+    "sounds": [
+      {
+        "name": "deadorbit:entity/shrieker/death",
+        "stream": false
+      }
+    ]
+  },
+  "entity.shrieker.attack": {
+    "subtitle": "subtitles.deadorbit.entity.shrieker.attack",
+    "sounds": [
+      {
+        "name": "deadorbit:entity/shrieker/attack",
+        "stream": false
+      }
+    ]
+  },
+  "entity.shrieker.ability": {
+    "subtitle": "subtitles.deadorbit.entity.shrieker.ability",
+    "sounds": [
+      {
+        "name": "deadorbit:entity/shrieker/ability",
+        "stream": false
+      }
+    ]
+  },
+  "entity.leaper.idle": {
+    "subtitle": "subtitles.deadorbit.entity.leaper.idle",
+    "sounds": [
+      {
+        "name": "deadorbit:entity/leaper/idle",
+        "stream": false
+      }
+    ]
+  },
+  "entity.leaper.hurt": {
+    "subtitle": "subtitles.deadorbit.entity.leaper.hurt",
+    "sounds": [
+      {
+        "name": "deadorbit:entity/leaper/hurt",
+        "stream": false
+      }
+    ]
+  },
+  "entity.leaper.death": {
+    "subtitle": "subtitles.deadorbit.entity.leaper.death",
+    "sounds": [
+      {
+        "name": "deadorbit:entity/leaper/death",
+        "stream": false
+      }
+    ]
+  },
+  "entity.leaper.attack": {
+    "subtitle": "subtitles.deadorbit.entity.leaper.attack",
+    "sounds": [
+      {
+        "name": "deadorbit:entity/leaper/attack",
+        "stream": false
+      }
+    ]
+  },
+  "entity.leaper.ability": {
+    "subtitle": "subtitles.deadorbit.entity.leaper.ability",
+    "sounds": [
+      {
+        "name": "deadorbit:entity/leaper/ability",
+        "stream": false
+      }
+    ]
+  },
+  "entity.ghost.idle": {
+    "subtitle": "subtitles.deadorbit.entity.ghost.idle",
+    "sounds": [
+      {
+        "name": "deadorbit:entity/ghost/idle",
+        "stream": false
+      }
+    ]
+  },
+  "entity.ghost.hurt": {
+    "subtitle": "subtitles.deadorbit.entity.ghost.hurt",
+    "sounds": [
+      {
+        "name": "deadorbit:entity/ghost/hurt",
+        "stream": false
+      }
+    ]
+  },
+  "entity.ghost.death": {
+    "subtitle": "subtitles.deadorbit.entity.ghost.death",
+    "sounds": [
+      {
+        "name": "deadorbit:entity/ghost/death",
+        "stream": false
+      }
+    ]
+  },
+  "entity.ghost.attack": {
+    "subtitle": "subtitles.deadorbit.entity.ghost.attack",
+    "sounds": [
+      {
+        "name": "deadorbit:entity/ghost/attack",
+        "stream": false
+      }
+    ]
+  },
+  "entity.ghost.ability": {
+    "subtitle": "subtitles.deadorbit.entity.ghost.ability",
+    "sounds": [
+      {
+        "name": "deadorbit:entity/ghost/ability",
+        "stream": false
+      }
+    ]
+  },
+  "entity.drone_host.idle": {
+    "subtitle": "subtitles.deadorbit.entity.drone_host.idle",
+    "sounds": [
+      {
+        "name": "deadorbit:entity/drone_host/idle",
+        "stream": false
+      }
+    ]
+  },
+  "entity.drone_host.hurt": {
+    "subtitle": "subtitles.deadorbit.entity.drone_host.hurt",
+    "sounds": [
+      {
+        "name": "deadorbit:entity/drone_host/hurt",
+        "stream": false
+      }
+    ]
+  },
+  "entity.drone_host.death": {
+    "subtitle": "subtitles.deadorbit.entity.drone_host.death",
+    "sounds": [
+      {
+        "name": "deadorbit:entity/drone_host/death",
+        "stream": false
+      }
+    ]
+  },
+  "entity.drone_host.attack": {
+    "subtitle": "subtitles.deadorbit.entity.drone_host.attack",
+    "sounds": [
+      {
+        "name": "deadorbit:entity/drone_host/attack",
+        "stream": false
+      }
+    ]
+  },
+  "entity.drone_host.ability": {
+    "subtitle": "subtitles.deadorbit.entity.drone_host.ability",
+    "sounds": [
+      {
+        "name": "deadorbit:entity/drone_host/ability",
+        "stream": false
+      }
+    ]
+  },
+  "entity.crawler.idle": {
+    "subtitle": "subtitles.deadorbit.entity.crawler.idle",
+    "sounds": [
+      {
+        "name": "deadorbit:entity/crawler/idle",
+        "stream": false
+      }
+    ]
+  },
+  "entity.crawler.hurt": {
+    "subtitle": "subtitles.deadorbit.entity.crawler.hurt",
+    "sounds": [
+      {
+        "name": "deadorbit:entity/crawler/hurt",
+        "stream": false
+      }
+    ]
+  },
+  "entity.crawler.death": {
+    "subtitle": "subtitles.deadorbit.entity.crawler.death",
+    "sounds": [
+      {
+        "name": "deadorbit:entity/crawler/death",
+        "stream": false
+      }
+    ]
+  },
+  "entity.crawler.attack": {
+    "subtitle": "subtitles.deadorbit.entity.crawler.attack",
+    "sounds": [
+      {
+        "name": "deadorbit:entity/crawler/attack",
+        "stream": false
+      }
+    ]
+  },
+  "entity.crawler.ability": {
+    "subtitle": "subtitles.deadorbit.entity.crawler.ability",
+    "sounds": [
+      {
+        "name": "deadorbit:entity/crawler/ability",
+        "stream": false
+      }
+    ]
+  },
+  "entity.juggernaut.idle": {
+    "subtitle": "subtitles.deadorbit.entity.juggernaut.idle",
+    "sounds": [
+      {
+        "name": "deadorbit:entity/juggernaut/idle",
+        "stream": false
+      }
+    ]
+  },
+  "entity.juggernaut.hurt": {
+    "subtitle": "subtitles.deadorbit.entity.juggernaut.hurt",
+    "sounds": [
+      {
+        "name": "deadorbit:entity/juggernaut/hurt",
+        "stream": false
+      }
+    ]
+  },
+  "entity.juggernaut.death": {
+    "subtitle": "subtitles.deadorbit.entity.juggernaut.death",
+    "sounds": [
+      {
+        "name": "deadorbit:entity/juggernaut/death",
+        "stream": false
+      }
+    ]
+  },
+  "entity.juggernaut.attack": {
+    "subtitle": "subtitles.deadorbit.entity.juggernaut.attack",
+    "sounds": [
+      {
+        "name": "deadorbit:entity/juggernaut/attack",
+        "stream": false
+      }
+    ]
+  },
+  "entity.juggernaut.ability": {
+    "subtitle": "subtitles.deadorbit.entity.juggernaut.ability",
+    "sounds": [
+      {
+        "name": "deadorbit:entity/juggernaut/ability",
+        "stream": false
+      }
+    ]
+  },
+  "entity.hive_node.idle": {
+    "subtitle": "subtitles.deadorbit.entity.hive_node.idle",
+    "sounds": [
+      {
+        "name": "deadorbit:entity/hive_node/idle",
+        "stream": false
+      }
+    ]
+  },
+  "entity.hive_node.hurt": {
+    "subtitle": "subtitles.deadorbit.entity.hive_node.hurt",
+    "sounds": [
+      {
+        "name": "deadorbit:entity/hive_node/hurt",
+        "stream": false
+      }
+    ]
+  },
+  "entity.hive_node.death": {
+    "subtitle": "subtitles.deadorbit.entity.hive_node.death",
+    "sounds": [
+      {
+        "name": "deadorbit:entity/hive_node/death",
+        "stream": false
+      }
+    ]
+  },
+  "entity.hive_node.attack": {
+    "subtitle": "subtitles.deadorbit.entity.hive_node.attack",
+    "sounds": [
+      {
+        "name": "deadorbit:entity/hive_node/attack",
+        "stream": false
+      }
+    ]
+  },
+  "entity.hive_node.ability": {
+    "subtitle": "subtitles.deadorbit.entity.hive_node.ability",
+    "sounds": [
+      {
+        "name": "deadorbit:entity/hive_node/ability",
+        "stream": false
+      }
+    ]
+  },
+  "entity.keeper_of_all.idle": {
+    "subtitle": "subtitles.deadorbit.entity.keeper_of_all.idle",
+    "sounds": [
+      {
+        "name": "deadorbit:entity/keeper_of_all/idle",
+        "stream": false
+      }
+    ]
+  },
+  "entity.keeper_of_all.hurt": {
+    "subtitle": "subtitles.deadorbit.entity.keeper_of_all.hurt",
+    "sounds": [
+      {
+        "name": "deadorbit:entity/keeper_of_all/hurt",
+        "stream": false
+      }
+    ]
+  },
+  "entity.keeper_of_all.death": {
+    "subtitle": "subtitles.deadorbit.entity.keeper_of_all.death",
+    "sounds": [
+      {
+        "name": "deadorbit:entity/keeper_of_all/death",
+        "stream": false
+      }
+    ]
+  },
+  "entity.keeper_of_all.attack": {
+    "subtitle": "subtitles.deadorbit.entity.keeper_of_all.attack",
+    "sounds": [
+      {
+        "name": "deadorbit:entity/keeper_of_all/attack",
+        "stream": false
+      }
+    ]
+  },
+  "entity.keeper_of_all.ability": {
+    "subtitle": "subtitles.deadorbit.entity.keeper_of_all.ability",
+    "sounds": [
+      {
+        "name": "deadorbit:entity/keeper_of_all/ability",
+        "stream": false
+      }
+    ]
+  },
+  "entity.keeper.hum": {
+    "subtitle": "subtitles.deadorbit.entity.keeper.hum",
+    "sounds": [
+      {
+        "name": "deadorbit:entity/keeper/hum",
+        "stream": false
+      }
+    ]
+  },
+  "entity.burnout.scream": {
+    "subtitle": "subtitles.deadorbit.entity.burnout.scream",
+    "sounds": [
+      {
+        "name": "deadorbit:entity/burnout/scream",
+        "stream": false
+      }
+    ]
+  },
+  "entity.shrieker.pulse": {
+    "subtitle": "subtitles.deadorbit.entity.shrieker.pulse",
+    "sounds": [
+      {
+        "name": "deadorbit:entity/shrieker/pulse",
+        "stream": false
+      }
+    ]
+  },
+  "entity.drone.detach": {
+    "subtitle": "subtitles.deadorbit.entity.drone.detach",
+    "sounds": [
+      {
+        "name": "deadorbit:entity/drone/detach",
+        "stream": false
+      }
+    ]
+  },
+  "item.shock_baton.hit": {
+    "subtitle": "subtitles.deadorbit.item.shock_baton.hit",
+    "sounds": [
+      {
+        "name": "deadorbit:item/shock_baton/hit",
+        "stream": false
+      }
+    ]
+  },
+  "item.rail_pistol.fire": {
+    "subtitle": "subtitles.deadorbit.item.rail_pistol.fire",
+    "sounds": [
+      {
+        "name": "deadorbit:item/rail_pistol/fire",
+        "stream": false
+      }
+    ]
+  },
+  "item.plasma_cutter.fire": {
+    "subtitle": "subtitles.deadorbit.item.plasma_cutter.fire",
+    "sounds": [
+      {
+        "name": "deadorbit:item/plasma_cutter/fire",
+        "stream": false
+      }
+    ]
+  },
+  "item.scrambler.explode": {
+    "subtitle": "subtitles.deadorbit.item.scrambler.explode",
+    "sounds": [
+      {
+        "name": "deadorbit:item/scrambler/explode",
+        "stream": false
+      }
+    ]
+  },
+  "item.signal_recorder.capture": {
+    "subtitle": "subtitles.deadorbit.item.signal_recorder.capture",
+    "sounds": [
+      {
+        "name": "deadorbit:item/signal_recorder/capture",
+        "stream": false
+      }
+    ]
+  },
+  "item.med_gel.use": {
+    "subtitle": "subtitles.deadorbit.item.med_gel.use",
+    "sounds": [
+      {
+        "name": "deadorbit:item/med_gel/use",
+        "stream": false
+      }
+    ]
+  },
+  "event.signal_storm.start": {
+    "subtitle": "subtitles.deadorbit.event.signal_storm.start",
+    "sounds": [
+      {
+        "name": "deadorbit:event/signal_storm/start",
+        "stream": false
+      }
+    ]
+  },
+  "ui.warden.voice": {
+    "subtitle": "subtitles.deadorbit.ui.warden.voice",
+    "sounds": [
+      {
+        "name": "deadorbit:ui/warden/voice",
+        "stream": false
+      }
+    ]
+  },
+  "ui.terminal.open": {
+    "subtitle": "subtitles.deadorbit.ui.terminal.open",
+    "sounds": [
+      {
+        "name": "deadorbit:ui/terminal/open",
+        "stream": false
+      }
+    ]
+  },
+  "music.dead_orbit_title": {
+    "subtitle": "subtitles.deadorbit.music.dead_orbit_title",
+    "sounds": [
+      {
+        "name": "deadorbit:music/dead_orbit_title",
+        "stream": true
+      }
+    ]
+  },
+  "block.cryo_pod.open": {
+    "subtitle": "subtitles.deadorbit.block.cryo_pod.open",
+    "sounds": [
+      {
+        "name": "deadorbit:block/cryo_pod/open",
+        "stream": false
+      }
+    ]
+  }
+}
