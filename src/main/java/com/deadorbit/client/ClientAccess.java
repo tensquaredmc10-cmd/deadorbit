@@ -12,5 +12,8 @@ public final class ClientAccess {
     public static void openLore(String entry, boolean isNew) {
         Minecraft.getInstance().setScreen(new LoreScreen(entry, isNew));
     }
+    public static void openDialogue(com.deadorbit.network.DialoguePayload p) {
+        Minecraft.getInstance().setScreen(new DialogueScreen(p));
+    }
     private ClientAccess() {}
 }

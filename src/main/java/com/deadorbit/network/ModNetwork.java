@@ -28,6 +28,11 @@ public final class ModNetwork {
         }));
         r.playToClient(OpenLorePayload.TYPE, OpenLorePayload.CODEC, (p, ctx) -> ctx.enqueueWork(
                 () -> com.deadorbit.client.ClientAccess.openLore(p.entry(), p.isNew())));
+        r.playToClient(DialoguePayload.TYPE, DialoguePayload.CODEC, (p, ctx) -> ctx.enqueueWork(() -> com.deadorbit.client.ClientAccess.openDialogue(p)));
+        r.playToClient(QuestPayload.TYPE, QuestPayload.CODEC, (p, ctx) -> ctx.enqueueWork(() -> ClientStats.quest = p));
+        r.playToServer(DialogueChoicePayload.TYPE, DialogueChoicePayload.CODEC, (p, ctx) -> ctx.enqueueWork(() -> {
+            if (ctx.player() instanceof ServerPlayer sp) com.deadorbit.story.DialogueManager.choose(sp, p.node(), p.index());
+        }));
         r.playToServer(CraftPayload.TYPE, CraftPayload.CODEC, (p, ctx) -> ctx.enqueueWork(() -> {
             if (ctx.player() instanceof ServerPlayer sp) com.deadorbit.crafting.StationCrafting.craft(sp, p.recipe(), p.pos());
         }));

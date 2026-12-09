@@ -222,4 +222,77 @@ public final class DeadOrbitGameTests {
         }
         h.succeed();
     }
+
+    @GameTest(template = "arena")
+    public static void storyContentLoads(GameTestHelper h) {
+        var qs = com.deadorbit.story.StoryJson.quests();
+        if (qs.size() < 30) h.fail("only " + qs.size() + " quests");
+        var nodes = com.deadorbit.story.StoryJson.nodes();
+        for (var q : qs) {
+            if (q.startNode() != null && !nodes.containsKey(q.startNode())) h.fail("missing node " + q.startNode());
+            if (q.endNode() != null && !nodes.containsKey(q.endNode())) h.fail("missing node " + q.endNode());
+            for (var r : q.rewards())
+                if (net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse(r.item())) == net.minecraft.world.item.Items.AIR) h.fail("bad reward " + r.item());
+        }
+        for (String n : new String[]{"okafor", "sato", "hollis", "mira", "ramos", "juno", "ndiaye"})
+            for (String suf : new String[]{"_meet", "_home", "_escort", "_abandoned"})
+                if (!nodes.containsKey("s_" + n + suf)) h.fail("missing survivor node s_" + n + suf);
+        h.succeed();
+    }
+
+    @GameTest(template = "arena")
+    public static void wardenChoiceChangesTrust(GameTestHelper h) {
+        ServerPlayer p = (ServerPlayer) h.makeMockServerPlayerInLevel();
+        var sd = com.deadorbit.story.StoryData.get(h.getLevel());
+        int before = sd.trust();
+        com.deadorbit.story.DialogueManager.open(p, "w_frag3");
+        com.deadorbit.story.DialogueManager.choose(p, "w_frag3", 0); // "Here. Keep them safe." +2
+        if (sd.trust() != Math.min(10, before + 2)) h.fail("trust did not change: " + before + " -> " + sd.trust());
+        if (!sd.flag("shared_fragments")) h.fail("flag not set");
+        // choosing again in co-op must not double count
+        com.deadorbit.story.DialogueManager.open(p, "w_frag3");
+        com.deadorbit.story.DialogueManager.choose(p, "w_frag3", 0);
+        if (sd.trust() != Math.min(10, before + 2)) h.fail("world choice counted twice");
+        h.succeed();
+    }
+
+    @GameTest(template = "arena")
+    public static void questAdvancesAndRewards(GameTestHelper h) {
+        ServerPlayer p = (ServerPlayer) h.makeMockServerPlayerInLevel();
+        var sd = com.deadorbit.story.StoryData.get(h.getLevel());
+        sd.setQuestIndex(1); // "scavenge": obtain 8 scrap
+        sd.setProgress(0);
+        p.getInventory().add(new ItemStack(ModItems.SCRAP_METAL.get(), 8));
+        com.deadorbit.story.Quests.check(h.getLevel());
+        if (sd.questIndex() < 2) h.fail("quest did not advance");
+        if (p.getInventory().countItem(ModItems.MED_GEL.get()) < 1) h.fail("reward not given");
+        h.succeed();
+    }
+
+    @GameTest(template = "arena", timeoutTicks = 60)
+    public static void survivorHiddenThenSaved(GameTestHelper h) {
+        ServerPlayer p = (ServerPlayer) h.makeMockServerPlayerInLevel();
+        var sd = com.deadorbit.story.StoryData.get(h.getLevel());
+        var sv = h.spawn(com.deadorbit.registry.ModEntities.SURVIVOR.get(), new BlockPos(2, 1, 2));
+        var k = h.spawn(ModEntities.KEEPER.get(), new BlockPos(3, 1, 2));
+        k.setNoAi(true);
+        float hp = sv.getHealth();
+        sv.hurt(h.getLevel().damageSources().mobAttack(k), 5);
+        if (sv.getHealth() < hp) h.fail("hidden survivor was hurt by a zombie");
+        sd.setHub(sv.blockPosition());
+        sv.storyAction(p, "escort");
+        if (!sv.exposed()) h.fail("escorted survivor should be exposed");
+        h.runAfterDelay(25, () -> {
+            if (!sd.survivor(sv.survivorName()).equals("saved")) h.fail("survivor not saved at hub: " + sd.survivor(sv.survivorName()));
+            h.succeed();
+        });
+    }
+
+    @GameTest(template = "arena")
+    public static void fragmentsRecord(GameTestHelper h) {
+        var sd = com.deadorbit.story.StoryData.get(h.getLevel());
+        sd.addFragment(3); sd.addFragment(7); sd.addFragment(3);
+        if (!sd.hasFragment(3) || !sd.hasFragment(7) || sd.hasFragment(1)) h.fail("fragment mask wrong");
+        h.succeed();
+    }
 }

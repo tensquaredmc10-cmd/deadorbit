@@ -26,6 +26,9 @@ public final class ModEntities {
     public static final DeferredHolder<EntityType<?>, EntityType<Juggernaut>> JUGGERNAUT = mob("juggernaut", Juggernaut::new, 1.4f, 3.0f);
     public static final DeferredHolder<EntityType<?>, EntityType<HiveNode>> HIVE_NODE = mob("hive_node", HiveNode::new, 1.6f, 1.8f);
 
+    public static final DeferredHolder<EntityType<?>, EntityType<com.deadorbit.entity.Survivor>> SURVIVOR = ENTITIES.register("survivor",
+            () -> EntityType.Builder.of(com.deadorbit.entity.Survivor::new, MobCategory.CREATURE).sized(0.6f, 1.8f).clientTrackingRange(10).build("survivor"));
+
     public static final DeferredHolder<EntityType<?>, EntityType<AcidGlob>> ACID_GLOB = ENTITIES.register("acid_glob",
             () -> EntityType.Builder.<AcidGlob>of(AcidGlob::new, MobCategory.MISC).sized(0.3f, 0.3f).clientTrackingRange(4).updateInterval(10).build("acid_glob"));
 

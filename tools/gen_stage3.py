@@ -277,7 +277,8 @@ def gen_recipes():
     st(P, "lattice_antigen", [("deadorbit:hive_tissue", 2), ("deadorbit:purified_nanites", 3), ("deadorbit:camo_fiber", 1)], "deadorbit:lattice_antigen")
     st(P, "purge_serum", [("deadorbit:juggernaut_core", 1), ("deadorbit:lattice_antigen", 2), ("minecraft:nether_star", 1)], "deadorbit:purge_serum")
 
-lang = json.load(open(f"{A}/lang/en_us.json"))
-gen_armor(); gen_items(lang); gen_blocks(lang); gen_recipes()
-w(f"{A}/lang/en_us.json", lang)
-print("stage3 assets ok")
+if __name__ == "__main__":
+    lang = json.load(open(f"{A}/lang/en_us.json"))
+    gen_armor(); gen_items(lang); gen_blocks(lang); gen_recipes()
+    w(f"{A}/lang/en_us.json", lang)
+    print("stage3 assets ok")

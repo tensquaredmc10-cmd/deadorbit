@@ -277,5 +277,18 @@
   "lore.deadorbit.shard_warden.body": "The voice in the terminals got us here. Fed us, warned us, led us straight to the transit deck. It was so kind. Everyone who listened to the end is standing very still now.\n\n[archived and countersigned - I.V.]",
   "lore.deadorbit.shard_drone.type": "RECORD",
   "lore.deadorbit.shard_drone.title": "Security Drone Integration",
-  "lore.deadorbit.shard_drone.body": "Converted security staff retain bonded drones. The drone detaches under combat conditions. Scramblers knock them out of the air instantly.\n\n[archived and countersigned - I.V.]"
+  "lore.deadorbit.shard_drone.body": "Converted security staff retain bonded drones. The drone detaches under combat conditions. Scramblers knock them out of the air instantly.\n\n[archived and countersigned - I.V.]",
+  "survivor.deadorbit.okafor": "Okafor",
+  "survivor.deadorbit.sato": "Dr. Sato",
+  "survivor.deadorbit.hollis": "Hollis",
+  "survivor.deadorbit.mira": "Mira",
+  "survivor.deadorbit.ramos": "Ramos",
+  "survivor.deadorbit.juno": "Juno",
+  "survivor.deadorbit.ndiaye": "Ndiaye",
+  "item.deadorbit.comm_link": "Comm Link",
+  "item.deadorbit.signal_recorder": "Signal Recorder",
+  "item.deadorbit.uplink_key": "Uplink Key",
+  "item.deadorbit.survivor_spawn_egg": "Survivor Spawn Egg",
+  "entity.deadorbit.survivor": "Survivor",
+  "block.deadorbit.settlement_beacon": "Settlement Beacon"
 }

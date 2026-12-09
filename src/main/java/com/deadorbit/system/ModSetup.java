@@ -28,6 +28,7 @@ public final class ModSetup {
         e.put(ModEntities.CRAWLER.get(), Crawler.attributes().build());
         e.put(ModEntities.JUGGERNAUT.get(), Juggernaut.attributes().build());
         e.put(ModEntities.HIVE_NODE.get(), HiveNode.attributes().build());
+        e.put(ModEntities.SURVIVOR.get(), com.deadorbit.entity.Survivor.attributes().build());
     }
 
     @SubscribeEvent

@@ -22,6 +22,7 @@ public final class LoreLog {
             if (!data.contains(FIRST)) data.putString(FIRST, entry);
         }
         PacketDistributor.sendToPlayer(p, new OpenLorePayload(entry, isNew));
+        if (isNew) com.deadorbit.story.Quests.check(p.serverLevel());
     }
 
     public static boolean hasRead(ServerPlayer p, String entry) {

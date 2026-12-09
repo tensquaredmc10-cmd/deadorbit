@@ -11,7 +11,9 @@ public final class Hud {
 
     public static void render(GuiGraphics g, DeltaTracker delta) {
         Minecraft mc = Minecraft.getInstance();
-        if (mc.player == null || mc.options.hideGui || mc.player.isCreative() || mc.player.isSpectator()) return;
+        if (mc.player == null || mc.options.hideGui) return;
+        questTracker(g, mc);
+        if (mc.player.isCreative() || mc.player.isSpectator()) return;
         int x = 8, y = g.guiHeight() - 34, w = 90;
         bar(g, x, y, w, ClientStats.infection / 100f, RED, "INFECTION " + Math.round(ClientStats.infection) + "%");
         bar(g, x, y + 14, w, ClientStats.stamina / Math.max(1f, ClientStats.maxStamina), TEAL, "STAMINA");
@@ -47,6 +49,19 @@ public final class Hud {
             int idx = (int) Math.round((Math.toDegrees(Math.atan2(-dx, dz)) + 360) % 360 / 45) % 8;
             g.drawString(mc.font, "HEAVY: " + heavy.getName().getString() + " " + Math.round(heavy.distanceTo(mc.player)) + "m " + dirs[idx], rx, ry + 20, RED, false);
         }
+    }
+
+    private static void questTracker(GuiGraphics g, Minecraft mc) {
+        var q = com.deadorbit.network.ClientStats.quest;
+        if (q == null || q.title().isEmpty() || mc.screen != null) return;
+        int x = 6, y = 6, w = 170;
+        var lines = mc.font.split(net.minecraft.network.chat.FormattedText.of(q.desc()), w);
+        int h = 24 + Math.min(3, lines.size()) * 9;
+        g.fill(x - 3, y - 3, x + w + 3, y + h, 0x880B0D10);
+        g.fill(x - 3, y - 3, x - 2, y + h, TEAL);
+        g.drawString(mc.font, "ACT " + q.act() + "  -  " + q.title(), x, y, TEAL, false);
+        for (int i = 0; i < Math.min(3, lines.size()); i++) g.drawString(mc.font, lines.get(i), x, y + 11 + i * 9, 0xFFB8C4CA, false);
+        if (q.goal() > 1) g.drawString(mc.font, q.progress() + " / " + q.goal(), x, y + 12 + Math.min(3, lines.size()) * 9, 0xFFE8F4FF, false);
     }
 
     private static void bar(GuiGraphics g, int x, int y, int w, float pct, int color, String label) {

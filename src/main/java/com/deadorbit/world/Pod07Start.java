@@ -49,6 +49,7 @@ public final class Pod07Start {
         p.getPersistentData().putBoolean(WOKE, true);
         p.teleportTo(ow, pod.getX() + 0.5, pod.getY(), pod.getZ() + 0.5, 180f, 0f);
         p.setRespawnPosition(ow.dimension(), pod, 180f, true, false);
+        p.getInventory().add(new net.minecraft.world.item.ItemStack(com.deadorbit.registry.ModItems.COMM_LINK.get()));
         p.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 80, 0, false, false));
         p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 140, 2, false, false));
         p.connection.send(new ClientboundSetTitleTextPacket(Component.literal("POD 07").withStyle(ChatFormatting.AQUA)));

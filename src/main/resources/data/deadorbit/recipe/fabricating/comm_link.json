@@ -1,0 +1,17 @@
+{
+ "type": "deadorbit:fabricating",
+ "ingredients": [
+  {
+   "item": "deadorbit:circuit_board",
+   "count": 1
+  },
+  {
+   "item": "minecraft:copper_ingot",
+   "count": 2
+  }
+ ],
+ "result": {
+  "id": "deadorbit:comm_link",
+  "count": 1
+ }
+}

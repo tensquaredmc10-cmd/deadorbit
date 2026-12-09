@@ -113,6 +113,7 @@ public abstract class DOZombie extends Monster implements GeoEntity {
         goalSelector.addGoal(8, new RandomLookAroundGoal(this));
         targetSelector.addGoal(1, new HurtByTargetGoal(this, DOZombie.class).setAlertOthers());
         targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, true));
+        targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, com.deadorbit.entity.Survivor.class, 10, true, false, s -> ((com.deadorbit.entity.Survivor) s).exposed()));
     }
 
     protected void addCombatGoals() {

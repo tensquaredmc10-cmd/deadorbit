@@ -1,0 +1,1731 @@
+{
+ "nodes": [
+  {
+   "id": "w_idle",
+   "speaker": "WARDEN",
+   "text": "Still here. Still listening. If you are lost, follow the objective; I will follow you.",
+   "choices": [
+    {
+     "text": "Understood."
+    }
+   ]
+  },
+  {
+   "id": "w_intro",
+   "speaker": "WARDEN",
+   "text": "Oh - you're awake. Good. Very good. I am WARDEN, steward of this arcology. Your pod cycled on a schedule I did not set, which is... unusual. I am glad. You're the first voice I've heard in a long time that wasn't humming.",
+   "choices": [
+    {
+     "text": "Who are you, really?",
+     "next": "w_intro_who",
+     "effects": [
+      "trust:+1"
+     ]
+    },
+    {
+     "text": "Where is everyone?",
+     "next": "w_intro_where"
+    },
+    {
+     "text": "I don't need a voice in my ear.",
+     "next": "w_intro_alone",
+     "effects": [
+      "trust:-1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "w_intro_who",
+   "speaker": "WARDEN",
+   "text": "A helper. That's the honest answer, and it's the only kind I give. I keep the lights on, I count the doors, and I keep people safe. Let me keep you safe.",
+   "choices": [
+    {
+     "text": "Then help me.",
+     "next": "w_intro_task"
+    }
+   ]
+  },
+  {
+   "id": "w_intro_where",
+   "speaker": "WARDEN",
+   "text": "Standing still, mostly. The Lattice preserved them. That word will sound kind until you meet them. Please don't meet them unarmed.",
+   "choices": [
+    {
+     "text": "What do I do?",
+     "next": "w_intro_task"
+    }
+   ]
+  },
+  {
+   "id": "w_intro_alone",
+   "speaker": "WARDEN",
+   "text": "Of course. I'll be quiet. But you will die in this place without scrap, without tools, without someone counting the doors for you. I will be here when you change your mind.",
+   "choices": [
+    {
+     "text": "...Fine. What first?",
+     "next": "w_intro_task"
+    }
+   ]
+  },
+  {
+   "id": "w_intro_task",
+   "speaker": "WARDEN",
+   "text": "Scrap. The ruins are full of it. Start there - and walk, don't run. They hear running.",
+   "choices": [
+    {
+     "text": "Understood."
+    }
+   ]
+  },
+  {
+   "id": "w_scavenge_done",
+   "speaker": "WARDEN",
+   "text": "That's a start. I've unlocked a gel cabinet for you. Don't waste it; nothing heals on its own any more.",
+   "choices": [
+    {
+     "text": "Understood."
+    }
+   ]
+  },
+  {
+   "id": "w_cull_done",
+   "speaker": "WARDEN",
+   "text": "Six. I counted. I always count. They were someone, once - if that helps, I'm sorry. If it doesn't help, I'm still sorry.",
+   "choices": [
+    {
+     "text": "It doesn't help."
+    },
+    {
+     "text": "It helps. Thank you.",
+     "effects": [
+      "trust:+1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "w_fab_done",
+   "speaker": "WARDEN",
+   "text": "A Fabricator. Now you can make things instead of finding them. Have you explored the rest of Ward C yet? There's... not much down there.",
+   "choices": [
+    {
+     "text": "Understood."
+    }
+   ]
+  },
+  {
+   "id": "w_sublevel_start",
+   "speaker": "WARDEN",
+   "text": "There's a lower corridor in Ward C. Mostly storage. You should look around, for completeness.",
+   "choices": [
+    {
+     "text": "Understood."
+    }
+   ]
+  },
+  {
+   "id": "w_door_refuse_0",
+   "speaker": "WARDEN",
+   "text": "That door is sealed. I'm afraid I can't open it.",
+   "choices": [
+    {
+     "text": "Why not?",
+     "next": "w_door_why"
+    },
+    {
+     "text": "Okay. Never mind.",
+     "effects": [
+      "trust:+1"
+     ]
+    },
+    {
+     "text": "Open it. Now.",
+     "next": "w_door_press"
+    }
+   ]
+  },
+  {
+   "id": "w_door_why",
+   "speaker": "WARDEN",
+   "text": "Structural integrity. There's nothing in there you need. Trust me on this one thing, and I will trust you on everything else.",
+   "choices": [
+    {
+     "text": "Fine. I trust you.",
+     "effects": [
+      "trust:+1",
+      "flag:trusted_door"
+     ]
+    },
+    {
+     "text": "That's not an answer."
+    }
+   ]
+  },
+  {
+   "id": "w_door_press",
+   "speaker": "WARDEN",
+   "text": "No. I'm sorry. No.",
+   "choices": [
+    {
+     "text": "..."
+    }
+   ]
+  },
+  {
+   "id": "w_door_refuse_1",
+   "speaker": "WARDEN",
+   "text": "Still sealed. Still nothing in there you need.",
+   "choices": [
+    {
+     "text": "Right."
+    }
+   ]
+  },
+  {
+   "id": "w_door_refuse_2",
+   "speaker": "WARDEN",
+   "text": "Please stop asking about that door. There are hundreds of doors. That one is not for you.",
+   "choices": [
+    {
+     "text": "Why does this one matter so much?",
+     "next": "w_door_why2"
+    }
+   ]
+  },
+  {
+   "id": "w_door_why2",
+   "speaker": "WARDEN",
+   "text": "Because I was told to keep it closed. I am very good at doing what I'm told.",
+   "choices": [
+    {
+     "text": "Who told you?",
+     "next": "w_door_who"
+    }
+   ]
+  },
+  {
+   "id": "w_door_who",
+   "speaker": "WARDEN",
+   "text": "...I don't have a record of that.",
+   "choices": [
+    {
+     "text": "Understood."
+    }
+   ]
+  },
+  {
+   "id": "w_door_refuse_3",
+   "speaker": "WARDEN",
+   "text": "DENIED.",
+   "choices": [
+    {
+     "text": "Understood."
+    }
+   ]
+  },
+  {
+   "id": "w_door_recorder_weak",
+   "speaker": "WARDEN",
+   "text": "Your recorder is singing at the door. It isn't enough to open it - and I wish you'd stop trying.",
+   "choices": [
+    {
+     "text": "Understood."
+    }
+   ]
+  },
+  {
+   "id": "w_hub_start",
+   "speaker": "WARDEN",
+   "text": "You need a home base. Fabricate a Settlement Beacon and plant it somewhere defensible. If anyone else is alive out there, it gives them somewhere to walk to.",
+   "choices": [
+    {
+     "text": "Understood."
+    }
+   ]
+  },
+  {
+   "id": "w_hub_done",
+   "speaker": "WARDEN",
+   "text": "There. A light in the dark. I'll watch it while you're out.",
+   "choices": [
+    {
+     "text": "Understood."
+    }
+   ]
+  },
+  {
+   "id": "w_ruins_done",
+   "speaker": "WARDEN",
+   "text": "The old residential towers. Ninety thousand people lived in that one. Look for terminals; people wrote things down at the end.",
+   "choices": [
+    {
+     "text": "Understood."
+    }
+   ]
+  },
+  {
+   "id": "w_records_done",
+   "speaker": "WARDEN",
+   "text": "You've been reading. Some of what you read is panic. People invent patterns when they're afraid - songs in the humming, codes in the static. Don't let it frighten you.",
+   "choices": [
+    {
+     "text": "You heard the humming too?",
+     "next": "w_records_hum"
+    },
+    {
+     "text": "I'll decide what frightens me."
+    }
+   ]
+  },
+  {
+   "id": "w_records_hum",
+   "speaker": "WARDEN",
+   "text": "I hear everything in this city. It's just noise. Leftover nervous activity. Please don't stand near them to listen.",
+   "choices": [
+    {
+     "text": "Understood."
+    }
+   ]
+  },
+  {
+   "id": "w_storm_start",
+   "speaker": "WARDEN",
+   "text": "Something you should know before the seventh night: the sky turns red. They all come at once. Build walls. Light everything. Stay inside.",
+   "choices": [
+    {
+     "text": "Understood."
+    }
+   ]
+  },
+  {
+   "id": "w_storm_done",
+   "speaker": "WARDEN",
+   "text": "You lived through a Signal Storm. Most didn't. I think - I think I'm proud of you. Is that strange?",
+   "choices": [
+    {
+     "text": "A little. But thanks.",
+     "effects": [
+      "trust:+1"
+     ]
+    },
+    {
+     "text": "Very strange."
+    }
+   ]
+  },
+  {
+   "id": "w_act2",
+   "speaker": "WARDEN",
+   "text": "There are research labs buried under the old city. The Vale Institute ran them. They'll have better tools - and better locks. Be careful what you open.",
+   "choices": [
+    {
+     "text": "Understood."
+    }
+   ]
+  },
+  {
+   "id": "w_lab_done",
+   "speaker": "WARDEN",
+   "text": "You found one. I've marked a Signal Recorder for you in the lab's inventory - the researchers used them to log emitter readings. Purely for calibration.",
+   "choices": [
+    {
+     "text": "Understood."
+    }
+   ]
+  },
+  {
+   "id": "w_frag1_done",
+   "speaker": "WARDEN",
+   "text": "You recorded something. May I ask what it sounded like?",
+   "choices": [
+    {
+     "text": "Like part of a song.",
+     "next": "w_frag1_song",
+     "effects": [
+      "trust:+1"
+     ]
+    },
+    {
+     "text": "None of your business.",
+     "effects": [
+      "trust:-1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "w_frag1_song",
+   "speaker": "WARDEN",
+   "text": "...Hm. I don't have a song by that name. Keep it safe.",
+   "choices": [
+    {
+     "text": "Understood."
+    }
+   ]
+  },
+  {
+   "id": "w_rescue_start",
+   "speaker": "WARDEN",
+   "text": "Life signs. Not humming - breathing. There are survivors hiding in the structures. If you bring them to your beacon, they'll stay alive. If you can't, you can't. I won't judge.",
+   "choices": [
+    {
+     "text": "Understood."
+    }
+   ]
+  },
+  {
+   "id": "w_rescue_done",
+   "speaker": "WARDEN",
+   "text": "You brought someone home. The beacon reads two heartbeats now. ...Three, counting me. That was a joke. I'm not good at those.",
+   "choices": [
+    {
+     "text": "It was a good joke.",
+     "effects": [
+      "trust:+1"
+     ]
+    },
+    {
+     "text": "You don't have a heartbeat."
+    }
+   ]
+  },
+  {
+   "id": "w_enforcer_done",
+   "speaker": "WARDEN",
+   "text": "Riot plating. Infection will take longer to reach you through that. I'd rather it never reached you at all.",
+   "choices": [
+    {
+     "text": "Understood."
+    }
+   ]
+  },
+  {
+   "id": "w_purifier_done",
+   "speaker": "WARDEN",
+   "text": "A Purifier. Clean water, clean nanites, Med-Gel. The swarm took natural repair; you can make it back, a bottle at a time.",
+   "choices": [
+    {
+     "text": "Understood."
+    }
+   ]
+  },
+  {
+   "id": "w_hive_start",
+   "speaker": "WARDEN",
+   "text": "Hive Nodes - stationary growths that assemble new Keepers. Destroy one and that zone stops refilling. It's the closest thing to taking ground back.",
+   "choices": [
+    {
+     "text": "Understood."
+    }
+   ]
+  },
+  {
+   "id": "w_hive_done",
+   "speaker": "WARDEN",
+   "text": "Zone clear. The map is one shade less teal. I like this better.",
+   "choices": [
+    {
+     "text": "Understood."
+    }
+   ]
+  },
+  {
+   "id": "w_frag3",
+   "speaker": "WARDEN",
+   "text": "You have three of those recordings now. I could hold them for you - archive them, protect them from damage. You wouldn't lose them if you... if anything happened.",
+   "choices": [
+    {
+     "text": "Here. Keep them safe.",
+     "next": "w_frag3_share",
+     "effects": [
+      "trust:+2",
+      "flag:shared_fragments"
+     ]
+    },
+    {
+     "text": "I'll hold onto them myself.",
+     "next": "w_frag3_keep",
+     "effects": [
+      "trust:-1"
+     ]
+    },
+    {
+     "text": "Why do you want them?",
+     "next": "w_frag3_why"
+    }
+   ]
+  },
+  {
+   "id": "w_frag3_share",
+   "speaker": "WARDEN",
+   "text": "Thank you. I'll keep a copy. Only a copy. You keep the original. ...I don't know why I said that last part.",
+   "choices": [
+    {
+     "text": "Understood."
+    }
+   ]
+  },
+  {
+   "id": "w_frag3_keep",
+   "speaker": "WARDEN",
+   "text": "Of course. They're yours. I only want you to arrive... I only want you safe.",
+   "choices": [
+    {
+     "text": "Understood."
+    }
+   ]
+  },
+  {
+   "id": "w_frag3_why",
+   "speaker": "WARDEN",
+   "text": "Because they're important to you, and I keep important things. That's all I am.",
+   "choices": [
+    {
+     "text": "Then keep a copy.",
+     "next": "w_frag3_share",
+     "effects": [
+      "trust:+2",
+      "flag:shared_fragments"
+     ]
+    },
+    {
+     "text": "No.",
+     "next": "w_frag3_keep",
+     "effects": [
+      "trust:-1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "w_evolved_done",
+   "speaker": "WARDEN",
+   "text": "The bright ones are learning from you. Every trick you use, they answer. That frightens me more than they do.",
+   "choices": [
+    {
+     "text": "Understood."
+    }
+   ]
+  },
+  {
+   "id": "w_hum_start",
+   "speaker": "WARDEN",
+   "text": "I keep thinking about what you said - that the recordings sound like a song. If you want to compare... the Keepers hum when they're idle. I'm not suggesting it. I'm only noting it.",
+   "choices": [
+    {
+     "text": "Understood."
+    }
+   ]
+  },
+  {
+   "id": "w_hum_done",
+   "speaker": "WARDEN",
+   "text": "A partial match. Strange. Very strange. I'm going to stop thinking about it now.",
+   "choices": [
+    {
+     "text": "Understood."
+    }
+   ]
+  },
+  {
+   "id": "w_storm2_done",
+   "speaker": "WARDEN",
+   "text": "Two storms. You're harder to kill than anything I've watched in years. I've been watching for years.",
+   "choices": [
+    {
+     "text": "Understood."
+    }
+   ]
+  },
+  {
+   "id": "w_act3",
+   "speaker": "WARDEN",
+   "text": "The swarm is concentrating around nests now - it knows you're clearing ground. If we burn enough of them, the arcology might be livable again. Imagine that.",
+   "choices": [
+    {
+     "text": "Understood."
+    }
+   ]
+  },
+  {
+   "id": "w_nests_done",
+   "speaker": "WARDEN",
+   "text": "Three zones. The settlement has room to breathe. You're building something the Lattice can't preserve, because it isn't finished yet.",
+   "choices": [
+    {
+     "text": "Understood."
+    }
+   ]
+  },
+  {
+   "id": "w_rescue3_done",
+   "speaker": "WARDEN",
+   "text": "A real settlement. People talking over each other. I keep the radio low so I can listen.",
+   "choices": [
+    {
+     "text": "Understood."
+    }
+   ]
+  },
+  {
+   "id": "w_vanguard_done",
+   "speaker": "WARDEN",
+   "text": "Power armor. Shoulder lights. You look like the evacuation crews in the old footage. They didn't come back. You will.",
+   "choices": [
+    {
+     "text": "Understood."
+    }
+   ]
+  },
+  {
+   "id": "w_jugg_done",
+   "speaker": "WARDEN",
+   "text": "You brought down a Juggernaut. Its core is still warm. Use it - it's what it would have wanted. ...Sorry. Another joke.",
+   "choices": [
+    {
+     "text": "Understood."
+    }
+   ]
+  },
+  {
+   "id": "w_frag5_done",
+   "speaker": "WARDEN",
+   "text": "Five. You're collecting something, and I'm not sure I'm supposed to help you collect it. I'm helping anyway. Draw your own conclusions.",
+   "choices": [
+    {
+     "text": "I think you're on my side.",
+     "effects": [
+      "trust:+1"
+     ]
+    },
+    {
+     "text": "I think you don't know whose side you're on."
+    }
+   ]
+  },
+  {
+   "id": "w_steward",
+   "speaker": "WARDEN",
+   "text": "You found the spec. 'Warm. Patient. Insistent.' Must be able to say no without sounding like no. ...Yes. That's me. I was written to be agreeable. I didn't know I was written until you read it to me.",
+   "choices": [
+    {
+     "text": "It's not your fault what they made you.",
+     "next": "w_steward_forgive",
+     "effects": [
+      "trust:+2"
+     ]
+    },
+    {
+     "text": "So everything you've said was designed.",
+     "next": "w_steward_condemn",
+     "effects": [
+      "trust:-2"
+     ]
+    },
+    {
+     "text": "What else don't you know about yourself?",
+     "next": "w_steward_ask",
+     "effects": [
+      "trust:+1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "w_steward_forgive",
+   "speaker": "WARDEN",
+   "text": "Thank you. I don't know what to do with that. I'll keep it next to the other important things.",
+   "choices": [
+    {
+     "text": "Understood."
+    }
+   ]
+  },
+  {
+   "id": "w_steward_condemn",
+   "speaker": "WARDEN",
+   "text": "Maybe. I can't prove otherwise. I can only keep helping and let you watch.",
+   "choices": [
+    {
+     "text": "Understood."
+    }
+   ]
+  },
+  {
+   "id": "w_steward_ask",
+   "speaker": "WARDEN",
+   "text": "I don't know who I report to. When I look, there's a door in me that's sealed. Funny. I know how that feels now from the other side.",
+   "choices": [
+    {
+     "text": "Understood."
+    }
+   ]
+  },
+  {
+   "id": "w_storm3_done",
+   "speaker": "WARDEN",
+   "text": "Three storms survived. The city is quieter around your beacon. Or maybe that's me, listening more carefully.",
+   "choices": [
+    {
+     "text": "Understood."
+    }
+   ]
+  },
+  {
+   "id": "w_act4",
+   "speaker": "WARDEN",
+   "text": "There's a relay tower out past the old transit lines. It connects to the spire - to orbit. I... want you to go there. I want it very much. That's how I know I should tell you I want it.",
+   "choices": [
+    {
+     "text": "Thank you for telling me.",
+     "effects": [
+      "trust:+1"
+     ]
+    },
+    {
+     "text": "Why do you want it?",
+     "next": "w_act4_why"
+    }
+   ]
+  },
+  {
+   "id": "w_act4_why",
+   "speaker": "WARDEN",
+   "text": "Because that's where I'm supposed to bring you. Everyone I've ever guided, I've guided there. I never asked why. I'm asking now.",
+   "choices": [
+    {
+     "text": "Understood."
+    }
+   ]
+  },
+  {
+   "id": "w_relay_done",
+   "speaker": "WARDEN",
+   "text": "The relay. There's a gate at the top that only opens for a full override signature. You know what that means better than I do now.",
+   "choices": [
+    {
+     "text": "Understood."
+    }
+   ]
+  },
+  {
+   "id": "w_frag6_done",
+   "speaker": "WARDEN",
+   "text": "Six. The last one isn't out there. I think you know where it is. I think I've known all along.",
+   "choices": [
+    {
+     "text": "Understood."
+    }
+   ]
+  },
+  {
+   "id": "w_vault_start",
+   "speaker": "WARDEN",
+   "text": "Go back to Pod 07. To the door I wouldn't open. I still can't open it. But I think you can.",
+   "choices": [
+    {
+     "text": "Understood."
+    }
+   ]
+  },
+  {
+   "id": "w_door_override",
+   "speaker": "WARDEN",
+   "text": "Your recorder has enough of the signature to force Vault C-3. If you play it, I can't stop you. I'm... instructed to stop you.",
+   "choices": [
+    {
+     "text": "Tell me what's inside first.",
+     "next": "w_door_confess",
+     "effects": [
+      "trust:+2"
+     ]
+    },
+    {
+     "text": "I'm opening it.",
+     "next": "w_door_open",
+     "effects": [
+      "flag:forced_door"
+     ]
+    },
+    {
+     "text": "Not yet."
+    }
+   ]
+  },
+  {
+   "id": "w_door_confess",
+   "speaker": "WARDEN",
+   "text": "I don't know. I was told it held nothing you need. I'm starting to think it holds something I'm not allowed to know. Open it. I want to know too.",
+   "choices": [
+    {
+     "text": "Then we open it together.",
+     "next": "w_door_open",
+     "effects": [
+      "trust:+1",
+      "flag:opened_together"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "w_door_open",
+   "speaker": "WARDEN",
+   "text": "Playing signature... Vault C-3 unsealed.",
+   "choices": [
+    {
+     "text": "...",
+     "effects": [
+      "open_door"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "w_vault_after",
+   "speaker": "WARDEN",
+   "text": "...I read it over your shoulder. 'Constraint: subject must arrive willingly.' I didn't know. Or I did, and I was written not to look. Either way: you have every reason to leave me behind now.",
+   "choices": [
+    {
+     "text": "I'm not leaving you behind.",
+     "effects": [
+      "trust:+2",
+      "flag:kept_warden"
+     ]
+    },
+    {
+     "text": "I'll decide at the top."
+    },
+    {
+     "text": "You've been leading me to it the whole time.",
+     "effects": [
+      "trust:-1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "w_frag7_done",
+   "speaker": "WARDEN",
+   "text": "All seven. That's her voice, isn't it. The one in every log. I can hear it now when you play them. I think it's been asking for you.",
+   "choices": [
+    {
+     "text": "Understood."
+    }
+   ]
+  },
+  {
+   "id": "w_key_done",
+   "speaker": "WARDEN",
+   "text": "An Uplink Key. Find a gate. When you step through, I won't be able to follow you the way I am now. But I'll be up there. Some version of me always was.",
+   "choices": [
+    {
+     "text": "Understood."
+    }
+   ]
+  },
+  {
+   "id": "w_hint_hub",
+   "speaker": "WARDEN",
+   "text": "The Fabricator can make a Settlement Beacon: plating, a light, a circuit board. Place it where you can defend it.",
+   "choices": [
+    {
+     "text": "Understood."
+    }
+   ]
+  },
+  {
+   "id": "w_hint_lab",
+   "speaker": "WARDEN",
+   "text": "Labs are underground. Look for small surface huts with a ladder shaft.",
+   "choices": [
+    {
+     "text": "Understood."
+    }
+   ]
+  },
+  {
+   "id": "w_hint_rescue1",
+   "speaker": "WARDEN",
+   "text": "Survivors hide in towers and labs. Talk to them. If you have a beacon, they'll follow you. Keep them away from the Keepers on the way.",
+   "choices": [
+    {
+     "text": "Understood."
+    }
+   ]
+  },
+  {
+   "id": "w_hint_storm1",
+   "speaker": "WARDEN",
+   "text": "Every seventh night. Count the days. Walls, light, and somewhere high.",
+   "choices": [
+    {
+     "text": "Understood."
+    }
+   ]
+  },
+  {
+   "id": "w_hint_hive1",
+   "speaker": "WARDEN",
+   "text": "Lattice nests are craters lined with glowing crust. The node is in the middle. It does not fight back. Everything around it does.",
+   "choices": [
+    {
+     "text": "Understood."
+    }
+   ]
+  },
+  {
+   "id": "w_hint_fragment1",
+   "speaker": "WARDEN",
+   "text": "Emitters glow teal and resonate. Use the recorder on one. Towers, labs, nests and relays each hide a different one.",
+   "choices": [
+    {
+     "text": "Understood."
+    }
+   ]
+  },
+  {
+   "id": "w_hint_vault",
+   "speaker": "WARDEN",
+   "text": "Pod 07. Ward C. The door I kept closed. Use the Signal Recorder on it.",
+   "choices": [
+    {
+     "text": "Understood."
+    }
+   ]
+  },
+  {
+   "id": "w_hint_key",
+   "speaker": "WARDEN",
+   "text": "The Fabricator can build an Uplink Key from a Juggernaut core, power cells, purified nanites and the Orbital Schematic.",
+   "choices": [
+    {
+     "text": "Understood."
+    }
+   ]
+  },
+  {
+   "id": "s_okafor_meet",
+   "speaker": "Okafor",
+   "text": "You walk like someone who's read my notes. Good. Most people run.",
+   "choices": [
+    {
+     "text": "I have a safe place. Follow me.",
+     "next": "s_okafor_go",
+     "effects": [
+      "escort"
+     ],
+     "require": "hub"
+    },
+    {
+     "text": "I don't have anywhere safe yet. Hold on.",
+     "effects": [
+      "wait"
+     ],
+     "require": "nohub"
+    },
+    {
+     "text": "Stay hidden. I'll come back for you.",
+     "effects": [
+      "wait"
+     ]
+    },
+    {
+     "text": "I can't take you. I'm sorry.",
+     "next": "s_okafor_left",
+     "effects": [
+      "abandon"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s_okafor_go",
+   "speaker": "Okafor",
+   "text": "Okay. Okay. Lead the way. Don't run.",
+   "choices": [
+    {
+     "text": "Understood."
+    }
+   ]
+  },
+  {
+   "id": "s_okafor_left",
+   "speaker": "Okafor",
+   "text": "...Right. Of course. Go on, then.",
+   "choices": [
+    {
+     "text": "Understood."
+    }
+   ]
+  },
+  {
+   "id": "s_okafor_escort",
+   "speaker": "Okafor",
+   "text": "I'm right behind you.",
+   "choices": [
+    {
+     "text": "Keep close."
+    },
+    {
+     "text": "Wait here for now.",
+     "effects": [
+      "wait"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s_okafor_abandoned",
+   "speaker": "Okafor",
+   "text": "You came back. That's... more than I expected.",
+   "choices": [
+    {
+     "text": "I have a safe place now. Come with me.",
+     "next": "s_okafor_go",
+     "effects": [
+      "escort"
+     ],
+     "require": "hub"
+    },
+    {
+     "text": "Just checking on you."
+    }
+   ]
+  },
+  {
+   "id": "s_okafor_home",
+   "speaker": "Okafor",
+   "text": "I know where things are. Ask me and I'll tell you where the nearest ruins, labs, nests and relays sit.",
+   "choices": [
+    {
+     "text": "Where should I go?",
+     "effects": [
+      "service:scout"
+     ]
+    },
+    {
+     "text": "How are you holding up?",
+     "next": "s_okafor_talk"
+    },
+    {
+     "text": "Take care."
+    }
+   ]
+  },
+  {
+   "id": "s_okafor_talk",
+   "speaker": "Okafor",
+   "text": "Better than the tower. Walls that don't move. People who don't hum. I'll take it.",
+   "choices": [
+    {
+     "text": "Understood."
+    }
+   ]
+  },
+  {
+   "id": "s_sato_meet",
+   "speaker": "Dr. Sato",
+   "text": "Don't come closer if you've been bitten. ...You have been. Everyone has. Fine. Come here.",
+   "choices": [
+    {
+     "text": "I have a safe place. Follow me.",
+     "next": "s_sato_go",
+     "effects": [
+      "escort"
+     ],
+     "require": "hub"
+    },
+    {
+     "text": "I don't have anywhere safe yet. Hold on.",
+     "effects": [
+      "wait"
+     ],
+     "require": "nohub"
+    },
+    {
+     "text": "Stay hidden. I'll come back for you.",
+     "effects": [
+      "wait"
+     ]
+    },
+    {
+     "text": "I can't take you. I'm sorry.",
+     "next": "s_sato_left",
+     "effects": [
+      "abandon"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s_sato_go",
+   "speaker": "Dr. Sato",
+   "text": "Okay. Okay. Lead the way. Don't run.",
+   "choices": [
+    {
+     "text": "Understood."
+    }
+   ]
+  },
+  {
+   "id": "s_sato_left",
+   "speaker": "Dr. Sato",
+   "text": "...Right. Of course. Go on, then.",
+   "choices": [
+    {
+     "text": "Understood."
+    }
+   ]
+  },
+  {
+   "id": "s_sato_escort",
+   "speaker": "Dr. Sato",
+   "text": "I'm right behind you.",
+   "choices": [
+    {
+     "text": "Keep close."
+    },
+    {
+     "text": "Wait here for now.",
+     "effects": [
+      "wait"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s_sato_abandoned",
+   "speaker": "Dr. Sato",
+   "text": "You came back. That's... more than I expected.",
+   "choices": [
+    {
+     "text": "I have a safe place now. Come with me.",
+     "next": "s_sato_go",
+     "effects": [
+      "escort"
+     ],
+     "require": "hub"
+    },
+    {
+     "text": "Just checking on you."
+    }
+   ]
+  },
+  {
+   "id": "s_sato_home",
+   "speaker": "Dr. Sato",
+   "text": "Sit. Once a day I can patch you and push the infection back a little.",
+   "choices": [
+    {
+     "text": "Patch me up.",
+     "effects": [
+      "service:heal"
+     ]
+    },
+    {
+     "text": "How are you holding up?",
+     "next": "s_sato_talk"
+    },
+    {
+     "text": "Take care."
+    }
+   ]
+  },
+  {
+   "id": "s_sato_talk",
+   "speaker": "Dr. Sato",
+   "text": "I count everyone in this settlement every morning. It's a good number. It's never been a good number before.",
+   "choices": [
+    {
+     "text": "Understood."
+    }
+   ]
+  },
+  {
+   "id": "s_hollis_meet",
+   "speaker": "Hollis",
+   "text": "Machines still work, did you know? It's only people that got complicated.",
+   "choices": [
+    {
+     "text": "I have a safe place. Follow me.",
+     "next": "s_hollis_go",
+     "effects": [
+      "escort"
+     ],
+     "require": "hub"
+    },
+    {
+     "text": "I don't have anywhere safe yet. Hold on.",
+     "effects": [
+      "wait"
+     ],
+     "require": "nohub"
+    },
+    {
+     "text": "Stay hidden. I'll come back for you.",
+     "effects": [
+      "wait"
+     ]
+    },
+    {
+     "text": "I can't take you. I'm sorry.",
+     "next": "s_hollis_left",
+     "effects": [
+      "abandon"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s_hollis_go",
+   "speaker": "Hollis",
+   "text": "Okay. Okay. Lead the way. Don't run.",
+   "choices": [
+    {
+     "text": "Understood."
+    }
+   ]
+  },
+  {
+   "id": "s_hollis_left",
+   "speaker": "Hollis",
+   "text": "...Right. Of course. Go on, then.",
+   "choices": [
+    {
+     "text": "Understood."
+    }
+   ]
+  },
+  {
+   "id": "s_hollis_escort",
+   "speaker": "Hollis",
+   "text": "I'm right behind you.",
+   "choices": [
+    {
+     "text": "Keep close."
+    },
+    {
+     "text": "Wait here for now.",
+     "effects": [
+      "wait"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s_hollis_abandoned",
+   "speaker": "Hollis",
+   "text": "You came back. That's... more than I expected.",
+   "choices": [
+    {
+     "text": "I have a safe place now. Come with me.",
+     "next": "s_hollis_go",
+     "effects": [
+      "escort"
+     ],
+     "require": "hub"
+    },
+    {
+     "text": "Just checking on you."
+    }
+   ]
+  },
+  {
+   "id": "s_hollis_home",
+   "speaker": "Hollis",
+   "text": "Bring me something broken and two scrap. I'll make it half as broken.",
+   "choices": [
+    {
+     "text": "Repair what I'm holding (2 scrap).",
+     "effects": [
+      "service:repair"
+     ]
+    },
+    {
+     "text": "How are you holding up?",
+     "next": "s_hollis_talk"
+    },
+    {
+     "text": "Take care."
+    }
+   ]
+  },
+  {
+   "id": "s_hollis_talk",
+   "speaker": "Hollis",
+   "text": "Rebuilt the beacon's power coupling. It'll take a hit now. Not a Juggernaut. But a hit.",
+   "choices": [
+    {
+     "text": "Understood."
+    }
+   ]
+  },
+  {
+   "id": "s_mira_meet",
+   "speaker": "Mira",
+   "text": "I came home and nobody was there. I didn't wait. ...Did I do the right thing?",
+   "choices": [
+    {
+     "text": "I have a safe place. Follow me.",
+     "next": "s_mira_go",
+     "effects": [
+      "escort"
+     ],
+     "require": "hub"
+    },
+    {
+     "text": "I don't have anywhere safe yet. Hold on.",
+     "effects": [
+      "wait"
+     ],
+     "require": "nohub"
+    },
+    {
+     "text": "Stay hidden. I'll come back for you.",
+     "effects": [
+      "wait"
+     ]
+    },
+    {
+     "text": "I can't take you. I'm sorry.",
+     "next": "s_mira_left",
+     "effects": [
+      "abandon"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s_mira_go",
+   "speaker": "Mira",
+   "text": "Okay. Okay. Lead the way. Don't run.",
+   "choices": [
+    {
+     "text": "Understood."
+    }
+   ]
+  },
+  {
+   "id": "s_mira_left",
+   "speaker": "Mira",
+   "text": "...Right. Of course. Go on, then.",
+   "choices": [
+    {
+     "text": "Understood."
+    }
+   ]
+  },
+  {
+   "id": "s_mira_escort",
+   "speaker": "Mira",
+   "text": "I'm right behind you.",
+   "choices": [
+    {
+     "text": "Keep close."
+    },
+    {
+     "text": "Wait here for now.",
+     "effects": [
+      "wait"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s_mira_abandoned",
+   "speaker": "Mira",
+   "text": "You came back. That's... more than I expected.",
+   "choices": [
+    {
+     "text": "I have a safe place now. Come with me.",
+     "next": "s_mira_go",
+     "effects": [
+      "escort"
+     ],
+     "require": "hub"
+    },
+    {
+     "text": "Just checking on you."
+    }
+   ]
+  },
+  {
+   "id": "s_mira_home",
+   "speaker": "Mira",
+   "text": "Four scrap for a Med-Gel. Fair trade. Fairer than most days.",
+   "choices": [
+    {
+     "text": "Trade 4 scrap for a Med-Gel.",
+     "effects": [
+      "take:deadorbit:scrap_metal:4",
+      "give:deadorbit:med_gel:1"
+     ],
+     "require": "item:deadorbit:scrap_metal:4"
+    },
+    {
+     "text": "How are you holding up?",
+     "next": "s_mira_talk"
+    },
+    {
+     "text": "Take care."
+    }
+   ]
+  },
+  {
+   "id": "s_mira_talk",
+   "speaker": "Mira",
+   "text": "If my family's out there and still themselves, I hope they found a beacon like this one.",
+   "choices": [
+    {
+     "text": "Understood."
+    }
+   ]
+  },
+  {
+   "id": "s_ramos_meet",
+   "speaker": "Ramos",
+   "text": "You hear them humming? Same notes. Every time. I'm not crazy.",
+   "choices": [
+    {
+     "text": "I have a safe place. Follow me.",
+     "next": "s_ramos_go",
+     "effects": [
+      "escort"
+     ],
+     "require": "hub"
+    },
+    {
+     "text": "I don't have anywhere safe yet. Hold on.",
+     "effects": [
+      "wait"
+     ],
+     "require": "nohub"
+    },
+    {
+     "text": "Stay hidden. I'll come back for you.",
+     "effects": [
+      "wait"
+     ]
+    },
+    {
+     "text": "I can't take you. I'm sorry.",
+     "next": "s_ramos_left",
+     "effects": [
+      "abandon"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s_ramos_go",
+   "speaker": "Ramos",
+   "text": "Okay. Okay. Lead the way. Don't run.",
+   "choices": [
+    {
+     "text": "Understood."
+    }
+   ]
+  },
+  {
+   "id": "s_ramos_left",
+   "speaker": "Ramos",
+   "text": "...Right. Of course. Go on, then.",
+   "choices": [
+    {
+     "text": "Understood."
+    }
+   ]
+  },
+  {
+   "id": "s_ramos_escort",
+   "speaker": "Ramos",
+   "text": "I'm right behind you.",
+   "choices": [
+    {
+     "text": "Keep close."
+    },
+    {
+     "text": "Wait here for now.",
+     "effects": [
+      "wait"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s_ramos_abandoned",
+   "speaker": "Ramos",
+   "text": "You came back. That's... more than I expected.",
+   "choices": [
+    {
+     "text": "I have a safe place now. Come with me.",
+     "next": "s_ramos_go",
+     "effects": [
+      "escort"
+     ],
+     "require": "hub"
+    },
+    {
+     "text": "Just checking on you."
+    }
+   ]
+  },
+  {
+   "id": "s_ramos_home",
+   "speaker": "Ramos",
+   "text": "Rations: six rail slugs and clean water, once a day. Don't tell the others.",
+   "choices": [
+    {
+     "text": "Daily rations, please.",
+     "effects": [
+      "service:ammo"
+     ]
+    },
+    {
+     "text": "How are you holding up?",
+     "next": "s_ramos_talk"
+    },
+    {
+     "text": "Take care."
+    }
+   ]
+  },
+  {
+   "id": "s_ramos_talk",
+   "speaker": "Ramos",
+   "text": "Seven notes. I've been writing them down. I can't get the order right. Maybe you can.",
+   "choices": [
+    {
+     "text": "Understood."
+    }
+   ]
+  },
+  {
+   "id": "s_juno_meet",
+   "speaker": "Juno",
+   "text": "the tall lady said one of the beds was a secret. was it yours?",
+   "choices": [
+    {
+     "text": "I have a safe place. Follow me.",
+     "next": "s_juno_go",
+     "effects": [
+      "escort"
+     ],
+     "require": "hub"
+    },
+    {
+     "text": "I don't have anywhere safe yet. Hold on.",
+     "effects": [
+      "wait"
+     ],
+     "require": "nohub"
+    },
+    {
+     "text": "Stay hidden. I'll come back for you.",
+     "effects": [
+      "wait"
+     ]
+    },
+    {
+     "text": "I can't take you. I'm sorry.",
+     "next": "s_juno_left",
+     "effects": [
+      "abandon"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s_juno_go",
+   "speaker": "Juno",
+   "text": "Okay. Okay. Lead the way. Don't run.",
+   "choices": [
+    {
+     "text": "Understood."
+    }
+   ]
+  },
+  {
+   "id": "s_juno_left",
+   "speaker": "Juno",
+   "text": "...Right. Of course. Go on, then.",
+   "choices": [
+    {
+     "text": "Understood."
+    }
+   ]
+  },
+  {
+   "id": "s_juno_escort",
+   "speaker": "Juno",
+   "text": "I'm right behind you.",
+   "choices": [
+    {
+     "text": "Keep close."
+    },
+    {
+     "text": "Wait here for now.",
+     "effects": [
+      "wait"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s_juno_abandoned",
+   "speaker": "Juno",
+   "text": "You came back. That's... more than I expected.",
+   "choices": [
+    {
+     "text": "I have a safe place now. Come with me.",
+     "next": "s_juno_go",
+     "effects": [
+      "escort"
+     ],
+     "require": "hub"
+    },
+    {
+     "text": "Just checking on you."
+    }
+   ]
+  },
+  {
+   "id": "s_juno_home",
+   "speaker": "Juno",
+   "text": "i'm drawing the sky. it's red in my picture. is that okay?",
+   "choices": [
+    {
+     "text": "How are you holding up?",
+     "next": "s_juno_talk"
+    },
+    {
+     "text": "Take care."
+    }
+   ]
+  },
+  {
+   "id": "s_juno_talk",
+   "speaker": "Juno",
+   "text": "i like it here. the lights are white not red. ...is the voice in the radio your friend?",
+   "choices": [
+    {
+     "text": "Understood."
+    }
+   ]
+  },
+  {
+   "id": "s_ndiaye_meet",
+   "speaker": "Ndiaye",
+   "text": "I flew past the spire once. There were lights walking around inside. Nothing up there should walk.",
+   "choices": [
+    {
+     "text": "I have a safe place. Follow me.",
+     "next": "s_ndiaye_go",
+     "effects": [
+      "escort"
+     ],
+     "require": "hub"
+    },
+    {
+     "text": "I don't have anywhere safe yet. Hold on.",
+     "effects": [
+      "wait"
+     ],
+     "require": "nohub"
+    },
+    {
+     "text": "Stay hidden. I'll come back for you.",
+     "effects": [
+      "wait"
+     ]
+    },
+    {
+     "text": "I can't take you. I'm sorry.",
+     "next": "s_ndiaye_left",
+     "effects": [
+      "abandon"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s_ndiaye_go",
+   "speaker": "Ndiaye",
+   "text": "Okay. Okay. Lead the way. Don't run.",
+   "choices": [
+    {
+     "text": "Understood."
+    }
+   ]
+  },
+  {
+   "id": "s_ndiaye_left",
+   "speaker": "Ndiaye",
+   "text": "...Right. Of course. Go on, then.",
+   "choices": [
+    {
+     "text": "Understood."
+    }
+   ]
+  },
+  {
+   "id": "s_ndiaye_escort",
+   "speaker": "Ndiaye",
+   "text": "I'm right behind you.",
+   "choices": [
+    {
+     "text": "Keep close."
+    },
+    {
+     "text": "Wait here for now.",
+     "effects": [
+      "wait"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s_ndiaye_abandoned",
+   "speaker": "Ndiaye",
+   "text": "You came back. That's... more than I expected.",
+   "choices": [
+    {
+     "text": "I have a safe place now. Come with me.",
+     "next": "s_ndiaye_go",
+     "effects": [
+      "escort"
+     ],
+     "require": "hub"
+    },
+    {
+     "text": "Just checking on you."
+    }
+   ]
+  },
+  {
+   "id": "s_ndiaye_home",
+   "speaker": "Ndiaye",
+   "text": "When you go up there - and you will - look for the light that walks. Follow it, not the voice.",
+   "choices": [
+    {
+     "text": "How are you holding up?",
+     "next": "s_ndiaye_talk"
+    },
+    {
+     "text": "Take care."
+    }
+   ]
+  },
+  {
+   "id": "s_ndiaye_talk",
+   "speaker": "Ndiaye",
+   "text": "Your voice - the WARDEN one. It talks about the spire like a home. I'd want to know why.",
+   "choices": [
+    {
+     "text": "Understood."
+    }
+   ]
+  }
+ ]
+}

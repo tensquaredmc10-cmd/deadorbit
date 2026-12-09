@@ -1,0 +1,25 @@
+{
+ "type": "deadorbit:fabricating",
+ "ingredients": [
+  {
+   "item": "deadorbit:orbital_schematic",
+   "count": 1
+  },
+  {
+   "item": "deadorbit:juggernaut_core",
+   "count": 1
+  },
+  {
+   "item": "deadorbit:power_cell",
+   "count": 3
+  },
+  {
+   "item": "deadorbit:purified_nanites",
+   "count": 4
+  }
+ ],
+ "result": {
+  "id": "deadorbit:uplink_key",
+  "count": 1
+ }
+}

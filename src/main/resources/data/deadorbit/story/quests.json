@@ -1,0 +1,508 @@
+{
+ "quests": [
+  {
+   "id": "wake",
+   "act": 1,
+   "title": "Wake Up",
+   "desc": "Find out where you are. A terminal near your pod is still lit.",
+   "objective": {
+    "type": "read",
+    "targets": [
+     "pod07_first"
+    ],
+    "count": 1
+   },
+   "end": "w_intro",
+   "rewards": []
+  },
+  {
+   "id": "scavenge",
+   "act": 1,
+   "title": "Scrap",
+   "desc": "Strip the ruins for Scrap Metal.",
+   "objective": {
+    "type": "obtain",
+    "targets": [
+     "deadorbit:scrap_metal"
+    ],
+    "count": 8
+   },
+   "end": "w_scavenge_done",
+   "rewards": [
+    {
+     "item": "deadorbit:med_gel",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "cull",
+   "act": 1,
+   "title": "Keepers",
+   "desc": "Put down the Keepers wandering near the arcology.",
+   "objective": {
+    "type": "kill",
+    "targets": [
+     "deadorbit:keeper"
+    ],
+    "count": 6
+   },
+   "end": "w_cull_done",
+   "rewards": []
+  },
+  {
+   "id": "fabricator",
+   "act": 1,
+   "title": "Build Something",
+   "desc": "Build a Fabricator.",
+   "objective": {
+    "type": "obtain",
+    "targets": [
+     "deadorbit:fabricator"
+    ],
+    "count": 1
+   },
+   "end": "w_fab_done",
+   "rewards": [
+    {
+     "item": "deadorbit:refined_alloy",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "id": "sublevel",
+   "act": 1,
+   "title": "Sublevel C",
+   "desc": "Explore the rest of Ward C.",
+   "objective": {
+    "type": "flag",
+    "targets": [
+     "door_refused"
+    ],
+    "count": 1
+   },
+   "start": "w_sublevel_start",
+   "rewards": []
+  },
+  {
+   "id": "hub",
+   "act": 1,
+   "title": "Somewhere Safe",
+   "desc": "Fabricate and place a Settlement Beacon to found a hub.",
+   "objective": {
+    "type": "hub",
+    "targets": [],
+    "count": 1
+   },
+   "start": "w_hub_start",
+   "end": "w_hub_done",
+   "rewards": []
+  },
+  {
+   "id": "ruins",
+   "act": 1,
+   "title": "The Old City",
+   "desc": "Reach an arcology ruin tower.",
+   "objective": {
+    "type": "visit",
+    "targets": [
+     "deadorbit:arcology_ruin"
+    ],
+    "count": 1
+   },
+   "end": "w_ruins_done",
+   "rewards": []
+  },
+  {
+   "id": "records",
+   "act": 1,
+   "title": "What Happened Here",
+   "desc": "Read logs left in the ruins.",
+   "objective": {
+    "type": "read",
+    "targets": [
+     "ruin_release",
+     "ruin_evac",
+     "ruin_hum",
+     "ruin_family",
+     "ruin_daylight",
+     "ruin_noise"
+    ],
+    "count": 3
+   },
+   "end": "w_records_done",
+   "rewards": []
+  },
+  {
+   "id": "storm1",
+   "act": 1,
+   "title": "Red Sky",
+   "desc": "Survive a Signal Storm (every 7th night).",
+   "objective": {
+    "type": "storms",
+    "targets": [],
+    "count": 1
+   },
+   "start": "w_storm_start",
+   "end": "w_storm_done",
+   "rewards": [
+    {
+     "item": "deadorbit:trauma_kit",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "lab",
+   "act": 2,
+   "title": "Below",
+   "desc": "Find a buried research lab.",
+   "objective": {
+    "type": "visit",
+    "targets": [
+     "deadorbit:research_lab"
+    ],
+    "count": 1
+   },
+   "start": "w_act2",
+   "end": "w_lab_done",
+   "rewards": [
+    {
+     "item": "deadorbit:signal_recorder",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "fragment1",
+   "act": 2,
+   "title": "Resonance",
+   "desc": "Record a Tone Fragment from a Signal Emitter.",
+   "objective": {
+    "type": "fragments",
+    "targets": [],
+    "count": 1
+   },
+   "end": "w_frag1_done",
+   "rewards": []
+  },
+  {
+   "id": "rescue1",
+   "act": 2,
+   "title": "Not Alone",
+   "desc": "Escort a survivor to your Settlement Beacon.",
+   "objective": {
+    "type": "saved",
+    "targets": [],
+    "count": 1
+   },
+   "start": "w_rescue_start",
+   "end": "w_rescue_done",
+   "rewards": []
+  },
+  {
+   "id": "enforcer",
+   "act": 2,
+   "title": "Riot Gear",
+   "desc": "Fabricate an Enforcer Chestplate.",
+   "objective": {
+    "type": "obtain",
+    "targets": [
+     "deadorbit:enforcer_chestplate"
+    ],
+    "count": 1
+   },
+   "end": "w_enforcer_done",
+   "rewards": []
+  },
+  {
+   "id": "purifier",
+   "act": 2,
+   "title": "Clean Water",
+   "desc": "Build a Purifier.",
+   "objective": {
+    "type": "obtain",
+    "targets": [
+     "deadorbit:purifier"
+    ],
+    "count": 1
+   },
+   "end": "w_purifier_done",
+   "rewards": [
+    {
+     "item": "deadorbit:purified_nanites",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "id": "hive1",
+   "act": 2,
+   "title": "Clear the Zone",
+   "desc": "Destroy a Hive Node.",
+   "objective": {
+    "type": "hives",
+    "targets": [],
+    "count": 1
+   },
+   "start": "w_hive_start",
+   "end": "w_hive_done",
+   "rewards": []
+  },
+  {
+   "id": "fragment3",
+   "act": 2,
+   "title": "Three Notes",
+   "desc": "Record three Tone Fragments.",
+   "objective": {
+    "type": "fragments",
+    "targets": [],
+    "count": 3
+   },
+   "end": "w_frag3",
+   "rewards": []
+  },
+  {
+   "id": "evolved",
+   "act": 2,
+   "title": "Brighter Veins",
+   "desc": "Kill Evolved Lattice creatures.",
+   "objective": {
+    "type": "kill",
+    "targets": [
+     "evolved"
+    ],
+    "count": 5
+   },
+   "end": "w_evolved_done",
+   "rewards": []
+  },
+  {
+   "id": "hum",
+   "act": 2,
+   "title": "Listen",
+   "desc": "Use the Signal Recorder on an idle Keeper.",
+   "objective": {
+    "type": "flag",
+    "targets": [
+     "analysed_hum"
+    ],
+    "count": 1
+   },
+   "start": "w_hum_start",
+   "end": "w_hum_done",
+   "rewards": []
+  },
+  {
+   "id": "storm2",
+   "act": 2,
+   "title": "Second Storm",
+   "desc": "Survive another Signal Storm.",
+   "objective": {
+    "type": "storms",
+    "targets": [],
+    "count": 2
+   },
+   "end": "w_storm2_done",
+   "rewards": [
+    {
+     "item": "deadorbit:suppressant_shot",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "nests",
+   "act": 3,
+   "title": "Burn the Nests",
+   "desc": "Destroy three Hive Nodes in total.",
+   "objective": {
+    "type": "hives",
+    "targets": [],
+    "count": 3
+   },
+   "start": "w_act3",
+   "end": "w_nests_done",
+   "rewards": []
+  },
+  {
+   "id": "rescue3",
+   "act": 3,
+   "title": "A Settlement",
+   "desc": "Save three survivors in total.",
+   "objective": {
+    "type": "saved",
+    "targets": [],
+    "count": 3
+   },
+   "end": "w_rescue3_done",
+   "rewards": []
+  },
+  {
+   "id": "vanguard",
+   "act": 3,
+   "title": "Power Armor",
+   "desc": "Fabricate a Vanguard Chestplate.",
+   "objective": {
+    "type": "obtain",
+    "targets": [
+     "deadorbit:vanguard_chestplate"
+    ],
+    "count": 1
+   },
+   "end": "w_vanguard_done",
+   "rewards": []
+  },
+  {
+   "id": "juggernaut",
+   "act": 3,
+   "title": "Bring It Down",
+   "desc": "Kill a Juggernaut.",
+   "objective": {
+    "type": "kill",
+    "targets": [
+     "deadorbit:juggernaut"
+    ],
+    "count": 1
+   },
+   "end": "w_jugg_done",
+   "rewards": [
+    {
+     "item": "deadorbit:power_cell",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "id": "fragment5",
+   "act": 3,
+   "title": "Five Notes",
+   "desc": "Record five Tone Fragments.",
+   "objective": {
+    "type": "fragments",
+    "targets": [],
+    "count": 5
+   },
+   "end": "w_frag5_done",
+   "rewards": []
+  },
+  {
+   "id": "steward",
+   "act": 3,
+   "title": "Who Wrote You",
+   "desc": "Find out where WARDEN came from (labs, shards).",
+   "objective": {
+    "type": "read",
+    "targets": [
+     "lab_steward",
+     "lab_signal",
+     "shard_warden"
+    ],
+    "count": 2
+   },
+   "end": "w_steward",
+   "rewards": []
+  },
+  {
+   "id": "storm3",
+   "act": 3,
+   "title": "Third Storm",
+   "desc": "Survive a third Signal Storm.",
+   "objective": {
+    "type": "storms",
+    "targets": [],
+    "count": 3
+   },
+   "end": "w_storm3_done",
+   "rewards": []
+  },
+  {
+   "id": "relay",
+   "act": 4,
+   "title": "The Relay",
+   "desc": "Find an orbital relay tower.",
+   "objective": {
+    "type": "visit",
+    "targets": [
+     "deadorbit:orbital_relay"
+    ],
+    "count": 1
+   },
+   "start": "w_act4",
+   "end": "w_relay_done",
+   "rewards": []
+  },
+  {
+   "id": "fragment6",
+   "act": 4,
+   "title": "Six Notes",
+   "desc": "Record six Tone Fragments.",
+   "objective": {
+    "type": "fragments",
+    "targets": [],
+    "count": 6
+   },
+   "end": "w_frag6_done",
+   "rewards": []
+  },
+  {
+   "id": "vault",
+   "act": 4,
+   "title": "Vault C-3",
+   "desc": "Return to Pod 07. Use the Signal Recorder on the sealed door.",
+   "objective": {
+    "type": "flag",
+    "targets": [
+     "door_opened"
+    ],
+    "count": 1
+   },
+   "start": "w_vault_start",
+   "end": "w_vault_after",
+   "rewards": []
+  },
+  {
+   "id": "fragment7",
+   "act": 4,
+   "title": "The Whole Song",
+   "desc": "Record all seven Tone Fragments.",
+   "objective": {
+    "type": "fragments",
+    "targets": [],
+    "count": 7
+   },
+   "end": "w_frag7_done",
+   "rewards": []
+  },
+  {
+   "id": "key",
+   "act": 4,
+   "title": "Uplink Key",
+   "desc": "Fabricate an Uplink Key.",
+   "objective": {
+    "type": "obtain",
+    "targets": [
+     "deadorbit:uplink_key"
+    ],
+    "count": 1
+   },
+   "end": "w_key_done",
+   "rewards": []
+  },
+  {
+   "id": "ascend",
+   "act": 4,
+   "title": "Ascend",
+   "desc": "Use the Uplink Key on an Uplink Gate.",
+   "objective": {
+    "type": "flag",
+    "targets": [
+     "ascended"
+    ],
+    "count": 1
+   },
+   "rewards": []
+  }
+ ]
+}

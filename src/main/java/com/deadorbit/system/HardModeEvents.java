@@ -149,6 +149,7 @@ public final class HardModeEvents {
                 level.playSound(null, p.blockPosition(), ModSounds.EVENT_SIGNAL_STORM_START.get(), SoundSource.HOSTILE, 1f, 1f);
             }
         }
+        if (!storm && wasStorm) com.deadorbit.story.StoryData.get(level).addCounter("storms", 1);
         wasStorm = storm;
         HordeSpawner.tick(level);
     }

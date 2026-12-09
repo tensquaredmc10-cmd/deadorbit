@@ -40,5 +40,8 @@ public final class ModBlocks {
             BlockBehaviour.Properties.of().strength(3f, 6f).sound(SoundType.GLASS).noOcclusion().lightLevel(s -> 5)
                     .isViewBlocking((s, l, p) -> false).isSuffocating((s, l, p) -> false)));
 
+    public static final DeferredBlock<com.deadorbit.block.SettlementBeaconBlock> SETTLEMENT_BEACON = BLOCKS.register("settlement_beacon", () -> new com.deadorbit.block.SettlementBeaconBlock(
+            BlockBehaviour.Properties.of().strength(3f, 12f).requiresCorrectToolForDrops().sound(SoundType.METAL).lightLevel(s -> 15)));
+
     private ModBlocks() {}
 }

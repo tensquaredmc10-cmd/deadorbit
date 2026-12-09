@@ -1,0 +1,21 @@
+{
+ "type": "deadorbit:fabricating",
+ "ingredients": [
+  {
+   "item": "deadorbit:refined_alloy",
+   "count": 2
+  },
+  {
+   "item": "deadorbit:circuit_board",
+   "count": 1
+  },
+  {
+   "item": "minecraft:torch",
+   "count": 4
+  }
+ ],
+ "result": {
+  "id": "deadorbit:settlement_beacon",
+  "count": 1
+ }
+}

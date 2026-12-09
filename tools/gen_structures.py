@@ -92,6 +92,9 @@ class T:
 
 def wallmix(t): return lambda: t.r.choice([P, P, P, R, R, CONC])
 
+SURVIVORS = {"ruin_a": [(10, 15, 11, "mira"), (11, 15, 10, "juno")], "ruin_b": [(11, 8, 11, "okafor"), (3, 15, 3, "ramos")],
+             "lab_a": [(4, 1, 20, "hollis")], "lab_b": [(20, 1, 4, "sato")]}
+
 # ---------------- POD 07 (start chamber, placed at spawn) ----------------
 def pod07():
     t = T(21, 11, 19, 7)
@@ -161,6 +164,7 @@ def ruin(name, frag, entries, seed):
     t.emitter(7, 15, 7, frag)
     for (x, y, z) in [(5, 1, 6), (9, 1, 9), (10, 8, 4)]: t.mob(x, y, z, "keeper")
     t.mob(4, 15, 10, "spitter")
+    for (sx, sy, sz, sname) in SURVIVORS.get(name, []): t.mob(sx, sy, sz, "survivor", {"SurvivorName": sname})
     for _ in range(60):
         x, y, z = t.r.randrange(1, 14), t.r.randrange(1, top), t.r.randrange(1, 14)
         if t.b.get((x, y, z)) in (P, R, CONC): t.set(x, y, z, N)
@@ -187,6 +191,7 @@ def lab(name, frag, entries, seed):
     t.set(16, 2, 19, "minecraft:iron_door[facing=east,half=upper,hinge=left,open=false,powered=false]")
     t.set(15, 2, 18, "minecraft:stone_button[face=wall,facing=west,powered=false]")
     t.chest(22, 1, 22, "lab_vault", "west"); t.emitter(20, 1, 22, frag); t.terminal(22, 1, 17, entries[3], "west")
+    for (sx, sy, sz, sname) in SURVIVORS.get(name, []): t.mob(sx, sy, sz, "survivor", {"SurvivorName": sname})
     t.mob(6, 1, 18, "keeper"); t.mob(18, 1, 6, "plated"); t.mob(8, 1, 8, "burnout"); t.mob(20, 1, 20, "ghost")
     # shaft to the surface (template top = ground level)
     t.fill(2, 9, 2, 4, 25, 4, P); t.fill(3, 1, 3, 3, 25, 3, AIR); t.set(3, 1, 3, AIR)
@@ -242,6 +247,7 @@ def relay():
     t.emitter(8, 33, 8, 6)
     t.mob(8, 1, 6, "juggernaut"); t.mob(5, 9, 10, "leaper"); t.mob(10, 17, 5, "drone_host"); t.mob(8, 25, 8, "hive_node"); t.mob(5, 33, 5, "shrieker")
     t.chest(13, 9, 13, "ruin_upper", "west"); t.chest(3, 25, 13, "lab", "east")
+    t.mob(12, 41, 12, "survivor", {"SurvivorName": "ndiaye"})
     t.save("relay")
 
 # ---------------- worldgen ----------------

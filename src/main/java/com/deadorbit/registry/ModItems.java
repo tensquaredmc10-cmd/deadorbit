@@ -99,6 +99,13 @@ public final class ModItems {
     public static final DeferredItem<net.minecraft.world.item.BlockItem> NANITE_CRUST = ITEMS.registerSimpleBlockItem(ModBlocks.NANITE_CRUST);
     public static final DeferredItem<net.minecraft.world.item.BlockItem> CRYO_POD = ITEMS.registerSimpleBlockItem(ModBlocks.CRYO_POD);
 
+    // Stage 5: story items
+    public static final DeferredItem<CommLinkItem> COMM_LINK = ITEMS.registerItem("comm_link", CommLinkItem::new, new Item.Properties().stacksTo(1));
+    public static final DeferredItem<SignalRecorderItem> SIGNAL_RECORDER = ITEMS.registerItem("signal_recorder", SignalRecorderItem::new, new Item.Properties().stacksTo(1).rarity(net.minecraft.world.item.Rarity.UNCOMMON));
+    public static final DeferredItem<Item> UPLINK_KEY = ITEMS.registerSimpleItem("uplink_key", new Item.Properties().stacksTo(1).rarity(net.minecraft.world.item.Rarity.EPIC));
+    public static final DeferredItem<net.minecraft.world.item.BlockItem> SETTLEMENT_BEACON = ITEMS.registerSimpleBlockItem(ModBlocks.SETTLEMENT_BEACON);
+    public static final DeferredItem<DeferredSpawnEggItem> SURVIVOR_EGG = ITEMS.register("survivor_spawn_egg", () -> new DeferredSpawnEggItem(ModEntities.SURVIVOR, 0x6b5a40, 0x9aa4ad, new Item.Properties()));
+
     private static DeferredItem<DOArmorItem> armor(String set, ArmorItem.Type type, net.minecraft.core.Holder<net.minecraft.world.item.ArmorMaterial> mat, int dur) {
         return ITEMS.register(set + "_" + type.getName(), () -> new DOArmorItem(mat, type, new Item.Properties().durability(type.getDurability(dur)), set));
     }
