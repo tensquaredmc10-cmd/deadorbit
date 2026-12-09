@@ -40,6 +40,41 @@ public final class ClientEvents {
         }
     }
 
+    private static boolean jumpWasDown, jetUsed, thrusting;
+
+    @SubscribeEvent
+    public static void suit(ClientTickEvent.Post e) {
+        LocalPlayer p = Minecraft.getInstance().player;
+        if (p == null || p.isSpectator()) return;
+        boolean proto = com.deadorbit.system.TechSuits.prototype(p), orb = com.deadorbit.system.TechSuits.orbital(p);
+        boolean jump = Minecraft.getInstance().options.keyJump.isDown();
+        if (p.onGround()) jetUsed = false;
+        // Double jump (Prototype, and Orbital before hover kicks in)
+        if ((proto || orb) && jump && !jumpWasDown && !p.onGround() && !jetUsed && !p.getAbilities().flying && !p.isInWater()) {
+            jetUsed = true;
+            Vec3 v = p.getDeltaMovement();
+            p.setDeltaMovement(v.x * 1.15, 0.62, v.z * 1.15);
+            p.fallDistance = 0;
+            PacketDistributor.sendToServer(new com.deadorbit.network.AbilityPayload(com.deadorbit.network.AbilityPayload.JUMP_JET));
+        }
+        // Hover flight (Orbital): hold jump after the jet burst
+        boolean wantThrust = orb && jump && jetUsed && jumpWasDown && !p.onGround() && ClientStats.energy > 1 && !p.getAbilities().flying;
+        if (wantThrust) {
+            Vec3 v = p.getDeltaMovement();
+            p.setDeltaMovement(v.x * 1.03, Math.min(v.y + 0.11, 0.38), v.z * 1.03);
+            p.fallDistance = 0;
+        }
+        if (wantThrust != thrusting) {
+            thrusting = wantThrust;
+            PacketDistributor.sendToServer(new com.deadorbit.network.AbilityPayload(wantThrust ? com.deadorbit.network.AbilityPayload.THRUST_ON : com.deadorbit.network.AbilityPayload.THRUST_OFF));
+        }
+        jumpWasDown = jump;
+        while (ClientSetup.WRIST_LASER.consumeClick())
+            if (orb) PacketDistributor.sendToServer(new com.deadorbit.network.AbilityPayload(com.deadorbit.network.AbilityPayload.LASER));
+        while (ClientSetup.SHOULDER_ROCKET.consumeClick())
+            if (orb) PacketDistributor.sendToServer(new com.deadorbit.network.AbilityPayload(com.deadorbit.network.AbilityPayload.ROCKET));
+    }
+
     @SubscribeEvent
     public static void fog(ViewportEvent.ComputeFogColor e) {
         var level = Minecraft.getInstance().level;

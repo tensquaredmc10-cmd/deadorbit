@@ -1,0 +1,25 @@
+{
+ "type": "deadorbit:fabricating",
+ "ingredients": [
+  {
+   "item": "deadorbit:prototype_schematic",
+   "count": 1
+  },
+  {
+   "item": "deadorbit:refined_alloy",
+   "count": 3
+  },
+  {
+   "item": "deadorbit:purified_nanites",
+   "count": 1
+  },
+  {
+   "item": "minecraft:quartz",
+   "count": 4
+  }
+ ],
+ "result": {
+  "id": "deadorbit:orbital_plating",
+  "count": 2
+ }
+}

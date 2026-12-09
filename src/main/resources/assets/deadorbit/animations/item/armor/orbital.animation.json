@@ -1,0 +1,20 @@
+{
+ "format_version": "1.8.0",
+ "animations": {
+  "animation.orbital.idle": {
+   "loop": true,
+   "animation_length": 2.0,
+   "bones": {
+    "armorHead": {
+     "rotation": {
+      "0.0": [
+       0,
+       0,
+       0
+      ]
+     }
+    }
+   }
+  }
+ }
+}

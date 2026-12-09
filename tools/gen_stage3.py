@@ -9,6 +9,9 @@ def w(path, obj):
     os.makedirs(os.path.dirname(path), exist_ok=True); json.dump(obj, open(path, "w"), indent=1)
 PAL["hazmat"] = [(150, 136, 62), (132, 118, 52), (168, 154, 76), (112, 100, 44)]
 PAL["riot"] = [(46, 50, 58), (38, 42, 48), (58, 62, 70), (30, 32, 38)]
+PAL["white"] = [(226, 230, 234), (206, 212, 218), (240, 242, 245), (188, 194, 200)]
+PAL["proto"] = [(150, 154, 160), (132, 136, 142), (168, 172, 178), (112, 116, 122)]
+ORANGE = (255, 140, 40)
 PAL["weave"] = [(26, 40, 44), (20, 32, 36), (34, 52, 56), (16, 26, 30)]
 WHITE = (235, 240, 240)
 
@@ -16,7 +19,8 @@ def c(origin, size, mat, glow=0.0, inflate=0.0, solid=None):
     return {"origin": origin, "size": size, "mat": mat, "glow": glow, "inflate": inflate, "solid": solid}
 
 def armor_bones(set_):
-    m = {"scavenger": ("hazmat", "rust", 0.0), "enforcer": ("riot", "chrome", 0.02), "vanguard": ("metal", "riot", 0.02), "lattice": ("weave", "dark", 0.16)}[set_]
+    m = {"scavenger": ("hazmat", "rust", 0.0), "enforcer": ("riot", "chrome", 0.02), "vanguard": ("metal", "riot", 0.02), "lattice": ("weave", "dark", 0.16),
+         "prototype": ("proto", "riot", 0.0), "orbital": ("white", "chrome", 0.0)}[set_]
     main, trim, g = m
     head = [c([-4, 24, -4], [8, 8, 8], main, g, 1.0)]
     body = [c([-4, 12, -2], [8, 12, 4], main, g, 0.8), c([-4, 15, -3.4], [8, 8, 1], trim, g, 0.4)]
@@ -48,6 +52,27 @@ def armor_bones(set_):
         head.append(c([-1, 32.5, -4], [2, 2, 8], "weave", 0.6, 0))         # crest
         head.append(c([-4, 26.5, -5.2], [8, 1, 1], "dark", 0, 0.1, solid=TEAL))
         body.append(c([-0.5, 12, -3.6], [1, 12, 1], "dark", 0, 0, solid=TEAL))  # spine vein
+    elif set_ == "prototype":
+        head.append(c([-4, 26.5, -5.3], [8, 2, 1], "dark", 0, 0.2, solid=ORANGE))
+        body.append(c([-3.5, 14, 2.5], [3, 8, 2], "riot", 0, 0.1))           # twin jet tanks
+        body.append(c([0.5, 14, 2.5], [3, 8, 2], "riot", 0, 0.1))
+        body.append(c([-3, 12.5, 3], [2, 1, 1], "dark", 0, 0, solid=ORANGE))
+        body.append(c([1, 12.5, 3], [2, 1, 1], "dark", 0, 0, solid=ORANGE))
+        rboot.append(c([-4, 0, 2], [4, 2, 1], "dark", 0, 0.2, solid=ORANGE))  # boot jets
+        lboot.append(c([0, 0, 2], [4, 2, 1], "dark", 0, 0.2, solid=ORANGE))
+    elif set_ == "orbital":
+        head[0]["inflate"] = 1.2
+        head.append(c([-4, 25.5, -5.5], [8, 4, 1], "dark", 0, 0.25, solid=(10, 12, 16)))   # faceless black visor
+        head.append(c([-4, 27, -5.75], [8, 1, 1], "dark", 0, 0.1, solid=TEAL))           # teal visor line
+        body.append(c([-4.5, 13, 2.5], [9, 10, 3], "white", 0, 0.2))                       # thruster pack
+        body.append(c([-3.5, 11.5, 3], [2, 2, 2], "dark", 0, 0, solid=(120, 190, 255)))    # thruster nozzles
+        body.append(c([1.5, 11.5, 3], [2, 2, 2], "dark", 0, 0, solid=(120, 190, 255)))
+        rarm.append(c([-10, 20, -3], [6, 5, 6], "white", 0, 0.1))                          # rocket pod shoulder
+        rarm.append(c([-10, 24.5, -4], [3, 2, 3], "chrome", 0, 0, solid=RED))
+        larm.append(c([3.5, 20, -3], [5, 4, 6], "white", 0, 0.1))
+        larm.append(c([7.6, 13, -2.5], [1, 4, 5], "chrome", 0, 0.1))                        # wrist laser
+        larm.append(c([7.8, 14, -3.2], [1, 1, 1], "dark", 0, 0, solid=TEAL))
+        body.append(c([-0.5, 15, -3.6], [1, 7, 1], "dark", 0, 0, solid=TEAL))
     return [
         {"name": "armorHead", "pivot": [0, 24, 0], "cubes": head},
         {"name": "armorBody", "pivot": [0, 24, 0], "cubes": body},
@@ -81,7 +106,7 @@ def paint_armor(bones, tex, seed):
     return img, glow
 
 def gen_armor():
-    for set_ in ("scavenger", "enforcer", "vanguard", "lattice"):
+    for set_ in ("scavenger", "enforcer", "vanguard", "lattice", "prototype", "orbital"):
         bones = armor_bones(set_)
         pack(bones, 128)
         geo = {"format_version": "1.12.0", "minecraft:geometry": [{"description": {"identifier": f"geometry.{set_}", "texture_width": 128, "texture_height": 128,
@@ -147,9 +172,15 @@ ITEMS = {
  "scrambler_grenade": ("Nanite Scrambler Grenade", "grenade", "riot", TEAL),
  "rail_slug": ("Rail Slug", "slug", "metal", TEAL),
  "plasma_cell": ("Plasma Cell", "cell", "riot", (120, 200, 255)),
+ "prototype_schematic": ("Prototype Jump-Jet Schematic", "board", "proto", ORANGE),
+ "orbital_schematic": ("Orbital Aegis Schematic", "board", "white", TEAL),
+ "ion_thruster": ("Ion Thruster", "cell", "white", (120, 190, 255)),
+ "orbital_plating": ("Orbital Plating", "ingot", "white", TEAL),
+ "aegis_core": ("Aegis Core", "grenade", "white", TEAL),
 }
 SETS = {"scavenger": ("Scavenger", "hazmat", (122, 66, 38)), "enforcer": ("Enforcer", "riot", TEAL),
-        "vanguard": ("Vanguard", "metal", WHITE), "lattice": ("Lattice-Woven", "weave", TEAL)}
+        "vanguard": ("Vanguard", "metal", WHITE), "lattice": ("Lattice-Woven", "weave", TEAL),
+        "prototype": ("Prototype Jump-Jet", "proto", ORANGE), "orbital": ("Orbital Aegis", "white", TEAL)}
 PIECES = {"helmet": "Helmet", "chestplate": "Chestplate", "leggings": "Leggings", "boots": "Boots"}
 
 def gen_items(lang):
@@ -227,11 +258,16 @@ def gen_recipes():
     armor = {"scavenger": [("deadorbit:scrap_metal", None), ("minecraft:leather", None)],
              "enforcer": [("deadorbit:refined_alloy", None), ("deadorbit:circuit_board", 1)],
              "vanguard": [("deadorbit:refined_alloy", None), ("deadorbit:power_cell", 1), ("deadorbit:juggernaut_core", 1)],
-             "lattice": [("deadorbit:lattice_thread", None), ("deadorbit:purified_nanites", 2), ("deadorbit:hive_tissue", 1)]}
+             "lattice": [("deadorbit:lattice_thread", None), ("deadorbit:purified_nanites", 2), ("deadorbit:hive_tissue", 1)],
+             "prototype": [("deadorbit:orbital_plating", None), ("deadorbit:ion_thruster", 1), ("deadorbit:power_cell", 2)],
+             "orbital": [("deadorbit:orbital_plating", None), ("deadorbit:aegis_core", 1), ("deadorbit:ion_thruster", 2), ("deadorbit:lattice_thread", 2)]}
     size = {"helmet": 5, "chestplate": 8, "leggings": 7, "boots": 4}
     for s, ins in armor.items():
         for piece, n in size.items():
             st(F, f"{s}_{piece}", [(i, c if c else n) for i, c in ins], f"deadorbit:{s}_{piece}")
+    st(F, "ion_thruster", [("deadorbit:prototype_schematic", 1), ("deadorbit:power_cell", 2), ("deadorbit:overclock_gland", 2), ("minecraft:blaze_powder", 2)], "deadorbit:ion_thruster")
+    st(F, "orbital_plating", [("deadorbit:prototype_schematic", 1), ("deadorbit:refined_alloy", 3), ("deadorbit:purified_nanites", 1), ("minecraft:quartz", 4)], "deadorbit:orbital_plating", 2)
+    st(F, "aegis_core", [("deadorbit:orbital_schematic", 1), ("deadorbit:juggernaut_core", 2), ("deadorbit:power_cell", 4), ("minecraft:nether_star", 1)], "deadorbit:aegis_core", 4)
     st(P, "purified_nanites", [("deadorbit:nanite_dust", 3), ("minecraft:glass_bottle", 1)], "deadorbit:purified_nanites")
     st(P, "filtered_water", [("minecraft:potion", 1), ("minecraft:charcoal", 1)], "deadorbit:filtered_water", 2)
     st(P, "med_gel", [("deadorbit:purified_nanites", 1), ("minecraft:slime_ball", 1), ("minecraft:glass_bottle", 1)], "deadorbit:med_gel", 2)

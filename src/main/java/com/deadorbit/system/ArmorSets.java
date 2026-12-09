@@ -42,6 +42,8 @@ public final class ArmorSets {
             case "scavenger" -> 0.9f;
             case "enforcer" -> 0.75f;
             case "vanguard" -> 0.6f;
+            case "prototype" -> 0.5f;
+            case "orbital" -> 0.35f;
             default -> 1f;
         };
     }

@@ -15,6 +15,33 @@ public final class Hud {
         int x = 8, y = g.guiHeight() - 34, w = 90;
         bar(g, x, y, w, ClientStats.infection / 100f, RED, "INFECTION " + Math.round(ClientStats.infection) + "%");
         bar(g, x, y + 14, w, ClientStats.stamina / Math.max(1f, ClientStats.maxStamina), TEAL, "STAMINA");
+        if (com.deadorbit.system.TechSuits.orbital(mc.player)) {
+            bar(g, x, y - 14, w, ClientStats.energy / com.deadorbit.system.TechSuits.MAX_ENERGY, 0xFFE8F4FF, "ENERGY");
+            bar(g, x, y - 28, w, ClientStats.shield / com.deadorbit.system.TechSuits.MAX_SHIELD, 0xFF7FB8FF, "SHIELD");
+            tactical(g, mc);
+        }
+    }
+
+    /** Orbital Aegis tactical readout: threat count, Evolved count, nearest heavy. */
+    private static void tactical(GuiGraphics g, Minecraft mc) {
+        var list = mc.level.getEntitiesOfClass(com.deadorbit.entity.DOZombie.class, mc.player.getBoundingBox().inflate(32));
+        int evolved = 0;
+        com.deadorbit.entity.DOZombie heavy = null;
+        for (var z : list) {
+            if (z.isEvolved()) evolved++;
+            boolean big = z instanceof com.deadorbit.entity.zombie.Juggernaut || z instanceof com.deadorbit.entity.zombie.HiveNode;
+            if (big && (heavy == null || z.distanceTo(mc.player) < heavy.distanceTo(mc.player))) heavy = z;
+        }
+        int rx = g.guiWidth() - 150, ry = 8;
+        g.fill(rx - 4, ry - 4, rx + 146, ry + (heavy != null ? 34 : 24), 0x880B0D10);
+        g.drawString(mc.font, "AEGIS TACTICAL", rx, ry, 0xFFE8F4FF, false);
+        g.drawString(mc.font, "Threats: " + list.size() + "   Evolved: " + evolved, rx, ry + 10, evolved > 0 ? RED : TEAL, false);
+        if (heavy != null) {
+            double dx = heavy.getX() - mc.player.getX(), dz = heavy.getZ() - mc.player.getZ();
+            String[] dirs = {"S", "SW", "W", "NW", "N", "NE", "E", "SE"};
+            int idx = (int) Math.round((Math.toDegrees(Math.atan2(-dx, dz)) + 360) % 360 / 45) % 8;
+            g.drawString(mc.font, "HEAVY: " + heavy.getName().getString() + " " + Math.round(heavy.distanceTo(mc.player)) + "m " + dirs[idx], rx, ry + 20, RED, false);
+        }
     }
 
     private static void bar(GuiGraphics g, int x, int y, int w, float pct, int color, String label) {

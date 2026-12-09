@@ -1,0 +1,25 @@
+{
+ "type": "deadorbit:fabricating",
+ "ingredients": [
+  {
+   "item": "deadorbit:orbital_schematic",
+   "count": 1
+  },
+  {
+   "item": "deadorbit:juggernaut_core",
+   "count": 2
+  },
+  {
+   "item": "deadorbit:power_cell",
+   "count": 4
+  },
+  {
+   "item": "minecraft:nether_star",
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "deadorbit:aegis_core",
+  "count": 4
+ }
+}

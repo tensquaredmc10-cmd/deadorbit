@@ -23,9 +23,14 @@ public final class ModNetwork {
             ClientStats.infection = p.infection();
             ClientStats.stamina = p.stamina();
             ClientStats.maxStamina = p.maxStamina();
+            ClientStats.energy = p.energy();
+            ClientStats.shield = p.shield();
         }));
         r.playToServer(CraftPayload.TYPE, CraftPayload.CODEC, (p, ctx) -> ctx.enqueueWork(() -> {
             if (ctx.player() instanceof ServerPlayer sp) com.deadorbit.crafting.StationCrafting.craft(sp, p.recipe(), p.pos());
+        }));
+        r.playToServer(AbilityPayload.TYPE, AbilityPayload.CODEC, (p, ctx) -> ctx.enqueueWork(() -> {
+            if (ctx.player() instanceof ServerPlayer sp) com.deadorbit.system.TechSuits.handle(sp, p.action());
         }));
         r.playToServer(DodgePayload.TYPE, DodgePayload.CODEC, (p, ctx) -> ctx.enqueueWork(() -> {
             if (!(ctx.player() instanceof ServerPlayer sp)) return;
@@ -41,7 +46,7 @@ public final class ModNetwork {
 
     public static void sync(ServerPlayer p) {
         PacketDistributor.sendToPlayer(p, new StatsPayload(p.getData(ModAttachments.INFECTION), p.getData(ModAttachments.STAMINA),
-                DeadOrbitConfig.MAX_STAMINA.get().floatValue()));
+                DeadOrbitConfig.MAX_STAMINA.get().floatValue(), p.getData(ModAttachments.ENERGY), p.getData(ModAttachments.SHIELD)));
     }
 
     private ModNetwork() {}

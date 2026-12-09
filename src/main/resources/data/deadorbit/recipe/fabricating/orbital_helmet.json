@@ -1,0 +1,25 @@
+{
+ "type": "deadorbit:fabricating",
+ "ingredients": [
+  {
+   "item": "deadorbit:orbital_plating",
+   "count": 5
+  },
+  {
+   "item": "deadorbit:aegis_core",
+   "count": 1
+  },
+  {
+   "item": "deadorbit:ion_thruster",
+   "count": 2
+  },
+  {
+   "item": "deadorbit:lattice_thread",
+   "count": 2
+  }
+ ],
+ "result": {
+  "id": "deadorbit:orbital_helmet",
+  "count": 1
+ }
+}

@@ -144,5 +144,20 @@
  "item.deadorbit.lattice_leggings": "Lattice-Woven Leggings",
  "item.deadorbit.lattice_boots": "Lattice-Woven Boots",
  "block.deadorbit.fabricator": "Fabricator",
- "block.deadorbit.purifier": "Purifier"
+ "block.deadorbit.purifier": "Purifier",
+ "key.deadorbit.wrist_laser": "Aegis: Wrist Laser",
+ "key.deadorbit.shoulder_rocket": "Aegis: Shoulder Rocket",
+ "item.deadorbit.prototype_schematic": "Prototype Jump-Jet Schematic",
+ "item.deadorbit.orbital_schematic": "Orbital Aegis Schematic",
+ "item.deadorbit.ion_thruster": "Ion Thruster",
+ "item.deadorbit.orbital_plating": "Orbital Plating",
+ "item.deadorbit.aegis_core": "Aegis Core",
+ "item.deadorbit.prototype_helmet": "Prototype Jump-Jet Helmet",
+ "item.deadorbit.prototype_chestplate": "Prototype Jump-Jet Chestplate",
+ "item.deadorbit.prototype_leggings": "Prototype Jump-Jet Leggings",
+ "item.deadorbit.prototype_boots": "Prototype Jump-Jet Boots",
+ "item.deadorbit.orbital_helmet": "Orbital Aegis Helmet",
+ "item.deadorbit.orbital_chestplate": "Orbital Aegis Chestplate",
+ "item.deadorbit.orbital_leggings": "Orbital Aegis Leggings",
+ "item.deadorbit.orbital_boots": "Orbital Aegis Boots"
 }

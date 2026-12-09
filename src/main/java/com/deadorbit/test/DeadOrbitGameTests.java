@@ -101,4 +101,36 @@ public final class DeadOrbitGameTests {
         if (ArmorSets.infectionFactor(p) >= 1f) h.fail("vanguard should resist infection");
         h.succeed();
     }
+
+    @GameTest(template = "arena")
+    public static void schematicIsReusable(GameTestHelper h) {
+        BlockPos rel = new BlockPos(2, 1, 2);
+        h.setBlock(rel, ModBlocks.FABRICATOR.get());
+        ServerPlayer p = (ServerPlayer) h.makeMockServerPlayerInLevel();
+        p.moveTo(h.absoluteVec(new net.minecraft.world.phys.Vec3(2.5, 1, 3.5)));
+        p.getInventory().add(new ItemStack(ModItems.PROTOTYPE_SCHEMATIC.get()));
+        p.getInventory().add(new ItemStack(ModItems.REFINED_ALLOY.get(), 3));
+        p.getInventory().add(new ItemStack(ModItems.PURIFIED_NANITES.get(), 1));
+        p.getInventory().add(new ItemStack(net.minecraft.world.item.Items.QUARTZ, 4));
+        StationCrafting.craft(p, DeadOrbit.id("fabricating/orbital_plating"), h.absolutePos(rel));
+        if (p.getInventory().countItem(ModItems.ORBITAL_PLATING.get()) != 2) h.fail("orbital plating not crafted");
+        if (p.getInventory().countItem(ModItems.PROTOTYPE_SCHEMATIC.get()) != 1) h.fail("schematic was consumed");
+        h.succeed();
+    }
+
+    @GameTest(template = "arena")
+    public static void orbitalShieldAbsorbs(GameTestHelper h) {
+        ServerPlayer p = (ServerPlayer) h.makeMockServerPlayerInLevel();
+        p.setItemSlot(EquipmentSlot.HEAD, new ItemStack(ModItems.ORBITAL_HELMET.get()));
+        p.setItemSlot(EquipmentSlot.CHEST, new ItemStack(ModItems.ORBITAL_CHESTPLATE.get()));
+        p.setItemSlot(EquipmentSlot.LEGS, new ItemStack(ModItems.ORBITAL_LEGGINGS.get()));
+        p.setItemSlot(EquipmentSlot.FEET, new ItemStack(ModItems.ORBITAL_BOOTS.get()));
+        if (!com.deadorbit.system.TechSuits.orbital(p)) h.fail("orbital set not detected");
+        p.setData(com.deadorbit.registry.ModAttachments.SHIELD, 20f);
+        float before = p.getHealth();
+        p.hurt(h.getLevel().damageSources().generic(), 6f);
+        if (p.getHealth() < before) h.fail("shield did not absorb the hit");
+        if (p.getData(com.deadorbit.registry.ModAttachments.SHIELD) > 14.1f) h.fail("shield not drained");
+        h.succeed();
+    }
 }

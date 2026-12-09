@@ -18,5 +18,11 @@ public final class ModAttachments {
     public static final Supplier<AttachmentType<Float>> STAMINA = ATTACHMENTS.register("stamina",
             () -> AttachmentType.builder(() -> 100f).serialize(Codec.FLOAT).build());
 
+    public static final Supplier<AttachmentType<Float>> ENERGY = ATTACHMENTS.register("energy",
+            () -> AttachmentType.builder(() -> 100f).serialize(Codec.FLOAT).build());
+
+    public static final Supplier<AttachmentType<Float>> SHIELD = ATTACHMENTS.register("shield",
+            () -> AttachmentType.builder(() -> 0f).serialize(Codec.FLOAT).build());
+
     private ModAttachments() {}
 }

@@ -69,6 +69,22 @@ public final class ModItems {
     public static final DeferredItem<DOArmorItem> LATTICE_LEGGINGS = armor("lattice", ArmorItem.Type.LEGGINGS, ModArmorMaterials.LATTICE, 37);
     public static final DeferredItem<DOArmorItem> LATTICE_BOOTS = armor("lattice", ArmorItem.Type.BOOTS, ModArmorMaterials.LATTICE, 37);
 
+    public static final DeferredItem<DOArmorItem> PROTOTYPE_HELMET = armor("prototype", ArmorItem.Type.HELMET, ModArmorMaterials.PROTOTYPE, 40);
+    public static final DeferredItem<DOArmorItem> PROTOTYPE_CHESTPLATE = armor("prototype", ArmorItem.Type.CHESTPLATE, ModArmorMaterials.PROTOTYPE, 40);
+    public static final DeferredItem<DOArmorItem> PROTOTYPE_LEGGINGS = armor("prototype", ArmorItem.Type.LEGGINGS, ModArmorMaterials.PROTOTYPE, 40);
+    public static final DeferredItem<DOArmorItem> PROTOTYPE_BOOTS = armor("prototype", ArmorItem.Type.BOOTS, ModArmorMaterials.PROTOTYPE, 40);
+    public static final DeferredItem<DOArmorItem> ORBITAL_HELMET = armor("orbital", ArmorItem.Type.HELMET, ModArmorMaterials.ORBITAL, 50);
+    public static final DeferredItem<DOArmorItem> ORBITAL_CHESTPLATE = armor("orbital", ArmorItem.Type.CHESTPLATE, ModArmorMaterials.ORBITAL, 50);
+    public static final DeferredItem<DOArmorItem> ORBITAL_LEGGINGS = armor("orbital", ArmorItem.Type.LEGGINGS, ModArmorMaterials.ORBITAL, 50);
+    public static final DeferredItem<DOArmorItem> ORBITAL_BOOTS = armor("orbital", ArmorItem.Type.BOOTS, ModArmorMaterials.ORBITAL, 50);
+
+    // Endgame tech materials (schematics are found in late structures - Stage 4)
+    public static final DeferredItem<SchematicItem> PROTOTYPE_SCHEMATIC = ITEMS.registerItem("prototype_schematic", SchematicItem::new, new Item.Properties().stacksTo(1).rarity(net.minecraft.world.item.Rarity.RARE));
+    public static final DeferredItem<SchematicItem> ORBITAL_SCHEMATIC = ITEMS.registerItem("orbital_schematic", SchematicItem::new, new Item.Properties().stacksTo(1).rarity(net.minecraft.world.item.Rarity.EPIC));
+    public static final DeferredItem<Item> ION_THRUSTER = ITEMS.registerSimpleItem("ion_thruster");
+    public static final DeferredItem<Item> ORBITAL_PLATING = ITEMS.registerSimpleItem("orbital_plating");
+    public static final DeferredItem<Item> AEGIS_CORE = ITEMS.registerSimpleItem("aegis_core", new Item.Properties().stacksTo(4).rarity(net.minecraft.world.item.Rarity.EPIC));
+
     // Stations
     public static final DeferredItem<net.minecraft.world.item.BlockItem> FABRICATOR = ITEMS.registerSimpleBlockItem(ModBlocks.FABRICATOR);
     public static final DeferredItem<net.minecraft.world.item.BlockItem> PURIFIER = ITEMS.registerSimpleBlockItem(ModBlocks.PURIFIER);

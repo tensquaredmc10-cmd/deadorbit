@@ -24,6 +24,9 @@ public final class ModArmorMaterials {
     public static final DeferredHolder<ArmorMaterial, ArmorMaterial> VANGUARD = reg("vanguard", 3, 6, 8, 3, 10, 3f, 0.2f, SoundEvents.ARMOR_EQUIP_NETHERITE, () -> ModItems.REFINED_ALLOY.get());
     public static final DeferredHolder<ArmorMaterial, ArmorMaterial> LATTICE = reg("lattice", 3, 7, 9, 4, 15, 3.5f, 0.1f, SoundEvents.ARMOR_EQUIP_ELYTRA, () -> ModItems.LATTICE_THREAD.get());
 
+    public static final DeferredHolder<ArmorMaterial, ArmorMaterial> PROTOTYPE = reg("prototype", 3, 7, 9, 4, 12, 4f, 0.15f, SoundEvents.ARMOR_EQUIP_NETHERITE, () -> ModItems.ORBITAL_PLATING.get());
+    public static final DeferredHolder<ArmorMaterial, ArmorMaterial> ORBITAL = reg("orbital", 4, 8, 10, 5, 18, 5f, 0.3f, SoundEvents.ARMOR_EQUIP_NETHERITE, () -> ModItems.ORBITAL_PLATING.get());
+
     private static DeferredHolder<ArmorMaterial, ArmorMaterial> reg(String name, int boots, int legs, int chest, int helm, int ench, float tough, float kb,
                                                                      Holder<SoundEvent> sound, Supplier<ItemLike> repair) {
         return MATERIALS.register(name, () -> {

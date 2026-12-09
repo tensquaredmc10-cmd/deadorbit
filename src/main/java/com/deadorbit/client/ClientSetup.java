@@ -43,8 +43,11 @@ public final class ClientSetup {
         e.registerEntityRenderer(type.get(), ctx -> new DOZombieRenderer<>(ctx, name, scale, shadow));
     }
 
+    public static final KeyMapping WRIST_LASER = new KeyMapping("key.deadorbit.wrist_laser", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_G, "key.categories.deadorbit");
+    public static final KeyMapping SHOULDER_ROCKET = new KeyMapping("key.deadorbit.shoulder_rocket", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_H, "key.categories.deadorbit");
+
     @SubscribeEvent
-    public static void keys(RegisterKeyMappingsEvent e) { e.register(DODGE); }
+    public static void keys(RegisterKeyMappingsEvent e) { e.register(DODGE); e.register(WRIST_LASER); e.register(SHOULDER_ROCKET); }
 
     @SubscribeEvent
     public static void hud(RegisterGuiLayersEvent e) { e.registerAboveAll(DeadOrbit.id("vitals"), Hud::render); }

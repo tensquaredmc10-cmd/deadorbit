@@ -1,0 +1,21 @@
+{
+ "type": "deadorbit:fabricating",
+ "ingredients": [
+  {
+   "item": "deadorbit:orbital_plating",
+   "count": 5
+  },
+  {
+   "item": "deadorbit:ion_thruster",
+   "count": 1
+  },
+  {
+   "item": "deadorbit:power_cell",
+   "count": 2
+  }
+ ],
+ "result": {
+  "id": "deadorbit:prototype_helmet",
+  "count": 1
+ }
+}

@@ -44,7 +44,7 @@ public class RailPistolItem extends Item {
         return InteractionResultHolder.sidedSuccess(gun, level.isClientSide);
     }
 
-    static void fire(ServerLevel level, Player player, double range, float damage) {
+    public static void fire(ServerLevel level, Player player, double range, float damage) {
         Vec3 start = player.getEyePosition();
         Vec3 end = start.add(player.getLookAngle().scale(range));
         var block = level.clip(new ClipContext(start, end, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, player));

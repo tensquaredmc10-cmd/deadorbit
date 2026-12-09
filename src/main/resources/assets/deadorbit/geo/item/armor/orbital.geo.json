@@ -1,0 +1,436 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.orbital",
+    "texture_width": 128,
+    "texture_height": 128,
+    "visible_bounds_width": 3,
+    "visible_bounds_height": 3,
+    "visible_bounds_offset": [
+     0,
+     1.5,
+     0
+    ]
+   },
+   "bones": [
+    {
+     "name": "armorHead",
+     "pivot": [
+      0,
+      24,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -4,
+        24,
+        -4
+       ],
+       "size": [
+        8,
+        8,
+        8
+       ],
+       "uv": [
+        0,
+        0
+       ],
+       "inflate": 1.2
+      },
+      {
+       "origin": [
+        -4,
+        25.5,
+        -5.5
+       ],
+       "size": [
+        8,
+        4,
+        1
+       ],
+       "uv": [
+        32,
+        0
+       ],
+       "inflate": 0.25
+      },
+      {
+       "origin": [
+        -4,
+        27,
+        -5.75
+       ],
+       "size": [
+        8,
+        1,
+        1
+       ],
+       "uv": [
+        50,
+        0
+       ],
+       "inflate": 0.1
+      }
+     ]
+    },
+    {
+     "name": "armorBody",
+     "pivot": [
+      0,
+      24,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -4,
+        12,
+        -2
+       ],
+       "size": [
+        8,
+        12,
+        4
+       ],
+       "uv": [
+        68,
+        0
+       ],
+       "inflate": 0.8
+      },
+      {
+       "origin": [
+        -4,
+        15,
+        -3.4
+       ],
+       "size": [
+        8,
+        8,
+        1
+       ],
+       "uv": [
+        92,
+        0
+       ],
+       "inflate": 0.4
+      },
+      {
+       "origin": [
+        -4.5,
+        13,
+        2.5
+       ],
+       "size": [
+        9,
+        10,
+        3
+       ],
+       "uv": [
+        0,
+        16
+       ],
+       "inflate": 0.2
+      },
+      {
+       "origin": [
+        -3.5,
+        11.5,
+        3
+       ],
+       "size": [
+        2,
+        2,
+        2
+       ],
+       "uv": [
+        24,
+        16
+       ]
+      },
+      {
+       "origin": [
+        1.5,
+        11.5,
+        3
+       ],
+       "size": [
+        2,
+        2,
+        2
+       ],
+       "uv": [
+        32,
+        16
+       ]
+      },
+      {
+       "origin": [
+        -0.5,
+        15,
+        -3.6
+       ],
+       "size": [
+        1,
+        7,
+        1
+       ],
+       "uv": [
+        40,
+        16
+       ]
+      }
+     ]
+    },
+    {
+     "name": "armorRightArm",
+     "pivot": [
+      -5,
+      22,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -8,
+        12,
+        -2
+       ],
+       "size": [
+        4,
+        12,
+        4
+       ],
+       "uv": [
+        44,
+        16
+       ],
+       "inflate": 0.6
+      },
+      {
+       "origin": [
+        -10,
+        20,
+        -3
+       ],
+       "size": [
+        6,
+        5,
+        6
+       ],
+       "uv": [
+        60,
+        16
+       ],
+       "inflate": 0.1
+      },
+      {
+       "origin": [
+        -10,
+        24.5,
+        -4
+       ],
+       "size": [
+        3,
+        2,
+        3
+       ],
+       "uv": [
+        84,
+        16
+       ]
+      }
+     ]
+    },
+    {
+     "name": "armorLeftArm",
+     "pivot": [
+      5,
+      22,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        4,
+        12,
+        -2
+       ],
+       "size": [
+        4,
+        12,
+        4
+       ],
+       "uv": [
+        96,
+        16
+       ],
+       "inflate": 0.6
+      },
+      {
+       "origin": [
+        3.5,
+        20,
+        -3
+       ],
+       "size": [
+        5,
+        4,
+        6
+       ],
+       "uv": [
+        0,
+        32
+       ],
+       "inflate": 0.1
+      },
+      {
+       "origin": [
+        7.6,
+        13,
+        -2.5
+       ],
+       "size": [
+        1,
+        4,
+        5
+       ],
+       "uv": [
+        22,
+        32
+       ],
+       "inflate": 0.1
+      },
+      {
+       "origin": [
+        7.8,
+        14,
+        -3.2
+       ],
+       "size": [
+        1,
+        1,
+        1
+       ],
+       "uv": [
+        34,
+        32
+       ]
+      }
+     ]
+    },
+    {
+     "name": "armorRightLeg",
+     "pivot": [
+      -1.9,
+      12,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -4,
+        3,
+        -2
+       ],
+       "size": [
+        4,
+        9,
+        4
+       ],
+       "uv": [
+        38,
+        32
+       ],
+       "inflate": 0.5
+      }
+     ]
+    },
+    {
+     "name": "armorLeftLeg",
+     "pivot": [
+      1.9,
+      12,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        0,
+        3,
+        -2
+       ],
+       "size": [
+        4,
+        9,
+        4
+       ],
+       "uv": [
+        54,
+        32
+       ],
+       "inflate": 0.5
+      }
+     ]
+    },
+    {
+     "name": "armorRightBoot",
+     "pivot": [
+      -1.9,
+      12,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -4,
+        0,
+        -2
+       ],
+       "size": [
+        4,
+        4,
+        4
+       ],
+       "uv": [
+        70,
+        32
+       ],
+       "inflate": 0.9
+      }
+     ]
+    },
+    {
+     "name": "armorLeftBoot",
+     "pivot": [
+      1.9,
+      12,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        0,
+        0,
+        -2
+       ],
+       "size": [
+        4,
+        4,
+        4
+       ],
+       "uv": [
+        86,
+        32
+       ],
+       "inflate": 0.9
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
