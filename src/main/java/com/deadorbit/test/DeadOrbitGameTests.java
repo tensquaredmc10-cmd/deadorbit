@@ -392,6 +392,7 @@ public final class DeadOrbitGameTests {
     @GameTest(template = "arena", timeoutTicks = 80)
     public static void spikesHurtZombies(GameTestHelper h) {
         h.setBlock(new BlockPos(2, 1, 2), ModBlocks.SPIKED_BARRICADE.get());
+        watcher(h);
         var c = h.spawn(ModEntities.CRAWLER.get(), new BlockPos(2, 1, 2)); // must be able to move: spikes trigger on movement
         float hp = c.getHealth();
         h.runAfterDelay(40, () -> { if (c.isAlive() && c.getHealth() >= hp) h.fail("spikes did nothing"); h.succeed(); });
@@ -399,6 +400,7 @@ public final class DeadOrbitGameTests {
 
     @GameTest(template = "arena", timeoutTicks = 80)
     public static void hoverBikeHovers(GameTestHelper h) {
+        watcher(h);
         var bike = h.spawn(com.deadorbit.registry.ModEntities.HOVER_BIKE.get(), new BlockPos(2, 3, 2));
         h.runAfterDelay(50, () -> {
             double above = bike.getY() - h.absolutePos(new BlockPos(2, 1, 2)).getY();
@@ -406,5 +408,11 @@ public final class DeadOrbitGameTests {
             if (bike.fuel() <= 0) h.fail("bike spawned without fuel");
             h.succeed();
         });
+    }
+
+    /** Entities only tick near a player on the game-test server, so park a (creative) mock player beside the test. */
+    private static void watcher(GameTestHelper h) {
+        ServerPlayer p = (ServerPlayer) h.makeMockServerPlayerInLevel();
+        p.moveTo(h.absoluteVec(new net.minecraft.world.phys.Vec3(0.5, 1, 0.5)));
     }
 }
