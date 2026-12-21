@@ -36,6 +36,12 @@ public final class DeadOrbitConfig {
     // Compat
     public static final ModConfigSpec.BooleanValue TACZ_INTEGRATION;
     public static final ModConfigSpec.BooleanValue CUSTOM_TITLE_SCREEN;
+    // Meta horror (client)
+    public static final ModConfigSpec.BooleanValue META_HORROR;
+    public static final ModConfigSpec.BooleanValue META_USE_NAME;
+    public static final ModConfigSpec.BooleanValue META_WRITE_FILES;
+    public static final ModConfigSpec.BooleanValue META_FAKE_CRASHES;
+    public static final ModConfigSpec.BooleanValue META_REDUCE_GLITCH_EFFECTS;
 
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
@@ -85,6 +91,14 @@ public final class DeadOrbitConfig {
 
         b.push("client");
         CUSTOM_TITLE_SCREEN = b.comment("Replace the vanilla title screen with the DEAD ORBIT menu").define("customTitleScreen", true);
+        b.pop();
+
+        b.push("meta_horror");
+        META_HORROR = b.comment("Fourth-wall horror: the game notices you. Turn off for a normal experience.").define("enabled", true);
+        META_USE_NAME = b.comment("Let the game use your Minecraft username").define("useName", true);
+        META_WRITE_FILES = b.comment("Let the game leave files inside <minecraft folder>/deadorbit/ (never anywhere else)").define("writeFiles", true);
+        META_FAKE_CRASHES = b.comment("Allow fake crash screens (they never close the game and always let you go back)").define("fakeCrashes", true);
+        META_REDUCE_GLITCH_EFFECTS = b.comment("Softer, slower screen glitches (no rapid flicker)").define("reduceGlitchEffects", false);
         b.pop();
 
         SPEC = b.build();

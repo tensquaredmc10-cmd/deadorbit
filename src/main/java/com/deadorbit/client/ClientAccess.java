@@ -16,6 +16,7 @@ public final class ClientAccess {
         Minecraft.getInstance().setScreen(new DialogueScreen(p));
     }
     public static void openEnding(com.deadorbit.network.EndingPayload p) {
+        if (com.deadorbit.config.DeadOrbitConfig.META_HORROR.get()) com.deadorbit.client.meta.MetaHorror.onEnding(p.kind());
         Minecraft.getInstance().setScreen(new EndingScreen(p));
     }
     private ClientAccess() {}

@@ -199,3 +199,21 @@ To replace any sound, drop your own `.ogg` (mono for positional sounds) at the s
 
 - Built and verified by automated server-side tests. **Client visuals (models, armor fit, HUD, title screen, hover-bike handling) and the full story pacing have not been hand-play-tested yet.** Please report anything that looks or feels off.
 - Story text is English only.
+
+## Meta horror
+
+DEAD ORBIT knows it is a game, and it knows you are playing it. It starts very quietly and gets louder as the story goes on.
+
+Everything stays inside Minecraft and inside `<minecraft folder>/deadorbit/`. Nothing outside that folder is ever read or written. Fake crashes never close the game and always give control back.
+
+Settings live in `config/deadorbit-common.toml` under `[meta_horror]`:
+
+| Option | Default | What it does |
+|---|---|---|
+| `enabled` | true | Turn all meta horror on or off |
+| `useName` | true | Let the game use your Minecraft username |
+| `writeFiles` | true | Let the game leave files in `deadorbit/` |
+| `fakeCrashes` | true | Allow fake crash screens |
+| `reduceGlitchEffects` | false | Softer, slower screen glitches with no rapid flicker |
+
+To reset it, delete `deadorbit/.lattice`. Whether it lets you is another matter.
