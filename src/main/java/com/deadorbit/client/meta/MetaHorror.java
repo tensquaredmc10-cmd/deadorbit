@@ -171,10 +171,12 @@ public final class MetaHorror {
     @SubscribeEvent
     public static void join(ClientPlayerNetworkEvent.LoggingIn e) {
         sessionTicks = 0; cooldown = 3600 + RNG.nextInt(2400); coreWritten = false;
+        if (on()) FileHorror.onJoin();
     }
 
     @SubscribeEvent
     public static void leave(ClientPlayerNetworkEvent.LoggingOut e) {
+        FileHorror.onLeave();
         glitchTicks = whisperTicks = silenceTicks = faceTicks = echoTicks = 0; afterSilence = null;
         removeWatcher();
         restoreTitle();
@@ -185,6 +187,7 @@ public final class MetaHorror {
         MetaState.setEnding(kind);
         MetaState.reachAct(5);
         Lines.endingFile(kind);
+        FileHorror.ending(kind);
     }
 
     // ================================================================== music gate
@@ -211,6 +214,7 @@ public final class MetaHorror {
         tickEcho(mc);
         sessionTicks++;
         int act = act();
+        FileHorror.tick(sessionTicks, act);
         MetaState.reachAct(Math.min(act, ClientStats.quest != null ? ClientStats.quest.act() : 1));
 
         // WARDEN's core file: written once you have been awake a little while; it notices if you delete it
@@ -284,6 +288,7 @@ public final class MetaHorror {
         if (dot > 0.93) watcherSeen++;
         if (watcherSeen > 2 || dist < 10 || watcherTicks > 900) {
             boolean looked = watcherSeen > 2;
+            FileHorror.watcherSeen(looked);
             Vec3 where = watcher.position();
             removeWatcher();
             if (looked) { glitch(4); soundAt(com.deadorbit.registry.ModSounds.META_BREATH, behind(2.5), 0.8f, 1f); }

@@ -218,4 +218,4 @@ Settings live in `config/deadorbit-common.toml` under `[meta_horror]`:
 | `jumpScares` | true | Allow the rare full-screen scare frame and its sound |
 | `worldEffects` | true | Allow small, harmless changes to your stuff, like a renamed item or a note in your inventory (fix names at an anvil) |
 
-To reset it, delete `deadorbit/.lattice`. Whether it lets you is another matter.
+The `deadorbit/` folder belongs to the game: files there can appear, change, answer back or disappear, so don't keep anything of your own in it. To reset it, delete `deadorbit/.lattice`. Whether it lets you is another matter.

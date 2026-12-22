@@ -65,6 +65,34 @@ public final class MetaState {
         } catch (IOException ignored) {}
     }
 
+    public static String readText(String relative) {
+        try {
+            Path target = dir().resolve(relative).normalize();
+            if (!target.startsWith(dir()) || !Files.exists(target)) return null;
+            return Files.readString(target, StandardCharsets.UTF_8);
+        } catch (IOException e) { return null; }
+    }
+
+    public static long modified(String relative) {
+        try {
+            Path target = dir().resolve(relative).normalize();
+            return target.startsWith(dir()) && Files.exists(target) ? Files.getLastModifiedTime(target).toMillis() : 0L;
+        } catch (IOException e) { return 0L; }
+    }
+
+    /** delete one of OUR files; never anything outside the deadorbit folder, never .lattice */
+    public static void delete(String relative) {
+        if (!DeadOrbitConfig.META_WRITE_FILES.get()) return;
+        try {
+            Path target = dir().resolve(relative).normalize();
+            if (target.startsWith(dir()) && !target.equals(file())) Files.deleteIfExists(target);
+        } catch (IOException ignored) {}
+    }
+
+    public static String get(String key, String def) { load(); return P.getProperty(key, def); }
+    public static void put(String key, String value) { load(); P.setProperty(key, value); save(); }
+    public static long getLong(String key) { try { return Long.parseLong(get(key, "0")); } catch (NumberFormatException e) { return 0L; } }
+
     public static boolean exists(String relative) {
         Path target = dir().resolve(relative).normalize();
         return target.startsWith(dir()) && Files.exists(target);

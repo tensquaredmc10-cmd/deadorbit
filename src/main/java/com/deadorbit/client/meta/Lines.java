@@ -71,6 +71,11 @@ final class Lines {
                 return;
             }
             if (MetaHorror.doOnce("a2_rename")) { MetaHorror.act(MetaActPayload.RENAME_ITEM); return; }
+            if (DeadOrbitConfig.META_WRITE_FILES.get() && MetaHorror.doOnce("a2_letter")) {
+                FileHorror.writeLetterInvite();
+                say(gray("She left you a way to talk to her. In the folder. Write something, " + n() + "."), 150);
+                return;
+            }
             String[] w2 = {
                     "You sleep with the game open. I can tell.",
                     "Pod 07 was sealed for you. Not for anyone else. For " + n() + ".",
@@ -108,6 +113,11 @@ final class Lines {
                     MetaHorror.sound(ModSounds.META_TINNITUS, 1f, 0.6f);
                     later(70, () -> MetaHorror.face(9));
                 });
+                return;
+            }
+            if (DeadOrbitConfig.META_WRITE_FILES.get() && MetaHorror.doOnce("a3_keeper")) {
+                FileHorror.writeKeeper();
+                say(gray("Someone is still dreaming in your folder. Be gentle with her."), 150);
                 return;
             }
             if (MetaHorror.doOnce("a3_note")) {
@@ -211,6 +221,7 @@ final class Lines {
             default -> List.of("...");
         };
         MetaHorror.sound(ModSounds.META_STATIC, 0.8f, 0.6f);
+        FileHorror.moment("I deleted WARDEN's file. It came back.");
         mc.setScreen(new MetaTextScreen("WARDEN", say));
         writeCore();
     }
