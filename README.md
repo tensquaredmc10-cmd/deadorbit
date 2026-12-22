@@ -12,7 +12,7 @@ A far-future zombie survival-horror story mod for **Minecraft 1.21.1 (NeoForge)*
 
 1. Install **Minecraft 1.21.1** with **NeoForge 21.1.x** (built and tested against 21.1.268).
 2. Put these in your `mods` folder:
-   - `deadorbit-1.1.0.jar` (from the [Releases](../../releases) page)
+   - `deadorbit-1.2.0.jar` (from the [Releases](../../releases) page)
    - **GeckoLib for NeoForge 1.21.1**, version **4.7.1 or newer** (CurseForge / Modrinth)
    - *Optional:* **TaCZ** (Timeless and Classics Zero) for real guns; DEAD ORBIT hooks its gunfire into the noise system.
 3. *Optional:* put `DEAD-ORBIT-Resource-Pack.zip` in `resourcepacks` and enable it. It restyles vanilla zombies, iron/diamond armor and key blocks.
@@ -189,7 +189,7 @@ To replace any sound, drop your own `.ogg` (mono for positional sounds) at the s
 
 ## For modders / building from source
 
-- `./gradlew build` builds `build/libs/deadorbit-1.1.0.jar` and `build/libs/DEAD-ORBIT-Resource-Pack.zip`.
+- `./gradlew build` builds `build/libs/deadorbit-1.2.0.jar` and `build/libs/DEAD-ORBIT-Resource-Pack.zip`.
 - `./gradlew runGameTestServer` runs the automated in-game tests (spawning, crafting, story engine, boss, endings, turrets...). CI runs these on every push.
 - `tools/build_assets.sh` regenerates every generated model, texture, structure, loot table, recipe and story file (Python 3 + Pillow).
 - `blockbench/` holds editable `.bbmodel` files (GeckoLib *Animated Entity* / *Armor* formats) for every creature, the boss, the hover-bike and all armor. The runtime `.geo.json` / `.animation.json` files under `src/main/resources/assets/deadorbit/` are authoritative.
