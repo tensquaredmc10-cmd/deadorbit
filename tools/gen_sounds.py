@@ -373,7 +373,7 @@ def main():
     write(f"{OUT}/music/dead_orbit_title.ogg", music_title(), 4); entry("music.dead_orbit_title", ["music/dead_orbit_title"], True)
     write(f"{OUT}/music/keeper_of_all.ogg", music_boss(), 4); entry("music.keeper_of_all", ["music/keeper_of_all"], True)
     write(f"{OUT}/music/signal_storm.ogg", music_storm(), 4); entry("music.signal_storm", ["music/signal_storm"], True)
-    missing = [k for k in sounds if k not in out]
+    missing = [k for k in sounds if k not in out and not k.startswith("meta.")]  # meta.* comes from gen_meta_sounds.py
     assert not missing, missing
     json.dump(out, open("src/main/resources/assets/deadorbit/sounds.json", "w"), indent=2)
     lang_p = "src/main/resources/assets/deadorbit/lang/en_us.json"; lang = json.load(open(lang_p))

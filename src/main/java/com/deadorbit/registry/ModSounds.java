@@ -97,6 +97,16 @@ public final class ModSounds {
     public static final DeferredHolder<SoundEvent, SoundEvent> ENTITY_LATTICE_CONDUIT_ABILITY = reg("entity.lattice_conduit.ability");
     public static final DeferredHolder<SoundEvent, SoundEvent> MUSIC_KEEPER_OF_ALL = reg("music.keeper_of_all");
     public static final DeferredHolder<SoundEvent, SoundEvent> MUSIC_SIGNAL_STORM = reg("music.signal_storm");
+    public static final DeferredHolder<SoundEvent, SoundEvent> META_WHISPER = reg("meta.whisper");
+    public static final DeferredHolder<SoundEvent, SoundEvent> META_HEARTBEAT = reg("meta.heartbeat");
+    public static final DeferredHolder<SoundEvent, SoundEvent> META_DRONE = reg("meta.drone");
+    public static final DeferredHolder<SoundEvent, SoundEvent> META_GLITCH = reg("meta.glitch");
+    public static final DeferredHolder<SoundEvent, SoundEvent> META_TINNITUS = reg("meta.tinnitus");
+    public static final DeferredHolder<SoundEvent, SoundEvent> META_STING = reg("meta.sting");
+    public static final DeferredHolder<SoundEvent, SoundEvent> META_BREATH = reg("meta.breath");
+    public static final DeferredHolder<SoundEvent, SoundEvent> META_KNOCK = reg("meta.knock");
+    public static final DeferredHolder<SoundEvent, SoundEvent> META_CHANT = reg("meta.chant");
+    public static final DeferredHolder<SoundEvent, SoundEvent> META_STATIC = reg("meta.static");
 
     private static DeferredHolder<SoundEvent, SoundEvent> reg(String name) {
         return SOUNDS.register(name, () -> SoundEvent.createVariableRangeEvent(DeadOrbit.id(name)));

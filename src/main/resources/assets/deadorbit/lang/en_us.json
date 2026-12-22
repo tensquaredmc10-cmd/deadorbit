@@ -311,5 +311,7 @@
   "subtitles.deadorbit.entity.lattice_conduit.attack": "Lattice Conduit - Attack",
   "subtitles.deadorbit.entity.lattice_conduit.ability": "Lattice Conduit - Ability",
   "subtitles.deadorbit.music.keeper_of_all": "Keeper Of All",
-  "subtitles.deadorbit.music.signal_storm": "Signal Storm"
+  "subtitles.deadorbit.music.signal_storm": "Signal Storm",
+  "subtitles.deadorbit.meta.knock": "Knocking",
+  "subtitles.deadorbit.meta.breath": "Breathing nearby"
 }

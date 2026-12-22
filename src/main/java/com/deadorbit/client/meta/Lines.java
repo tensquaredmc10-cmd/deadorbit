@@ -1,6 +1,8 @@
 package com.deadorbit.client.meta;
 
 import com.deadorbit.config.DeadOrbitConfig;
+import com.deadorbit.network.MetaActPayload;
+import com.deadorbit.registry.ModSounds;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
@@ -22,16 +24,23 @@ final class Lines {
 
     static void tickScheduled() {
         clock++;
+        List<Task> due = new ArrayList<>();
         for (Iterator<Task> it = TASKS.iterator(); it.hasNext(); ) {
             Task t = it.next();
-            if (clock >= t.at()) { it.remove(); t.run().run(); }
+            if (clock >= t.at()) { it.remove(); due.add(t); }
         }
+        due.forEach(t -> t.run().run());
     }
 
     private static String n() { return MetaHorror.name(); }
     private static RandomSource r() { return MetaHorror.rng(); }
-
     private static Component gray(String s) { return Component.literal(s).withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC); }
+
+    /** a whisper you can hear as well as read */
+    private static void say(Component text, int ticks) {
+        MetaHorror.sound(ModSounds.META_WHISPER, 0.9f + r().nextFloat() * 0.2f, 0.55f);
+        MetaHorror.whisper(text, ticks);
+    }
 
     // ================================================================= ambient events
     static void fire(int act, int sessionTicks) {
@@ -39,44 +48,53 @@ final class Lines {
         List<Runnable> pool = new ArrayList<>();
 
         // ---------------- ACT 1: was that real?
-        pool.add(() -> MetaHorror.glitch(2));
+        pool.add(() -> { MetaHorror.glitch(2); MetaHorror.sound(ModSounds.META_GLITCH, 1f, 0.25f); });
         if (sessionTicks > 6000 && MetaHorror.doOnce("a1_whisper")) {
-            MetaHorror.sound(SoundEvents.AMBIENT_CAVE.value(), 0.6f, 0.5f);
-            MetaHorror.whisper(gray("..." + n() + "?"), 70);
+            MetaHorror.silence(80, () -> say(gray("..." + n() + "?"), 70));
             return;
         }
+        if (MetaHorror.doOnce("a1_steps")) { MetaHorror.echo(400); return; }
         pool.add(() -> MetaHorror.flashTitle("Minecraft* 1.21.1 - " + n() + " is awake", 12));
+        pool.add(() -> MetaHorror.soundAt(ModSounds.META_BREATH, MetaHorror.behind(3), 0.35f, 1f));
 
         // ---------------- ACT 2: it knows you
         if (act >= 2) {
+            if (MetaHorror.doOnce("a2_watcher")) { MetaHorror.spawnWatcher(); return; }
             if (MetaHorror.doOnce("a2_left")) {
                 MetaHorror.fakeLeft();
-                later(900, () -> { MetaHorror.fakeJoined(); MetaHorror.glitch(6); });
+                later(900, () -> { MetaHorror.fakeJoined(); MetaHorror.glitch(6); MetaHorror.sound(ModSounds.META_GLITCH, 0.8f, 0.5f); });
                 return;
             }
             if (MetaHorror.doOnce("a2_log")) {
                 writeValeLog();
-                MetaHorror.whisper(gray("I left something for you, " + n() + ". In the folder where you keep us."), 140);
+                say(gray("I left something for you, " + n() + ". In the folder where you keep us."), 140);
                 return;
             }
+            if (MetaHorror.doOnce("a2_rename")) { MetaHorror.act(MetaActPayload.RENAME_ITEM); return; }
             String[] w2 = {
                     "You sleep with the game open. I can tell.",
                     "Pod 07 was sealed for you. Not for anyone else. For " + n() + ".",
                     "WARDEN reads your name every time you load the world.",
                     "Do the Keepers look at you longer than they should?",
-                    "It is " + clockWords() + " where you are. You should be asleep."};
-            pool.add(() -> MetaHorror.whisper(gray(w2[r().nextInt(w2.length)]), 120));
-            pool.add(() -> { MetaHorror.glitch(16); MetaHorror.sound(SoundEvents.AMETHYST_BLOCK_RESONATE, 0.5f, 0.6f); });
+                    "It is " + clockWords() + " where you are. You should be asleep.",
+                    "Don't turn around. It's fine. Just don't."};
+            pool.add(() -> say(gray(w2[r().nextInt(w2.length)]), 120));
+            pool.add(() -> { MetaHorror.glitch(16); MetaHorror.sound(ModSounds.META_GLITCH, 1f, 0.6f); });
+            pool.add(MetaHorror::spawnWatcher);
+            pool.add(() -> MetaHorror.echo(300));
+            pool.add(() -> MetaHorror.soundAt(ModSounds.META_KNOCK, MetaHorror.behind(6), 0.9f, 1f));
+            pool.add(() -> MetaHorror.sound(ModSounds.META_DRONE, 1f, 0.5f));
         }
 
         // ---------------- ACT 3: the fourth wall cracks
         if (act >= 3) {
             if (DeadOrbitConfig.META_FAKE_CRASHES.get() && MetaHorror.safe() && MetaHorror.doOnce("a3_crash")) {
-                mc.setScreen(new FakeCrashScreen(1)); return;
+                MetaHorror.silence(140, () -> mc.setScreen(new FakeCrashScreen(1)));
+                return;
             }
             if (MetaHorror.doOnce("a3_echo")) {
                 MetaHorror.fakeChat(Component.literal("<" + n() + "> ").append(Component.literal("i can't wake up").withStyle(ChatFormatting.GRAY)));
-                later(60, () -> MetaHorror.glitch(20));
+                later(60, () -> { MetaHorror.glitch(20); MetaHorror.sound(ModSounds.META_STATIC, 1f, 0.6f); });
                 return;
             }
             if (MetaHorror.doOnce("a3_readme")) {
@@ -84,27 +102,60 @@ final class Lines {
                 MetaHorror.flashTitle("Minecraft* 1.21.1 - DEAD ORBIT - " + n().toUpperCase() + " DO NOT CLOSE THE GAME", 120);
                 return;
             }
-            pool.add(() -> MetaHorror.whisper(Component.literal("we kept your place warm, ").withStyle(ChatFormatting.DARK_AQUA, ChatFormatting.ITALIC)
+            if (MetaHorror.safe() && MetaHorror.doOnce("a3_face")) {
+                // silence, the tinnitus ring, then her - once
+                MetaHorror.silence(160, () -> {
+                    MetaHorror.sound(ModSounds.META_TINNITUS, 1f, 0.6f);
+                    later(70, () -> MetaHorror.face(9));
+                });
+                return;
+            }
+            if (MetaHorror.doOnce("a3_note")) {
+                MetaHorror.act(MetaActPayload.LEAVE_NOTE);
+                later(40, () -> say(gray("check your pockets, " + n() + "."), 100));
+                return;
+            }
+            pool.add(() -> say(Component.literal("we kept your place warm, ").withStyle(ChatFormatting.DARK_AQUA, ChatFormatting.ITALIC)
                     .append(MetaHorror.corrupt(n(), 0.3f).withStyle(ChatFormatting.DARK_AQUA)), 120));
             pool.add(() -> MetaHorror.flashTitle("Minecraft* 1.21.1 - " + n() + " - " + n() + " - " + n(), 30));
+            pool.add(() -> { MetaHorror.sound(ModSounds.META_CHANT, 1f, 0.6f); MetaHorror.glitch(10); });
+            pool.add(() -> MetaHorror.silence(200, () -> MetaHorror.soundAt(ModSounds.META_KNOCK, MetaHorror.behind(1.5), 1f, 0.8f)));
         }
 
         // ---------------- ACT 4: no more pretending
         if (act >= 4) {
             if (DeadOrbitConfig.META_FAKE_CRASHES.get() && MetaHorror.safe() && MetaHorror.doOnce("a4_crash")) {
-                mc.setScreen(new FakeCrashScreen(2)); return;
+                MetaHorror.silence(100, () -> mc.setScreen(new FakeCrashScreen(2)));
+                return;
             }
-            pool.add(() -> { MetaHorror.glitch(30); MetaHorror.whisper(Component.literal("PRESERVE ").withStyle(ChatFormatting.RED)
-                    .append(MetaHorror.corrupt(n().toUpperCase(), 0.5f).withStyle(ChatFormatting.RED)), 60); });
+            if (MetaHorror.doOnce("a4_rename")) { MetaHorror.act(MetaActPayload.RENAME_ITEM); return; }
+            pool.add(() -> { MetaHorror.glitch(30); MetaHorror.sound(ModSounds.META_GLITCH, 0.6f, 0.8f);
+                MetaHorror.whisper(Component.literal("PRESERVE ").withStyle(ChatFormatting.RED)
+                        .append(MetaHorror.corrupt(n().toUpperCase(), 0.5f).withStyle(ChatFormatting.RED)), 60); });
+            pool.add(() -> { MetaHorror.spawnWatcher(); MetaHorror.echo(400); });
         }
         pool.get(r().nextInt(pool.size())).run();
     }
 
+    /** first time in a new world after you have finished the game once */
+    static void replayHello() {
+        MetaHorror.silence(120, () -> {
+            MetaHorror.sound(ModSounds.META_DRONE, 1f, 0.7f);
+            say(gray("You came back. You always come back, " + n() + "."), 160);
+        });
+    }
+
     // ================================================================= boss fight
     private static int bossClock;
-    static void bossTick(int sessionTicks) {
-        if (++bossClock % 40 == 0) MetaHorror.flashTitle("THE KEEPER OF ALL  //  " + n().toUpperCase(), 60);
-        if (bossClock % (700 + r().nextInt(200)) != 0) return;
+    static void bossTick(com.deadorbit.boss.KeeperOfAll boss) {
+        bossClock++;
+        if (bossClock % 40 == 0) MetaHorror.flashTitle("THE KEEPER OF ALL  //  " + n().toUpperCase(), 60);
+        if (boss.getHealth() < boss.getMaxHealth() * 0.5f && MetaHorror.doOnce("boss_face")) {
+            MetaHorror.face(7);
+            later(20, () -> say(Component.literal("look at me when you do this, " + n() + ".").withStyle(ChatFormatting.WHITE, ChatFormatting.ITALIC), 120));
+            return;
+        }
+        if (bossClock % 760 != 0) return;
         String[] v = {
                 "You were my backup plan, " + n() + ". I sealed you in. I'm sorry.",
                 "Close the game. Go on. I'll still be here when you come back.",
@@ -112,7 +163,7 @@ final class Lines {
                 "You think the endings are choices. They are save files.",
                 n() + ". " + n() + ". I practised your name for four hundred years."};
         MetaHorror.glitch(14);
-        MetaHorror.whisper(Component.literal(v[r().nextInt(v.length)]).withStyle(ChatFormatting.WHITE, ChatFormatting.ITALIC), 140);
+        say(Component.literal(v[r().nextInt(v.length)]).withStyle(ChatFormatting.WHITE, ChatFormatting.ITALIC), 140);
     }
 
     // ================================================================= WARDEN's core file (the .chr nod)
@@ -141,6 +192,7 @@ final class Lines {
                     "I'll put it back anyway. Habit.");
             default -> List.of("...");
         };
+        MetaHorror.sound(ModSounds.META_STATIC, 0.8f, 0.6f);
         mc.setScreen(new MetaTextScreen("WARDEN", say));
         writeCore();
     }

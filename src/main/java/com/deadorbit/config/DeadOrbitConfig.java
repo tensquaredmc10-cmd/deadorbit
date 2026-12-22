@@ -42,6 +42,8 @@ public final class DeadOrbitConfig {
     public static final ModConfigSpec.BooleanValue META_WRITE_FILES;
     public static final ModConfigSpec.BooleanValue META_FAKE_CRASHES;
     public static final ModConfigSpec.BooleanValue META_REDUCE_GLITCH_EFFECTS;
+    public static final ModConfigSpec.BooleanValue META_JUMPSCARES;
+    public static final ModConfigSpec.BooleanValue META_WORLD_EFFECTS;
 
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
@@ -99,6 +101,8 @@ public final class DeadOrbitConfig {
         META_WRITE_FILES = b.comment("Let the game leave files inside <minecraft folder>/deadorbit/ (never anywhere else)").define("writeFiles", true);
         META_FAKE_CRASHES = b.comment("Allow fake crash screens (they never close the game and always let you go back)").define("fakeCrashes", true);
         META_REDUCE_GLITCH_EFFECTS = b.comment("Softer, slower screen glitches (no rapid flicker)").define("reduceGlitchEffects", false);
+        META_JUMPSCARES = b.comment("Allow the rare full-screen face frame and its sting").define("jumpScares", true);
+        META_WORLD_EFFECTS = b.comment("Allow small harmless changes to your stuff (a renamed item, a note in your inventory)").define("worldEffects", true);
         b.pop();
 
         SPEC = b.build();

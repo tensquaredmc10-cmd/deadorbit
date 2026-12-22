@@ -40,6 +40,9 @@ public final class ModNetwork {
         r.playToServer(AbilityPayload.TYPE, AbilityPayload.CODEC, (p, ctx) -> ctx.enqueueWork(() -> {
             if (ctx.player() instanceof ServerPlayer sp) com.deadorbit.system.TechSuits.handle(sp, p.action());
         }));
+        r.playToServer(MetaActPayload.TYPE, MetaActPayload.CODEC, (p, ctx) -> ctx.enqueueWork(() -> {
+            if (ctx.player() instanceof ServerPlayer sp) com.deadorbit.system.MetaActions.handle(sp, p.action());
+        }));
         r.playToServer(DodgePayload.TYPE, DodgePayload.CODEC, (p, ctx) -> ctx.enqueueWork(() -> {
             if (!(ctx.player() instanceof ServerPlayer sp)) return;
             float cost = DeadOrbitConfig.DODGE_STAMINA_COST.get().floatValue();

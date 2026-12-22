@@ -1042,5 +1042,92 @@
         "stream": true
       }
     ]
+  },
+  "meta.whisper": {
+    "sounds": [
+      {
+        "name": "deadorbit:meta/whisper1"
+      },
+      {
+        "name": "deadorbit:meta/whisper2"
+      },
+      {
+        "name": "deadorbit:meta/whisper3"
+      },
+      {
+        "name": "deadorbit:meta/whisper4"
+      }
+    ]
+  },
+  "meta.heartbeat": {
+    "sounds": [
+      {
+        "name": "deadorbit:meta/heartbeat"
+      }
+    ]
+  },
+  "meta.drone": {
+    "sounds": [
+      {
+        "name": "deadorbit:meta/drone"
+      }
+    ]
+  },
+  "meta.glitch": {
+    "sounds": [
+      {
+        "name": "deadorbit:meta/glitch1"
+      },
+      {
+        "name": "deadorbit:meta/glitch2"
+      },
+      {
+        "name": "deadorbit:meta/glitch3"
+      }
+    ]
+  },
+  "meta.tinnitus": {
+    "sounds": [
+      {
+        "name": "deadorbit:meta/tinnitus"
+      }
+    ]
+  },
+  "meta.sting": {
+    "sounds": [
+      {
+        "name": "deadorbit:meta/sting"
+      }
+    ]
+  },
+  "meta.breath": {
+    "sounds": [
+      {
+        "name": "deadorbit:meta/breath"
+      }
+    ],
+    "subtitle": "subtitles.deadorbit.meta.breath"
+  },
+  "meta.knock": {
+    "sounds": [
+      {
+        "name": "deadorbit:meta/knock"
+      }
+    ],
+    "subtitle": "subtitles.deadorbit.meta.knock"
+  },
+  "meta.chant": {
+    "sounds": [
+      {
+        "name": "deadorbit:meta/chant"
+      }
+    ]
+  },
+  "meta.static": {
+    "sounds": [
+      {
+        "name": "deadorbit:meta/static"
+      }
+    ]
   }
 }

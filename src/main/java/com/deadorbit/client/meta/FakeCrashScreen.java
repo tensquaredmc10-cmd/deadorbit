@@ -29,6 +29,7 @@ public class FakeCrashScreen extends Screen {
         addRenderableWidget(Button.builder(Component.literal("Back to Title Screen"), b -> press()).bounds(width / 2 - bw - 4, y, bw, 20).build());
         addRenderableWidget(Button.builder(Component.literal("Quit Game"), b -> press()).bounds(width / 2 + 4, y, bw, 20).build());
         MetaHorror.sound(SoundEvents.NOTE_BLOCK_BASS.value(), 0.5f, 0.8f);
+        MetaHorror.sound(com.deadorbit.registry.ModSounds.META_STATIC, 0.7f, 0.35f);
     }
 
     private String report() {
@@ -54,11 +55,17 @@ public class FakeCrashScreen extends Screen {
         clicks++;
         MetaHorror.glitch(10);
         MetaHorror.sound(SoundEvents.UI_BUTTON_CLICK.value(), 0.5f + clicks * 0.1f, 0.6f);
+        MetaHorror.sound(com.deadorbit.registry.ModSounds.META_GLITCH, 0.7f + clicks * 0.2f, 0.7f);
         if (clicks >= 2) release();
     }
 
+    private boolean released;
     private void release() {
+        if (released) return;
+        released = true;
         onClose();
+        if (variant == 2) MetaHorror.turnAround();   // you were facing the other way when it let you go
+        MetaHorror.sound(com.deadorbit.registry.ModSounds.META_BREATH, 1f, 0.7f);
         MetaHorror.whisper(Component.literal(variant == 1 ? "not yet, " + MetaHorror.name() + "." : "you can't crash out of a promise.")
                 .withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC), 90);
     }
