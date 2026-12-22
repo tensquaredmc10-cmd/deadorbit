@@ -47,6 +47,9 @@ public class DOTitleScreen extends Screen {
     @Override
     public void tick() {
         ticks++;
+        if (ticks == 2 && meta() && com.deadorbit.client.meta.MetaState.chosenName().isEmpty()) {
+            minecraft.setScreen(new com.deadorbit.client.meta.NameScreen(this)); return;
+        }
         if (metaAct() >= 3 && ticks % 600 == 300)
             com.deadorbit.client.meta.MetaHorror.flashTitle("DEAD ORBIT - " + com.deadorbit.client.meta.MetaHorror.name() + " came back", 40);
     }

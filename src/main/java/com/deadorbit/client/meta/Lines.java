@@ -137,6 +137,24 @@ final class Lines {
         pool.get(r().nextInt(pool.size())).run();
     }
 
+    /** the moment the Lattice stops using the name you typed */
+    static void unmask() {
+        String chosen = MetaState.chosenName(), real = MetaHorror.realName();
+        MetaState.setFlag("unmasked");
+        if (!DeadOrbitConfig.META_USE_NAME.get()) return;
+        MetaHorror.silence(140, () -> {
+            MetaHorror.sound(ModSounds.META_STATIC, 0.8f, 0.6f);
+            MetaHorror.glitch(18);
+            if (chosen.equalsIgnoreCase(real)) {
+                say(Component.literal("You never lied to us, " + real + ". That makes this harder.").withStyle(ChatFormatting.WHITE, ChatFormatting.ITALIC), 160);
+            } else {
+                say(Component.literal("\"" + chosen + "\". That isn't your name, is it, ").withStyle(ChatFormatting.WHITE, ChatFormatting.ITALIC)
+                        .append(Component.literal(real).withStyle(ChatFormatting.RED)).append(Component.literal("?").withStyle(ChatFormatting.WHITE)), 180);
+                MetaHorror.flashTitle("Minecraft* 1.21.1 - " + chosen + " - " + real, 120);
+            }
+        });
+    }
+
     /** first time in a new world after you have finished the game once */
     static void replayHello() {
         MetaHorror.silence(120, () -> {

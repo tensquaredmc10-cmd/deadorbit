@@ -39,6 +39,12 @@ public final class MetaState {
     public static int maxAct() { load(); return Integer.parseInt(P.getProperty("act", "0")); }
     public static void reachAct(int act) { load(); if (act > maxAct()) { P.setProperty("act", String.valueOf(act)); save(); } }
 
+    /** the name you gave WARDEN when you woke up (empty = not asked yet) */
+    public static String chosenName() { load(); return P.getProperty("name", ""); }
+    public static void setChosenName(String n) { load(); P.setProperty("name", n); save(); }
+    public static boolean flag(String f) { load(); return P.containsKey("flag." + f); }
+    public static void setFlag(String f) { load(); P.setProperty("flag." + f, "1"); save(); }
+
     public static String ending() { load(); return P.getProperty("ending", ""); }
     public static void setEnding(String kind) { load(); P.setProperty("ending", kind); save(); }
 

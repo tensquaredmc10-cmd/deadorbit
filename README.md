@@ -202,7 +202,7 @@ To replace any sound, drop your own `.ogg` (mono for positional sounds) at the s
 
 ## Meta horror
 
-DEAD ORBIT knows it is a game, and it knows you are playing it. It starts very quietly and gets louder as the story goes on.
+DEAD ORBIT knows it is a game, and it knows you are playing it. The first time you open it, WARDEN asks your name. Answer however you like. It starts very quietly and gets louder as the story goes on.
 
 Everything stays inside Minecraft and inside `<minecraft folder>/deadorbit/`. Nothing outside that folder is ever read or written. Fake crashes never close the game and always give control back.
 

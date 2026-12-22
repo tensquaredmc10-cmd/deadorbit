@@ -21,9 +21,15 @@ public class DialogueScreen extends Screen {
 
     public DialogueScreen(DialoguePayload d) { super(Component.literal(d.speaker())); this.d = d; }
 
-    @Override protected void init() { lines = font.split(FormattedText.of(d.text()), W - 20); }
+    /** the line with your real username swapped for the name you gave WARDEN (until the Lattice stops pretending) */
+    private String text() {
+        if (!com.deadorbit.config.DeadOrbitConfig.META_HORROR.get() || minecraft == null || minecraft.getUser() == null) return d.text();
+        return d.text().replace(minecraft.getUser().getName(), com.deadorbit.client.meta.MetaHorror.name());
+    }
+
+    @Override protected void init() { lines = font.split(FormattedText.of(text()), W - 20); }
     @Override public void tick() { ticks++; }
-    private boolean typing() { return ticks * 4 < d.text().length(); }
+    private boolean typing() { return ticks * 4 < text().length(); }
 
     private int top() { return height - 70 - d.choices().size() * 16 - lines.size() * 10; }
 

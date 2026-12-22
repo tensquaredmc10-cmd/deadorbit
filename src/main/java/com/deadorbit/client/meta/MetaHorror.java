@@ -59,9 +59,22 @@ public final class MetaHorror {
     // ================================================================== helpers
     static boolean on() { return DeadOrbitConfig.META_HORROR.get(); }
 
-    public static String name() {
+    /** your real Minecraft username (or SUBJECT 07 if the game may not use it) */
+    public static String realName() {
         Minecraft mc = Minecraft.getInstance();
         return DeadOrbitConfig.META_USE_NAME.get() && mc.getUser() != null ? mc.getUser().getName() : "SUBJECT 07";
+    }
+
+    /** the name the game calls you: the one you gave WARDEN... until it decides to stop pretending */
+    public static String name() {
+        String chosen = MetaState.chosenName();
+        if (chosen.isEmpty() || unmasked()) return realName();
+        return chosen;
+    }
+
+    /** from Act 4, or on a second playthrough, the Lattice uses your real name instead of the one you typed */
+    static boolean unmasked() {
+        return DeadOrbitConfig.META_USE_NAME.get() && (MetaState.flag("unmasked") || replay());
     }
 
     /** the text with some letters scrambled (obfuscated glyphs) */
@@ -84,7 +97,8 @@ public final class MetaHorror {
     /** story act, pushed two acts darker once you have finished the game before */
     static int act() {
         int a = ClientStats.quest != null ? Math.max(1, ClientStats.quest.act()) : 1;
-        return replay() ? Math.min(5, a + 2) : a;
+        if (replay()) return Math.min(5, a + 2);
+        return MetaState.flag("lattice_name") ? Math.min(5, a + 1) : a;
     }
     static boolean replay() { return !MetaState.ending().isEmpty(); }
 
@@ -203,6 +217,8 @@ public final class MetaHorror {
         if (++coreCheck % 200 == 0) Lines.checkCore(sessionTicks, coreWritten);
         if (!coreWritten && sessionTicks > 1200) { Lines.writeCore(); coreWritten = true; }
         if (sessionTicks == 400 && replay() && once("replay_hello")) Lines.replayHello();
+
+        if (act >= 4 && !MetaState.flag("unmasked") && !MetaState.chosenName().isEmpty() && boss() == null && mc.screen == null) Lines.unmask();
 
         var boss = boss();
         if (boss != null) { Lines.bossTick(boss); return; }
@@ -358,8 +374,8 @@ public final class MetaHorror {
 
     // ================================================================== chat tricks
     static void fakeChat(Component c) { Minecraft.getInstance().gui.getChat().addMessage(c); }
-    static void fakeLeft() { fakeChat(Component.translatable("multiplayer.player.left", name()).withStyle(ChatFormatting.YELLOW)); }
-    static void fakeJoined() { fakeChat(Component.translatable("multiplayer.player.joined", name()).withStyle(ChatFormatting.YELLOW)); }
+    static void fakeLeft() { fakeChat(Component.translatable("multiplayer.player.left", realName()).withStyle(ChatFormatting.YELLOW)); }
+    static void fakeJoined() { fakeChat(Component.translatable("multiplayer.player.joined", realName()).withStyle(ChatFormatting.YELLOW)); }
 
     static RandomSource rng() { return RNG; }
     static boolean doOnce(String id) { return once(id); }
